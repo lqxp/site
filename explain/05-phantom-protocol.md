@@ -1,13 +1,15 @@
 # 05. QXP-PHANTOM Protocol
 
 QXP-PHANTOM is an add-only friend request protocol. Its central property is that
-the social graph never exists on the server. A request is delivered only into a
+the server stores no list of friends. A request is delivered only into a
 blind mailbox slot derived from a secret shared by the two parties, and there is
 no negative response: ignoring a request simply lets it expire.
 
 ## 5.1 Privacy goals
 
-The design targets these properties:
+The design targets these properties. They hold for what the server stores.
+Someone who controls the running server can still link a deposit and a poll by
+internet address and time, and sees which rooms each account joins:
 
 - The server cannot reconstruct a social edge from its own state.
 - A deposit and a poll are not bound to an account or a session.

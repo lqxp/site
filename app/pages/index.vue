@@ -28,14 +28,14 @@ useSchemaOrg([{
 const heroEmoji = [
   { code: '1f92b', label: 'Private' },
   { code: '1f512', label: 'Encrypted' },
-  { code: '1f648', label: 'Unseen by the server' },
+  { code: '1f648', label: 'Unread by the server' },
   { code: '1f427', label: 'Self-hosted' },
 ]
 
 const privacy = [
   { code: '1f512', title: 'Sealed before it leaves your device', body: 'Room messages are encrypted with AES-256-GCM on your phone or computer, using a key only the room members hold. The server passes along ciphertext it cannot open.' },
   { code: '1f92b', title: 'No phone number. No email.', body: 'An account is a username and a password. You also get 12 recovery words to write down. Nothing else is asked, so nothing else can leak.' },
-  { code: '1f47b', title: 'Friends the server cannot map', body: 'Friend requests go through blind mailboxes (QXP-PHANTOM). The server stores sealed envelopes for 24 hours and never holds a list of who knows whom.' },
+  { code: '1f47b', title: 'Friend requests in sealed envelopes', body: 'The server holds them for 24 hours at most and cannot open them (QXP-PHANTOM). It still knows which rooms you join, so it can tell who talks with whom.' },
   { code: '1fae7', title: 'Messages that do not pile up', body: 'The server keeps the last 150 messages of each room in memory and never writes them to disk. A restart wipes them. Your history lives on your devices.' },
 ]
 

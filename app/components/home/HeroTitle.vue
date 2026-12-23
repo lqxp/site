@@ -18,7 +18,7 @@ watch(bzh, () => nextTick(() => {
 const MONKEYS = ['1f648', '1f649', '1f64a']
 const codes = ref(props.emoji.map(e => e.code))
 const { show } = useSnackbar()
-const said = ['Sees no message.', 'Hears no call.', 'Tells no one.']
+const said = ['Sees no message.', 'Hears no call.', 'Sends no ads.']
 function poke(i: number) {
   const at = MONKEYS.indexOf(codes.value[i]!)
   if (at < 0)

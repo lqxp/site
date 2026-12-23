@@ -14,7 +14,7 @@ The server keeps the **last 150 messages of each room in memory** so someone who
 
 ## Friends
 
-Adding a friend uses QXP-PHANTOM. Requests are sealed with ML-KEM-768 and dropped into a blind mailbox that only the two of you can compute. The server holds the sealed envelope for at most 24 hours and cannot tell who sent it or who picked it up, so it never holds a map of who knows whom. Details in [QXP-PHANTOM](/wiki/phantom-protocol).
+Adding a friend uses QXP-PHANTOM. Requests are sealed with ML-KEM-768 and dropped into a blind mailbox that only the two of you can compute. The server holds the sealed envelope for at most 24 hours and cannot open it. It does not write down who sent it or who picked it up, but someone who controls the running server could work that out from internet addresses. Details in [QXP-PHANTOM](/wiki/phantom-protocol).
 
 ## Your devices
 
@@ -28,7 +28,7 @@ QxCloudSync keeps your rooms, keys and settings in step across your devices. The
 
 ## What the server still sees
 
-Encryption hides what you say, not everything about how you use the service. While you are connected the server knows which account is online, which rooms it joined and when messages pass through. It keeps no IP address or user agent in its logs. The full list of what is stored, and for how long, is in [Architecture](/wiki/architecture) and the [privacy policy](/privacy).
+Encryption hides what you say, not everything about how you use the service. While you are connected the server knows which account is online, which rooms it joined and when messages pass through. So it can tell who talks with whom, one to one included. It keeps no IP address or user agent in its logs. The full list of what is stored, and for how long, is in [Architecture](/wiki/architecture) and the [privacy policy](/privacy).
 
 ## Open source
 
