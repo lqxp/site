@@ -79,9 +79,11 @@ article { position: relative; padding: clamp(28px, 3.4vw, 68px) var(--gut) calc(
 article + article { margin-top: calc(-1 * var(--over)); border-radius: var(--over) 0 0 0; }
 .t1 { margin-left: 12vw; background: var(--_soft); }
 .t2 { margin-left: 24vw; margin-bottom: calc(-1 * var(--over)); background: var(--_strong); }
+/* The second step goes on down beside the third. */
+.t1::after { position: absolute; top: calc(100% - 1px); left: 0; width: calc(12vw + var(--over)); height: 400vh; background: inherit; content: ''; }
 article header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 article h2 { font-size: clamp(1.15rem, 1.45vw, 1.7rem); font-weight: 680; }
-article button { min-width: 108px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 24px; background: color-mix(in srgb, var(--_ink) 12%, transparent); font-size: 1.0625rem; font-weight: 680; cursor: pointer; }
+article button { flex: none; min-width: 108px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 24px; background: color-mix(in srgb, var(--_ink) 12%, transparent); font-size: 1.0625rem; font-weight: 680; cursor: pointer; }
 article button:hover { background: color-mix(in srgb, var(--_ink) 20%, transparent); }
 article button:active { background: color-mix(in srgb, var(--_ink) 28%, transparent); }
 :root:not(.js) article button { display: none; }
