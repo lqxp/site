@@ -34,7 +34,8 @@ useHead({ script: [{ src: '/scenes/message.js', type: 'module', defer: true }] }
 .say-it .big { font-size: clamp(min(2.9rem, 14.5vw), 6.6vw, 8.4rem); }
 .say { margin-top: 1em; }
 .go { border: 0; cursor: pointer; }
-:root:not(.js) .go { display: none; }
+:root:not(.js) :is(.go, .play .say) { display: none; }
+.view :deep(.label.change) { max-width: 70%; white-space: normal; }
 /* Read one under the other; with the drawing, one at a time in the same place. */
 .steps { margin: 32px 0 0; padding: 0; list-style: none; font-size: clamp(min(1.5rem, 12vw), 2.5vw, 3.2rem); font-weight: 700; line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
 :root:not(.js) .steps { font-size: 1.25rem; line-height: 1.5; letter-spacing: 0; }

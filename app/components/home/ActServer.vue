@@ -60,6 +60,7 @@ pre { position: relative; }
 .under button:hover { background: var(--_soft); }
 .plays .again, .cli:not(.plays) .stop { display: none; }
 :root:not(.js) :is(.picks, .under button) { display: none; }
+:root:not(.js) .screen { margin-top: 24px; border-radius: var(--over); }
 @media (width < 1000px) {
   .server { padding-inline-end: var(--gut); }
   .cli { display: block; } .picks { margin-top: 32px; } .under { margin-top: 20px; }
