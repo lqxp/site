@@ -36,30 +36,30 @@ const parts = computed(() => (Object.keys(handbookParts) as HandbookPart[]).map(
 </template>
 
 <style scoped>
-.act { padding: clamp(36px, 5vw, 96px) 0 calc(var(--over) + 40px); }
-h1, .say { padding-inline: var(--gut); }
+.act { padding: var(--top) 0 calc(var(--over) + 40px); }
+h1, .say { margin-inline: var(--gut); }
 .say { margin-top: .8em; }
-.field { display: flex; align-items: center; gap: 18px; margin: clamp(32px, 3.6vw, 72px) var(--gut) clamp(48px, 5vw, 96px); padding-inline: clamp(20px, 2.2vw, 40px); border-radius: 48px; background: var(--sheet-ink); color: var(--sheet-on-ink); }
+.field { display: flex; align-items: center; gap: 12px; margin: 28px var(--gut) 56px; padding-inline: 20px; border-radius: 28px; background: var(--sheet-ink); color: var(--sheet-on-ink); }
 .field:focus-within { outline: 4px solid var(--sheet-ink); outline-offset: 4px; }
-.field :deep(svg) { flex: none; width: 32px; height: 32px; }
-input { width: 100%; min-width: 0; height: clamp(68px, 6vw, 96px); padding: 0; border: 0; outline: 0; background: none; color: inherit; font: 560 clamp(1.25rem, 2vw, 2rem) var(--font); }
+.field :deep(svg) { flex: none; width: 24px; height: 24px; }
+input { width: 100%; min-width: 0; height: 56px; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: 540 var(--t-lead) var(--font); }
 input::placeholder { color: inherit; opacity: .68; }
 input::-webkit-search-cancel-button { display: none; }
 :root:not(.js) .field { display: none; }
 :root:not(.js) .say { margin-bottom: 2em; }
-.none { margin: 0 0 2em; }
-.alive h2 { padding-inline: var(--gut); margin-bottom: clamp(24px, 2.6vw, 52px); }
-article { position: relative; margin-top: 0; display: grid; grid-template-columns: 7fr 5fr; gap: 24px 48px; align-items: start; padding: clamp(36px, 4vw, 80px) var(--gut); background: var(--_strong); }
+.none { margin-block: 0 2em; }
+.alive h2 { padding-inline: var(--gut); margin-bottom: 20px; }
+article { position: relative; margin-top: 0; display: grid; grid-template-columns: 7fr 5fr; gap: 24px 48px; align-items: start; padding: 48px var(--gut); background: var(--_strong); }
 article:nth-of-type(even) { background: var(--_soft); }
 [hidden] { display: none !important; }
-h2 { font-size: clamp(min(2.5rem, 12.5vw), 6vw, 7.6rem); font-weight: 720; line-height: .98; letter-spacing: -.04em; text-wrap: balance; }
-h2 + p { max-width: 24em; margin-top: 1em; font-size: clamp(1.2rem, 1.6vw, 1.9rem); font-weight: 520; line-height: 1.36; }
+h2 { font-size: var(--t-section); font-weight: 720; line-height: 1.06; letter-spacing: -.032em; text-wrap: balance; }
+h2 + p { max-width: 24em; margin-top: .8em; font-size: var(--t-lead); font-weight: 500; line-height: 1.45; }
 ul { margin: 0 -16px; padding: 0; list-style: none; }
 ul ul { margin: 0 0 0 20px; }
-li a { display: block; padding: 11px 16px; border-radius: 24px; font-size: 1.1875rem; font-weight: 620; line-height: 1.4; text-decoration: none; }
+li a { display: block; padding: 10px 16px; border-radius: 24px; font-size: var(--t-text); font-weight: 620; line-height: 1.4; text-decoration: none; }
 li a:hover { background: color-mix(in srgb, var(--_ink) 10%, transparent); }
 li a:active { background: color-mix(in srgb, var(--_ink) 16%, transparent); }
-small { display: block; color: var(--_quiet); font-size: 1rem; font-weight: 500; }
+small { display: block; color: var(--_quiet); font-size: var(--t-note); font-weight: 500; }
 small:empty { display: none; }
 @media (width < 1000px) { article { grid-template-columns: 1fr; } }
 </style>

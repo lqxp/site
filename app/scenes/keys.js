@@ -41,14 +41,14 @@ run((stage, words) => {
         if (at > lead.y + lead.h || !fold) for (let i = 0; i < N; i++) { g.fillStyle = C.teal.css; g.fillRect(x + i * cell + thin / 2, at - (1 - ease(k)) * cell, cell - thin, cell - thin) }
       }
       if (shown > 0) for (let i = 0; i < N; i++) stripe(lead, i, C.teal.css)
-      for (let i = 0; i < N; i++) stripe(between(between(full, row, down), up, half), i, C.copper.css)
+      for (let i = 0; i < N; i++) stripe(between(between(full, row, down), up, half), i, C.blue.css)
     } else {
       // The two secrets slide into each other; where they lie together, there is one key.
       const reach = (hh - low) * meet, a = { ...up, y: hy + reach / 2 }, b = { ...below, y: hy + hh - low - reach / 2 }
       const spread = (hh - low) * ease(part(meet, .7, 1)) / 2
       for (let i = 0; i < N; i++) {
         const open = (k, i) => ease(clamp(k * 1.6 - i / N * .6))
-        for (const [box, colour, k] of [[a, C.copper, quantum], [b, C.teal, flaw]]) stripe(box, i, blend(colour, C.still, open(k, i)))
+        for (const [box, colour, k] of [[a, C.blue, quantum], [b, C.teal, flaw]]) stripe(box, i, blend(colour, C.still, open(k, i)))
       }
       if (a.y + low > b.y) {
         const top = b.y - spread, tall = a.y + low - b.y + 2 * spread, k = ease(part(meet, .72, 1)), size = Math.min(ww * .5, hh * .5)

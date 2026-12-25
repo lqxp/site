@@ -34,10 +34,10 @@ const ways = [[handbook[at - 1], w.value.handbook.previous], [handbook[at + 1], 
 </template>
 
 <style scoped>
-nav h2 { margin: 0; font-size: 1rem; }
-nav h2 a, li a { display: flex; align-items: center; min-height: 44px; padding: 6px 14px; border-radius: 22px; text-decoration: none; }
+nav h2 { margin: 0; font-size: var(--t-note); }
+nav h2 a, li a { display: flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 22px; text-decoration: none; }
 nav h2 a { font-weight: 700; }
-h3 { margin: 8px 0 4px; padding-inline: 14px; color: var(--c-on-surface-variant); font-size: 1rem; font-weight: 600; }
+h3 { margin: 8px 0 4px; padding-inline: 14px; color: var(--c-on-surface-variant); font-size: var(--t-note); font-weight: 600; }
 ul { margin: 0 0 24px; padding: 0; list-style: none; }
 li a { font-weight: 540; }
 nav:not(.ways) a:hover { background: var(--c-surface-container-high); }
@@ -45,11 +45,11 @@ a[aria-current="page"] { background: var(--c-surface-container-high); font-weigh
 nav:not(.ways) a:focus-visible { outline-offset: -4px; }
 @media (width < 1000px) { h3 { display: none; } }
 .ways { display: flex; flex-wrap: wrap; }
-.ways a { flex: 1 1 24rem; padding: clamp(36px, 4vw, 80px) var(--gut); text-decoration: none; }
+.ways a { flex: 1 1 24rem; padding: clamp(28px, 3vw, 40px) var(--gut); text-decoration: none; }
 .ways a + a { text-align: end; }
 .ways a:hover { background: var(--_soft); }
 .ways a:active { background: var(--_strong); }
 .ways a:focus-visible { outline-offset: -16px; }
-.ways span { display: block; color: var(--_quiet); font-size: 1.25rem; font-weight: 620; }
-strong { font-size: clamp(min(2.2rem, 11vw), 5vw, 6.4rem); font-weight: 720; line-height: 1.02; letter-spacing: -.038em; text-wrap: balance; }
+.ways span { display: block; color: var(--_quiet); font-weight: 620; }
+strong { font-size: var(--t-small); font-weight: 700; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
 </style>

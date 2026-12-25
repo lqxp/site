@@ -31,20 +31,19 @@ useHead({ script: [{ src: '/scenes/cli.js', type: 'module', defer: true }] })
 </template>
 
 <style scoped>
-.server { z-index: 4; }
-.server { padding-inline-end: 0; }
-.cli { display: grid; grid-template: auto auto 1fr / minmax(0, 4fr) minmax(0, 9fr); column-gap: clamp(24px, 3vw, 64px); }
-h2 { grid-area: 1 / 1 / 3; font-size: clamp(min(2.9rem, 14.5vw), 5.3vw, 7rem); }
+.server { --in: clamp(14px, 1.7vw, 24px); z-index: 4; }
+.cli { display: grid; grid-template: auto auto 1fr / minmax(0, 1fr) minmax(0, 830px); column-gap: var(--col); }
+h2 { grid-area: 1 / 1 / 3; }
 .picks { grid-area: 1 / 2; } .screen { grid-area: 2 / 2 / 4; }
 .picks { display: flex; gap: 0; margin-left: 0; }
-.picks button { flex: 1; min-height: 76px; padding: 14px clamp(16px, 2.4vw, 44px) calc(14px + var(--over)); margin-bottom: calc(-1 * var(--over)); border: 0; border-radius: var(--over) var(--over) 0 0; background: none; font-size: clamp(1rem, 1.3vw, 1.5rem); font-weight: 560; text-align: start; cursor: pointer; }
+.picks button { flex: 1; min-height: 60px; padding: 12px clamp(14px, 1.8vw, 24px) calc(10px + var(--over)); margin-bottom: calc(-1 * var(--over)); border: 0; border-radius: var(--over) var(--over) 0 0; background: none; font-size: var(--t-note); font-weight: 560; text-align: start; cursor: pointer; }
 .picks button:hover { background: var(--_soft); }
 .picks button[aria-pressed="true"] { background: #111318; color: #e1e5ef; }
 .picks button:focus-visible { outline-offset: -6px; }
-.picks code { display: block; font: 650 clamp(1.05rem, 1.9vw, 2.2rem)/1.2 var(--mono); letter-spacing: -.02em; white-space: nowrap; }
-.screen { position: relative; padding: clamp(14px, 2vw, 36px); border-radius: 0 0 0 var(--over); background: #111318; color: #e1e5ef; container-type: inline-size; }
+.picks code { display: block; font: 650 var(--t-lead)/1.3 var(--mono); letter-spacing: -.02em; white-space: nowrap; }
+.screen { position: relative; padding: var(--in); border-radius: var(--over); background: #111318; color: #e1e5ef; container-type: inline-size; }
 canvas { position: absolute; display: none; }
-.plays canvas { display: block; width: calc(100% - 2 * clamp(14px, 2vw, 36px)); }
+.plays canvas { display: block; width: calc(100% - 2 * var(--in)); }
 .plays [data-last] { visibility: hidden; }
 pre { margin: 0; overflow: hidden; font-family: var(--mono); font-size: calc(100cqw / var(--cols) / .6); font-weight: 500; line-height: 1.2; font-variant-ligatures: none; text-rendering: geometricPrecision; }
 [data-last] { position: relative; }
@@ -56,21 +55,19 @@ pre { position: relative; }
 .mark svg { display: block; width: 1ch; height: 1.2em; margin-top: -.1em; fill: none; stroke: currentColor; stroke-width: 1.8; }
 .phone { display: none; }
 .under { grid-area: 3 / 1; align-self: end; display: grid; justify-items: start; gap: 14px; }
-.under button { min-height: 48px; padding: 8px 24px; border: 0; border-radius: 24px; background: var(--_strong); font-weight: 650; cursor: pointer; }
+.under button { min-height: 46px; padding: 8px 22px; border: 0; border-radius: 24px; background: var(--_strong); font-weight: 650; cursor: pointer; }
 .under button:hover { background: var(--_soft); }
 .plays .again, .cli:not(.plays) .stop { display: none; }
 :root:not(.js) :is(.picks, .under button) { display: none; }
 :root:not(.js) .screen { margin-top: 24px; border-radius: var(--over); }
 @media (width < 1000px) {
-  .server { padding-inline-end: var(--gut); }
   .cli { display: block; } .picks { margin-top: 32px; } .under { margin-top: 20px; }
-  .screen { border-radius: 0 var(--over) var(--over) var(--over); }
 }
 @media (width < 760px) {
   .server { padding-inline: 8px; } h2 { margin-inline: calc(var(--gut) - 8px); }
   .pc { display: none; } .phone { display: block; }
-  .picks button { min-width: 0; padding-inline: clamp(8px, 3vw, 14px) 2px; font-size: clamp(min(.8rem, 4vw), 4vw, 1.1rem); }
-  .picks code { font-size: clamp(min(.95rem, 4vw), 4vw, 1.2rem); }
+  .picks button { min-width: 0; padding-inline: clamp(8px, 3vw, 14px) 2px; font-size: min(var(--t-note), 4vw); }
+  .picks code { font-size: min(1.0625rem, 4.1vw); }
   .under { margin-inline: calc(var(--gut) - 8px); }
 }
 </style>

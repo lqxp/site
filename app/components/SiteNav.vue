@@ -10,7 +10,7 @@ const tint = computed(() => { const scene = sceneOf(String(route.params.id)); re
 
 <template>
   <header class="nav" :class="{ lit: route.meta.lit }" :data-sheet="tint ? undefined : route.meta.sheet ?? 'blue'" :data-tint="tint">
-    <NuxtLink :to="to('/')" class="mark"><img src="/app-icon.svg" alt="" width="44" height="44">QxChat</NuxtLink>
+    <NuxtLink :to="to('/')" class="mark"><img src="/app-icon.svg" alt="" width="36" height="36">QxChat</NuxtLink>
     <nav :aria-label="w.nav.menu">
       <NuxtLink :to="to('/wiki')">{{ w.nav.handbook }}</NuxtLink>
       <NuxtLink :to="to('/security')">{{ w.nav.security }}</NuxtLink>
@@ -24,14 +24,14 @@ const tint = computed(() => { const scene = sceneOf(String(route.params.id)); re
 </template>
 
 <style scoped>
-.nav { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: clamp(14px, 1.9vw, 32px) calc(var(--gut) - 16px) 0 var(--gut); font-size: 1.0625rem; font-weight: 620; }
+.nav { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 64px; padding: 8px calc(var(--gut) - 14px) 8px var(--gut); font-size: 1rem; font-weight: 620; }
 nav { display: flex; margin-left: auto; }
-a { display: inline-flex; align-items: center; min-height: 48px; padding-inline: 16px; border-radius: 24px; text-decoration: none; }
+a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 14px; border-radius: 24px; text-decoration: none; }
 a:not(.mark):hover, .theme:hover { background: var(--_strong); }
 a:not(.mark):active, .theme:active { background: var(--_soft); }
 a[aria-current="page"]:not(.mark) { background: var(--_strong); }
-.mark { gap: 12px; padding: 0; font-size: 1.5rem; font-weight: 720; letter-spacing: -.02em; }
-.theme { display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 24px; background: none; cursor: pointer; }
+.mark { gap: 10px; padding: 0; font-size: 1.25rem; font-weight: 720; letter-spacing: -.02em; }
+.theme { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 24px; background: none; cursor: pointer; }
 :root:not(.js) .theme { display: none; }
 @media (width < 760px) { nav { display: none; } .lang { margin-left: auto; } }
 </style>

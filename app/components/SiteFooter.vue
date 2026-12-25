@@ -16,10 +16,13 @@ const { w, to, others } = useWords()
 </template>
 
 <style scoped>
-footer { position: relative; z-index: 7; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 48px; margin-top: calc(-1 * var(--over)); padding: clamp(28px, 3vw, 48px) var(--gut); border-radius: var(--over) var(--over) 0 0; background: var(--c-surface-container); font-size: 1rem; font-weight: 550; }
-nav { display: flex; flex-wrap: wrap; margin-inline-start: -14px; }
-a { display: inline-flex; align-items: center; min-height: 48px; padding-inline: 14px; border-radius: 24px; text-decoration: none; }
+footer { position: relative; z-index: 7; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 48px; margin-top: calc(-1 * var(--over)); padding: 28px var(--gut); border-radius: var(--over) var(--over) 0 0; background: var(--c-surface-container); font-size: var(--t-note); font-weight: 550; }
+nav { display: flex; flex-wrap: wrap; margin-inline-start: -12px; }
+a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 12px; border-radius: 24px; text-decoration: none; }
 a:active { background: var(--c-surface-container-high); }
 a:hover { background: var(--c-surface-container-highest); }
-p { flex-basis: 100%; color: var(--c-on-surface-variant); }
+nav:first-child { flex-basis: 100%; }
+p { order: -1; }
+nav:first-child { order: -2; }
+p { color: var(--c-on-surface-variant); }
 </style>

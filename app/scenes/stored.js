@@ -36,7 +36,7 @@ run((stage, words) => {
         inside(() => g.roundRect(x, b.top, b.w, b.h, r), () => {
           const inset = Math.max(3, b.h * .07), one = (age, colour) => { if (age > 0 && age < life + EVERY) { g.fillStyle = colour.css; g.beginPath(); g.roundRect(at(age), b.top + inset, brick, b.h - 2 * inset, Math.min(brick * .3, r)); g.fill() } }
           for (const born of others[n]) one(clock - born, C.blue)
-          one(clock, C['copper-ink'])
+          one(clock, C['blue-ink'])
         })
         // The end of the belt, written where it stops.
         const size = n ? Math.min(b.h * .62, (w - b.w) / 4.6) : Math.min(th * .92, 60)

@@ -11,8 +11,8 @@ const { width, height } = shots[props.device]
 </template>
 
 <style scoped>
-.shot { display: block; overflow: hidden; border-radius: clamp(14px, 1.7vw, 30px); }
-.phone { aspect-ratio: 390 / 844; border-radius: clamp(26px, 2.6vw, 46px); }
+.shot { display: block; overflow: hidden; max-width: var(--computer); border-radius: clamp(12px, 1.6vw, 20px); }
+.phone { width: 100%; max-width: var(--phone); aspect-ratio: 390 / 844; border-radius: 28px; }
 img { display: block; width: 100%; height: auto; }
 :root[data-theme="light"] .dark, :root:not([data-theme="light"]) .light { display: none; }
 </style>

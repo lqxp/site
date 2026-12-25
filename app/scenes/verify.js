@@ -40,7 +40,7 @@ run((stage, words) => {
   function keys(T) {
     const { P } = stage, { tile, x, w, row, gap, top } = L
     const close = ease(part(T, .4, .8)), grow = ease(part(T, .78, 1.12)), cut = ease(part(T, 1.05, 1.3))
-    ;[[KEYS.ana, C.copper], [KEYS.leo, C.teal]].forEach(([{ key, words: four }, colour], who) => {
+    ;[[KEYS.ana, C.blue], [KEYS.leo, C.teal]].forEach(([{ key, words: four }, colour], who) => {
       const x0 = P.x + P.w / 2 - 4 * tile, y0 = P.y + P.h / 2 + (who ? .35 : -4.35) * tile + (stage.small ? 6 : 0)
       const at = [mix(x0, x, grow), mix(y0, top + who * 4 * row, grow), mix(8 * tile, w, grow), mix(4 * tile, 4 * row - gap, grow)]
       if (close < 1) pairs(key).forEach((byte, i) => {
@@ -71,7 +71,7 @@ run((stage, words) => {
       const left = side ? x + w - one : x, own = side ? [...ANA, ...LEO] : [...ANA, ...LEO], theirs = side ? [...OTHER, ...LEO] : [...ANA, ...OTHER]
       inside(() => g.rect(side ? left - .5 : P.x, P.y, side ? P.x + P.w - left + 1 : left + one - P.x + .5, P.h), () => {
         for (let i = 0; i < 8; i++) {
-          const y = top + i * row, off = side * slip(i) * row * .32, swapped = own[i] !== theirs[i], colour = i < 4 ? C.copper : C.teal
+          const y = top + i * row, off = side * slip(i) * row * .32, swapped = own[i] !== theirs[i], colour = i < 4 ? C.blue : C.teal
           const push = swapped ? inn : 0, dir = side ? 1 : -1
           if (push < 1) bar(left + dir * push * (one + wide), y + off, one, h, colour, join > i ? '' : own[i], size)
           if (push > 0) bar(left - dir * (1 - push) * (one + wide), y + off, one, h, C.seal, theirs[i], size)
@@ -82,7 +82,7 @@ run((stage, words) => {
     if (split === 1) for (let i = 0; i < 8; i++) {
       const k = ease(clamp(join - i))
       if (!k) continue
-      g.fillStyle = (i < 4 ? C.copper : C.teal).css
+      g.fillStyle = (i < 4 ? C.blue : C.teal).css
       const mid = x + w / 2, reach = h * .5 * k
       g.fillRect(x + half - reach, top + i * row + h * (1 - k) / 2, wide + 2 * reach, h * k)
       // When the screens become one wall, Léo's word sinks into the bar, then Ana's slides to the middle: never two words on each other.

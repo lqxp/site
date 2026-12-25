@@ -29,33 +29,31 @@ usePage(() => w.value.about.page[0]!, () => w.value.about.page[1]!)
 </template>
 
 <style scoped>
-.first { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 48px; align-items: end; padding-top: clamp(36px, 5vw, 96px); }
+.first { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 48px; align-items: end; padding-top: var(--top); }
 /* Two surfaces that hold each other: the main owner's is the larger. */
 .people { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); margin-top: calc(-1 * var(--over)); }
-.people > div { display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(300px, 38vw, 760px); padding: 48px var(--gut) calc(var(--over) + clamp(36px, 4vw, 80px)); border-radius: var(--over) var(--over) 0 0; }
-.people > div + div { margin: clamp(56px, 8vw, 160px) 0 0 calc(-1 * var(--over)); }
-.people h2 { font-size: clamp(min(3.6rem, 18vw), 13vw, 17rem); font-weight: 720; line-height: .95; letter-spacing: -.055em; }
-.people .lit h2 { font-size: clamp(min(3.2rem, 16vw), 9.6vw, 12.4rem); }
-.people p { margin-top: .7em; font-size: clamp(1.2rem, 1.7vw, 2rem); font-weight: 600; }
+.people > div { display: flex; flex-direction: column; justify-content: flex-end; min-height: 300px; padding: 40px var(--gut) calc(var(--over) + 40px); border-radius: var(--over) var(--over) 0 0; }
+.people > div + div { margin: 72px 0 0 calc(-1 * var(--over)); padding-left: var(--col); min-height: 0; }
+.people h2 { font-size: var(--t-home); font-weight: 720; line-height: 1; letter-spacing: -.045em; }
+.people .lit h2 { font-size: var(--t-page); }
+.people p { margin-top: .5em; font-size: var(--t-lead); font-weight: 600; }
 .why { color: var(--sheet-on-ink); }
-.why .big { max-width: 15em; font-size: clamp(min(2.4rem, 12vw), 5.6vw, 7.2rem); line-height: 1.04; }
+.why .big { max-width: 20em; line-height: 1.14; }
 .why .big + .big { margin-top: .55em; }
-.more { margin-top: 2em; font-size: clamp(1.1rem, 1.4vw, 1.6rem); font-weight: 620; }
-.more a { display: inline-flex; align-items: center; min-height: 48px; text-decoration-thickness: 2px; text-underline-offset: .22em; }
+.more { margin-top: 1.6em; }
 .refuse { padding-inline: 0; padding-bottom: var(--over); }
 .refuse h2 { padding-inline: var(--gut); }
-dl { margin: clamp(40px, 5vw, 100px) 0 0; }
-dl div { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 8px 48px; align-items: baseline; padding: clamp(20px, 2.2vw, 44px) var(--gut); background: var(--_soft); }
+dl { margin: 40px 0 0; }
+dl div { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 8px 48px; align-items: baseline; padding: var(--row) var(--gut); background: var(--_soft); }
 dl div:nth-child(even) { background: var(--_strong); }
-dt { font-size: clamp(min(2rem, 10vw), 4.2vw, 5.4rem); font-weight: 700; line-height: 1.04; letter-spacing: -.036em; text-wrap: balance; }
-dd { margin: 0; font-size: clamp(1.15rem, 1.5vw, 1.8rem); font-weight: 540; line-height: 1.38; }
+dt { font-size: var(--t-small); font-weight: 700; line-height: 1.15; text-wrap: balance; }
+dd { margin: 0; font-weight: 520; line-height: 1.45; }
 .free { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 48px; align-items: end; }
 .help { margin-top: .9em; }
 @media (width < 1000px) { .first, .free, dl div { grid-template-columns: minmax(0, 1fr); } }
 @media (width < 760px) {
   .people { grid-template-columns: minmax(0, 1fr); }
-  .people > div { min-height: 230px; }
-  .people > div + div { margin: calc(-1 * var(--over)) 0 0; min-height: 210px; }
-  .people h2, .people .lit h2 { font-size: 20vw; }
+  .people > div { min-height: 0; }
+  .people > div + div { margin: calc(-1 * var(--over)) 0 0; }
 }
 </style>

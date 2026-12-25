@@ -39,8 +39,8 @@ run((stage, words) => {
     for (const [l, i] of NODES) {
       const b = box(l, i), his = over(l, i, LEO), hers = over(l, i, ANA), n = LEVELS - 1 - l
       const lit = T < 1.72 ? over(l, i, at) : false
-      let colour = lit ? blend(C.gold, C['gold-ink'], seen) : T < 1.72 ? blend(C.gold, C.still, seen * .75) : C.gold.css
-      if (T >= 1.72 && T < 2.4) colour = blend(C.gold, C.still, .75 * (1 - part(T, 2.1, 2.4)))
+      let colour = lit ? blend(C.teal, C['teal-ink'], seen) : T < 1.72 ? blend(C.teal, C.still, seen * .75) : C.teal.css
+      if (T >= 1.72 && T < 2.4) colour = blend(C.teal, C.still, .75 * (1 - part(T, 2.1, 2.4)))
       if (his && T >= 1.72) {
         // The empty place: it stays in the tree, without a key.
         fill(b, C.still)
@@ -48,7 +48,7 @@ run((stage, words) => {
       if (hers) {
         // New keys, from the bottom up.
         const k = ease(part(T, 2.62 + n * .13, 2.86 + n * .13))
-        if (k > 0) inside(() => g.roundRect(...b, Math.min(b[2], b[3], 44) * .28), () => { g.fillStyle = C.copper.css; g.fillRect(b[0], b[1] + b[3] * (1 - k), b[2], b[3] * k + 1) })
+        if (k > 0) inside(() => g.roundRect(...b, Math.min(b[2], b[3], 44) * .28), () => { g.fillStyle = C.blue.css; g.fillRect(b[0], b[1] + b[3] * (1 - k), b[2], b[3] * k + 1) })
       }
     }
     // Six sendings: each opens for everybody under it.
@@ -59,7 +59,7 @@ run((stage, words) => {
       for (let m = l; m < LEVELS; m++) for (let j = i << (m - l); j < (i + 1) << (m - l); j++) {
         const b = box(m, j), reach = mix(top[1], end, ease(k)), hole = m === l ? 1 - part(T, 4.62, 4.8) : 0
         if (reach > b[1]) inside(() => g.roundRect(...b, Math.min(b[2], b[3], 44) * .28), () => {
-          g.fillStyle = blend(C.copper, C['copper-ink'], hole); g.fillRect(b[0], b[1], b[2], reach - b[1])
+          g.fillStyle = blend(C.blue, C['blue-ink'], hole); g.fillRect(b[0], b[1], b[2], reach - b[1])
         })
       }
     })
@@ -71,7 +71,7 @@ run((stage, words) => {
       const lay = P.y + P.h - pad - low + gap, tall = low - gap - (small ? 30 : 40), five = w / LEVELS
       for (let l = 0; l < LEVELS; l++) {
         const from = box(l, LEO >> (LEVELS - 1 - l)), to = [x + l * five, lay + (small ? 30 : 40), five - gap, tall], k = ease(part(away, (LEVELS - 1 - l) * .1, .6 + (LEVELS - 1 - l) * .1))
-        fill(from.map((v, n) => mix(v, to[n], k)), C['gold-ink'])
+        fill(from.map((v, n) => mix(v, to[n], k)), C['teal-ink'])
       }
       tag(old, x, lay - (small ? 1 : 4), part(T, 2.15, 2.3), 1)
     } else show(0)

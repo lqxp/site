@@ -36,35 +36,35 @@ const start = ['git clone https://github.com/lqxp/client', 'cd client', 'bun ins
 </template>
 
 <style scoped>
-.first { padding: clamp(36px, 5vw, 96px) 0 0; }
-h1, .first .say { padding-inline: var(--gut); }
+.first { padding: var(--top) 0 0; }
+h1, .first .say { margin-inline: var(--gut); }
 .first .say { margin-top: 1.1em; }
 ul { margin: 0; padding: 0; list-style: none; }
-.first ul { margin-top: clamp(56px, 7vw, 140px); }
+.first ul { margin-top: 48px; }
 /* A stair on its side: each step starts further in and lies on the ones before, which go on under it. */
 .first ul { overflow: clip; }
-.first li { position: relative; margin-left: calc(var(--i) * 8.4vw); }
+.first li { position: relative; margin-left: calc(var(--i) * 3.4vw); }
 .first li a::after { position: absolute; top: 100%; right: 0; left: 0; height: 200vh; background: var(--_f); content: ""; pointer-events: none; }
-.first li:last-child a { padding-bottom: calc(clamp(26px, 3vw, 60px) + var(--over)); }
-.first a { display: grid; grid-template-columns: 1fr minmax(0, 22em) auto; gap: 8px 32px; align-items: center; padding: clamp(26px, 3vw, 60px) var(--gut); border-radius: var(--over) 0 0 0; text-decoration: none; }
-strong { font-size: clamp(min(2.6rem, 13vw), 7vw, 8.8rem); font-weight: 720; line-height: .95; letter-spacing: -.042em; }
-.first a span { font-size: clamp(1.1rem, 1.5vw, 1.8rem); font-weight: 560; line-height: 1.35; }
-.first a :deep(svg) { width: clamp(32px, 3.6vw, 64px); height: auto; transition: translate var(--m-expressive-fast-spatial-duration) var(--m-expressive-fast-spatial); }
+.first li:last-child a { padding-bottom: calc(24px + var(--over)); }
+.first a { display: grid; grid-template-columns: 1fr minmax(0, 22em) auto; gap: 8px 32px; align-items: center; padding: 24px var(--gut); border-radius: var(--over) 0 0 0; text-decoration: none; }
+strong { font-size: var(--t-show); font-weight: 720; line-height: 1.1; letter-spacing: -.03em; }
+.first a span { font-weight: 520; line-height: 1.4; }
+.first a :deep(svg) { width: 28px; height: auto; transition: translate var(--m-expressive-fast-spatial-duration) var(--m-expressive-fast-spatial); }
 .first a:hover :deep(svg) { translate: .5vw 0; }
 .first a:active { background: color-mix(in srgb, var(--_f) 90%, #000); }
 .first a:focus-visible { outline-offset: -16px; }
 .code { background: var(--c-surface); }
-.code ul { margin: clamp(32px, 4vw, 80px) calc(-1 * var(--gut)) 0; }
-.code a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 32px; padding: clamp(12px, 1.3vw, 26px) var(--gut); text-decoration: none; }
+.code ul { margin: 32px calc(-1 * var(--gut)) 0; }
+.code a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 32px; padding: 12px var(--gut); text-decoration: none; }
 .code a:hover { background: var(--c-surface-container-high); }
 .code a:active { background: var(--c-surface-container-highest); }
 .code a:focus-visible { outline-offset: -6px; }
 code { font-family: var(--mono); font-weight: 600; letter-spacing: -.045em; }
-.code code { font-size: clamp(min(2.3rem, 11.5vw), 5.4vw, 6.8rem); line-height: 1.15; }
-.code a span { color: var(--c-on-surface-variant); font-size: clamp(1.1rem, 1.5vw, 1.8rem); font-weight: 560; }
-.start { display: grid; grid-template-columns: 5fr 7fr; gap: 40px 48px; align-items: center; padding-inline-end: 0; }
+.code code { font-size: var(--t-small); line-height: 1.3; }
+.code a span { color: var(--c-on-surface-variant); font-weight: 520; }
+.start { display: grid; grid-template-columns: 5fr 7fr; gap: 40px 48px; align-items: center; }
 .start .say { margin-top: 1em; }
-pre { overflow-x: auto; margin: 0; padding: clamp(28px, 3.4vw, 68px) clamp(24px, 3vw, 60px); border-radius: var(--over) 0 0 var(--over); background: var(--_strong); font-size: clamp(1.1rem, 1.85vw, 2.3rem); line-height: 1.75; }
+pre { overflow-x: auto; margin: 0; padding: 24px 28px; border-radius: 28px; background: var(--_strong); font-size: var(--t-text); line-height: 1.75; }
 pre span { display: block; }
 .hello { display: grid; grid-template-columns: 7fr 5fr; gap: 32px 48px; align-items: end; }
 @media (width < 1100px) { .start, .hello { grid-template-columns: minmax(0, 1fr); } }

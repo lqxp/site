@@ -44,43 +44,44 @@ usePage(() => w.value.security.page[0]!, () => w.value.security.page[1]!)
 </template>
 
 <style scoped>
-.kept { padding: clamp(36px, 5vw, 96px) 0 var(--over); }
-.kept h1, .kept > .say, .check h2 { padding-inline: var(--gut); }
+.kept { padding: var(--top) 0 var(--over); }
+.kept h1, .kept > .say, .check h2 { margin-inline: var(--gut); }
 .kept > .say { margin-top: 1.1em; }
 dl { margin: 0; }
 dt { font-weight: 700; line-height: 1.1; letter-spacing: -.03em; }
-dd { margin: 0; font-size: clamp(1.15rem, 1.5vw, 1.8rem); font-weight: 540; line-height: 1.4; text-wrap: pretty; }
-.bands { margin-top: clamp(40px, 5vw, 100px); }
-.bands div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 48px; align-items: baseline; padding: clamp(20px, 2.2vw, 44px) var(--gut) clamp(10px, 1.1vw, 22px); background: var(--_soft); }
+dd { margin: 0; font-weight: 520; line-height: 1.45; text-wrap: pretty; }
+.bands { margin-top: 40px; }
+.bands div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 48px; align-items: baseline; padding: var(--row) var(--gut) 8px; background: var(--_soft); }
 .bands div:nth-child(even) { background: var(--_strong); }
-.bands dt { font-size: clamp(min(2rem, 10vw), 4.6vw, 5.8rem); line-height: 1.04; letter-spacing: -.036em; text-wrap: balance; }
+.bands dt { font-size: var(--t-small); line-height: 1.15; text-wrap: balance; }
 .bands a { display: flex; align-items: center; width: fit-content; min-height: 48px; font-size: .9em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: .22em; }
 .bands a:hover { text-decoration-color: currentColor; }
 .server, .audit { color: var(--sheet-on-ink); }
-.server { padding: clamp(56px, 6vw, 120px) 0 0; }
+.server { padding: var(--pad) 0 0; }
 .server h2 { padding-inline: var(--gut); }
 /* Two surfaces that hold each other, what is hidden is the larger. */
-.views { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: clamp(40px, 5vw, 100px); }
-.views > div { padding: clamp(32px, 3.4vw, 68px) var(--gut) calc(var(--over) * 2 + clamp(24px, 3vw, 60px)); border-radius: var(--over) var(--over) 0 0; }
-.views > div:first-child { margin-top: clamp(48px, 6vw, 120px); padding-right: calc(var(--over) + 40px); }
+.views { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: 40px; }
+.views > div { padding: 36px var(--gut) calc(var(--over) * 2 + 32px) var(--col); border-radius: var(--over) var(--over) 0 0; }
+.views > div:first-child { margin-top: 56px; padding-inline: var(--gut) calc(var(--over) + 24px); }
 .views > div + div { margin-left: calc(-1 * var(--over)); }
-.views h3 { font-size: clamp(min(2.5rem, 12.5vw), 5.4vw, 6.8rem); font-weight: 720; line-height: 1; letter-spacing: -.042em; }
+.views h3 { font-size: var(--t-show); font-weight: 720; line-height: 1.1; letter-spacing: -.03em; }
 ul { margin: 1.4em 0 0; padding: 0; list-style: none; }
-li { font-size: clamp(1.25rem, 1.8vw, 2.2rem); font-weight: 600; line-height: 1.25; }
-li + li { margin-top: .75em; }
-.trust { padding-block: clamp(32px, 3.4vw, 68px) calc(var(--over) + clamp(48px, 5vw, 96px)); }
+li { font-weight: 560; line-height: 1.35; }
+li + li { margin-top: .6em; }
+.trust { padding-block: 32px calc(var(--over) + 56px); }
 .trust .say { max-width: 34em; }
 .check { padding-inline: 0; padding-bottom: var(--over); }
-.open { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 48px clamp(48px, 6vw, 120px); align-items: start; }
+.open { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 32px clamp(48px, 6vw, 96px); align-items: start; }
 .open h2 { position: sticky; top: 48px; }
-.open dl { display: grid; gap: clamp(28px, 3.4vw, 64px); }
-.open dt { font-size: clamp(min(1.7rem, 13.6vw), 3vw, 3.8rem); }
+.open dl { display: grid; gap: 24px; }
+.open dt { font-size: var(--t-small); }
 .open dd { max-width: 27em; margin-top: .4em; }
 .audit .say { margin-top: 1em; }
 .report { display: grid; grid-template-columns: 7fr 5fr; gap: 40px 48px; align-items: end; }
 @media (width < 1000px) { .open, .report, .bands div { grid-template-columns: minmax(0, 1fr); } .open h2 { position: static; } }
 @media (width < 760px) {
   .views { grid-template-columns: minmax(0, 1fr); }
+  .views > div, .views > div:first-child { padding-inline: var(--gut); }
   .views > div:first-child { margin-top: 0; }
   .views > div + div { margin: calc(-1 * var(--over)) 0 0; }
 }

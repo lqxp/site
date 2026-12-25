@@ -12,10 +12,10 @@ const { w } = useWords()
 
 <style scoped>
 .why { z-index: 5; color: var(--sheet-on-ink); }
-h2 { font-size: clamp(1.2rem, 1.65vw, 1.85rem); font-weight: 650; }
-.big { margin-top: .5em; font-size: clamp(min(2.7rem, 13.5vw), 5.8vw, 7.6rem); line-height: 1.06; }
+h2 { font-size: var(--t-lead); font-weight: 650; }
+.big { margin-top: .4em; line-height: 1.14; }
 .big span { display: block; }
-footer { display: grid; grid-template-columns: auto 1fr minmax(0, 26em); gap: 24px 64px; align-items: last baseline; margin-top: clamp(48px, 6vw, 120px); font-size: clamp(1.125rem, 1.4vw, 1.6rem); font-weight: 540; line-height: 1.4; }
-strong { display: block; font-size: clamp(min(1.6rem, 12.8vw), 2.4vw, 3rem); font-weight: 720; line-height: 1.12; letter-spacing: -.03em; }
+footer { display: grid; grid-template-columns: auto 1fr minmax(0, 26em); gap: 24px 64px; align-items: last baseline; margin-top: clamp(36px, 4vw, 56px); font-weight: 520; line-height: 1.45; }
+strong { display: block; font-size: var(--t-small); font-weight: 720; line-height: 1.2; letter-spacing: -.03em; }
 @media (width < 1100px) { footer { grid-template-columns: 1fr; } }
 </style>

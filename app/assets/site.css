@@ -1,16 +1,33 @@
-/* The site's own layer over the app's tokens (app/qx/styles). Sizes follow the window; colours are the app's sheets. */
+/* The site's own layer over the app's tokens (app/qx/styles). Colours are the app's sheets; every size is one of the tokens below. */
 @font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2"); }
 
 :root {
-  --over: clamp(28px, 3.6vw, 64px);
-  --gut: clamp(20px, 4.6vw, 96px);
+  /* Type stops growing at 1200 px of window. With the text at 200 % on a phone, a title takes the width it has and no more: the min(). */
+  --t-home: clamp(min(2.625rem, 13vw), 6.3vw, 4.75rem);
+  --t-page: clamp(min(2.5rem, 12vw), 5vw, 3.75rem);
+  --t-section: clamp(min(1.8125rem, 10vw), 3.5vw, 2.625rem);
+  --t-show: clamp(min(1.5rem, 9vw), 2.6vw, 2rem);
+  --t-small: clamp(min(1.3125rem, 9vw), 1.9vw, 1.4375rem);
+  --t-lead: clamp(1.0625rem, 1.6vw, 1.1875rem);
+  --t-text: 1.0625rem;
+  --t-note: .9375rem;
+  /* A sheet runs the full width; what it holds sits in a column of 1160 px between two gutters. */
+  --gut: max(clamp(20px, 4.6vw, 48px), (100vw - 1160px) / 2);
+  --col: clamp(24px, 4vw, 48px);
+  --pad: clamp(52px, 7vw, 88px);
+  --top: clamp(24px, 3.6vw, 48px);
+  --row: clamp(14px, 1.6vw, 20px);
+  --over: clamp(28px, 3.4vw, 40px);
+  /* The app's pictures: a whole phone is 563 px high. */
+  --phone: 260px;
+  --computer: 860px;
   --mono: "JetBrains Mono", ui-monospace, monospace;
   --chat-bubble-r: var(--r-large-increased);
 }
 
 *, ::before, ::after { box-sizing: border-box; }
 html { background: var(--c-surface-container); color: var(--c-on-surface); font-family: var(--font); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
-body { margin: 0; overflow-x: clip; font-size: 1.125rem; line-height: 1.5; font-weight: 470; -webkit-font-smoothing: antialiased; }
+body { margin: 0; overflow-x: clip; font-size: var(--t-text); line-height: 1.5; font-weight: 470; -webkit-font-smoothing: antialiased; }
 /* Under the app's own rules, which are all in later layers. */
 @layer base {
   a { color: inherit; }
@@ -28,25 +45,27 @@ body { margin: 0; overflow-x: clip; font-size: 1.125rem; line-height: 1.5; font-
 ::selection { background: var(--sheet-ink); color: var(--sheet-on-ink); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.huge { font-size: clamp(min(3.4rem, 17vw), 10.2vw, 13rem); font-weight: 720; line-height: .92; letter-spacing: -.045em; text-wrap: balance; }
-.big { font-size: clamp(min(2.9rem, 14.5vw), 7.6vw, 9.5rem); font-weight: 720; line-height: .95; letter-spacing: -.04em; text-wrap: balance; }
-.say { font-size: clamp(1.25rem, 1.8vw, 2.1rem); font-weight: 520; line-height: 1.36; text-wrap: pretty; max-width: 27em; }
+.huge { font-size: var(--t-page); font-weight: 720; line-height: 1; letter-spacing: -.04em; text-wrap: balance; }
+.big { font-size: var(--t-section); font-weight: 720; line-height: 1.06; letter-spacing: -.032em; text-wrap: balance; }
+.say { font-size: var(--t-lead); font-weight: 500; line-height: 1.45; text-wrap: pretty; max-width: 29em; }
 
-/* With the text at 200 % on a phone, a title takes the width it has and no more: the min() of every large size. */
 /* The pile: each act lies on the one before, which waits underneath while it is covered. */
-.act { position: relative; margin-top: calc(-1 * var(--over)); border-radius: var(--over) var(--over) 0 0; padding: clamp(64px, 8.4vw, 168px) var(--gut) calc(clamp(64px, 8.4vw, 168px) + var(--over)); }
+.act { position: relative; margin-top: calc(-1 * var(--over)); border-radius: var(--over) var(--over) 0 0; padding: var(--pad) var(--gut) calc(var(--pad) + var(--over)); }
 .act:first-child { margin-top: 0; border-radius: 0; }
 
-.do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 28px; font-weight: 620; }
-.also { display: inline-flex; align-items: center; min-height: 48px; text-underline-offset: .22em; }
+.do { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 24px; font-weight: 620; }
+.also { display: inline-flex; align-items: center; min-height: 46px; text-underline-offset: .22em; }
 .go, .say, dd { overflow-wrap: anywhere; }
-.go { display: inline-flex; align-items: center; justify-content: center; min-height: 64px; padding: 10px 34px; border-radius: 40px; background: var(--sheet-ink); color: var(--_f); font-size: 1.2rem; font-weight: 700; text-align: center; text-decoration: none; transition: scale var(--m-expressive-fast-spatial-duration) var(--m-expressive-fast-spatial); }
+.go { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 8px 24px; border-radius: 24px; background: var(--sheet-ink); color: var(--_f); font-size: 1rem; font-weight: 680; text-align: center; text-decoration: none; transition: scale var(--m-expressive-fast-spatial-duration) var(--m-expressive-fast-spatial); }
 .go:hover { background: color-mix(in srgb, var(--sheet-ink) 88%, var(--_f)); }
 .go:active { scale: .96; }
 .go:focus-visible { outline-color: var(--sheet-ink); }
+/* A link after a text. */
+.more { margin-top: .6em; font-weight: 620; }
+.more a { display: inline-flex; align-items: center; min-height: 46px; text-decoration-thickness: 2px; text-underline-offset: .22em; }
 
 /* In the handbook's menus: the page opens on a drawing that moves. */
-.moves:is(i) { display: inline-block; margin-inline-start: .6em; padding: 1px 10px 2px; border-radius: 12px; background: var(--sheet-ink); color: var(--sheet-on-ink); font-size: .875rem; font-style: normal; font-weight: 650; line-height: 1.4; vertical-align: .08em; }
+.moves:is(i) { display: inline-block; margin-inline-start: .6em; padding: 1px 8px 2px; border-radius: 12px; background: var(--sheet-ink); color: var(--sheet-on-ink); font-size: .8125rem; font-style: normal; font-weight: 650; line-height: 1.4; vertical-align: .08em; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media (prefers-reduced-motion: no-preference) {

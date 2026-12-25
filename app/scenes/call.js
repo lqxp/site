@@ -31,7 +31,7 @@ run((stage, words) => {
     // Each column's own progress: [its first moment, its last]; the wave runs from left to right.
     const run = (i, from, to) => { const a = from + (to - from) * .6 * i / N; return ease(part(T, a, a + (to - from) * .4)) }
     const copy = ease(part(T, 3.62, 4.1)) * (1 - ease(part(T, 5.36, 5.62))), pause = ease(part(T, 4.62, 4.95)) * (1 - ease(part(T, 5.25, 5.4)))
-    const colour = ana ? C.copper : C.teal, rows = copy > 0 ? 3 : 1, lane = h / 3
+    const colour = ana ? C.blue : C.teal, rows = copy > 0 ? 3 : 1, lane = h / 3
 
     for (let r = rows - 1; r >= 0; r--) {
       // The first of the three is the one that goes on to Léo.

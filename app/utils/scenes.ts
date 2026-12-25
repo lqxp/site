@@ -5,15 +5,15 @@ import fr from '~/words/scenes/fr'
 /** The words of the scenes: one plain file per language. */
 export const sceneWords: Record<Language, SceneWords> = { en, fr }
 
-type Colour = 'copper' | 'teal' | 'olive' | 'blue' | 'green' | 'gold' | 'slate' | 'red'
+type Colour = 'blue' | 'teal' | 'leaf' | 'slate' | 'red'
 /** Each moment's sheet: its colour, its tone, and whether the white panel lies on it. A new colour is a new sheet. */
 export const scenes = {
-  message: [['copper'], ['copper', 'soft'], ['copper', 'strong'], ['copper'], ['copper', 'soft'], ['copper', 'strong'], ['olive', '', 'bare'], ['blue', '', 'bare'], ['teal'], ['teal', 'soft'], ['teal', 'strong']],
-  verify: [['copper'], ['copper', 'soft'], ['teal'], ['teal', 'strong'], ['red'], ['red', 'strong'], ['olive']],
-  call: [['copper'], ['copper', 'soft'], ['copper', 'strong'], ['copper'], ['blue'], ['blue', 'strong'], ['teal']],
-  keys: [['copper'], ['teal'], ['teal', 'soft'], ['olive'], ['red'], ['gold'], ['olive']],
-  stored: [['copper'], ['slate'], ['gold'], ['teal'], ['teal', 'soft'], ['olive']],
-  group: [['gold'], ['gold', 'soft'], ['slate'], ['copper'], ['copper', 'soft'], ['copper', 'strong']],
+  message: [['blue'], ['blue', 'soft'], ['blue', 'strong'], ['blue'], ['blue', 'soft'], ['blue', 'strong'], ['leaf', '', 'bare'], ['slate', '', 'bare'], ['teal'], ['teal', 'soft'], ['teal', 'strong']],
+  verify: [['blue'], ['blue', 'soft'], ['teal'], ['teal', 'strong'], ['red'], ['red', 'strong'], ['leaf']],
+  call: [['blue'], ['blue', 'soft'], ['blue', 'strong'], ['blue'], ['slate'], ['slate', 'strong'], ['teal']],
+  keys: [['blue'], ['teal'], ['teal', 'soft'], ['leaf'], ['red'], ['slate'], ['leaf']],
+  stored: [['blue'], ['slate'], ['red'], ['teal'], ['teal', 'soft'], ['leaf']],
+  group: [['teal'], ['teal', 'soft'], ['slate'], ['blue'], ['blue', 'soft'], ['blue', 'strong']],
 } as const satisfies Record<string, readonly (readonly [Colour, ('' | 'soft' | 'strong')?, 'bare'?])[]>
 export type SceneName = keyof typeof scenes
 

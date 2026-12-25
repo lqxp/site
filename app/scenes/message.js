@@ -24,7 +24,7 @@ function read(text) {
   for (const p of pieces) p.drawn = joins(p.sign) ? (joins(glyphs[p.g - 1]) ? '\u200D' : '') + p.sign + (joins(glyphs[p.g + 1]) ? '\u200D' : '') : p.sign
   const rest = n > m ? n - m + 1 : 0
   const E = figures(n), from = E.at
-  const zones = [['gold', 0, from], ['copper-ink', from, from + n], ['gold', from + n, E.sign], ['green', E.sign, E.sign + SIGNATURE], ['seal', E.sign + SIGNATURE, E.zero], ['slate', E.zero, SEAL], ['seal', SEAL, N]]
+  const zones = [['gold', 0, from], ['blue-ink', from, from + n], ['gold', from + n, E.sign], ['green', E.sign, E.sign + SIGNATURE], ['seal', E.sign + SIGNATURE, E.zero], ['slate', E.zero, SEAL], ['seal', SEAL, N]]
   return { text, glyphs, plain, secret, n, m, pieces, rest, E, zones, signEnd: E.sign + SIGNATURE }
 }
 let S
@@ -48,14 +48,14 @@ run((stage, words, refresh) => {
     const cell = down(Math.min(P.w * (small ? .695 : .715), P.h * .74) / SIDE), whole = down(cell * .76)
     // The squares' grid: as large as they can be, never higher than wide.
     let cols = 1, pitch = 0
-    for (let c = 1; c <= S.m; c++) { const rows = Math.ceil(S.m / c), p = Math.min(P.w * .93 / c, P.h * .8 / rows, P.w * .42); if (c >= rows && p > pitch + .5) { cols = c; pitch = p } }
+    for (let c = 1; c <= S.m; c++) { const rows = Math.ceil(S.m / c), p = Math.min(P.w * .93 / c, P.h * .8 / rows, P.w * .42, 140); if (c >= rows && p > pitch + .5) { cols = c; pitch = p } }
     const rows = Math.ceil(S.m / cols), at = S.E.at & 63
     L = { P, b, cell, whole, pitch, cols, rows, cx: P.x + P.w / 2, cy: P.y + P.h / 2, line: P.w / (Math.max(12, S.m) + 1.2), focus: at + S.m / 2,
       x: snap(P.x + (small ? 14 : P.w * .055)), y: snap(P.y + (P.h - cell * SIDE) / 2) }
 
     // The Poste's rows: one an hour, busier in the evening than at night.
-    const gx = small ? 12 : clamp(innerWidth * .02, 12, 40), x = Math.round(gx + (small ? 40 : 74))
-    const s = small ? 15 : Math.round(clamp(W / 29, 22, 48)), row = s + Math.max(3, Math.round(s * .17)), most = Math.floor((W - x - (small ? 12 : 28)) / row)
+    const gx = small ? 12 : P.x + 12, x = Math.round(gx + (small ? 40 : 60)), end = small ? W - 12 : P.x + P.w - 12
+    const s = small ? 15 : Math.round(clamp(P.w / 29, 18, 26)), row = s + Math.max(3, Math.round(s * .17)), most = Math.floor((end - x) / row)
     const counts = Array.from({ length: HOURS }, (_, i) => Math.round(most * clamp(.8 + .16 * Math.sin(((i + 12) % 24 - 13) / 24 * 2 * Math.PI) + .09 * Math.sin(i * 12.9), .5, 1)))
     wall = { x, s, row, rows: counts, top: Math.round(H * (small ? .62 : .66)) - OURS * row, slot: Math.max(2, Math.floor(counts[OURS] * .55)) }
     hours.style.left = `${gx}px`; hours.style.lineHeight = `${row}px`
@@ -74,9 +74,9 @@ run((stage, words, refresh) => {
     const probe = 4
     lay(probe, 'max-content')
     const natural = el.offsetWidth / probe, lines = Math.round(el.offsetHeight / (22 * probe))
-    let u = Math.min(wide / (natural + 32), P.h * .62 / (40 + 22 * lines))
+    let u = Math.min(wide / (natural + 32), P.h * .62 / (40 + 22 * lines), 2.6)
     // A long sentence takes several lines, then smaller letters, then scrolls inside.
-    const large = (small ? 40 : 58) / 16, least = (small ? 19 : 22) / 16
+    const large = (small ? 36 : 40) / 16, least = (small ? 17 : 19) / 16
     if (u < large * .72) {
       const one = u
       for (u = large; ; u = Math.max(least, u * .92)) {
@@ -131,7 +131,7 @@ run((stage, words, refresh) => {
   /** The bubble's pieces: slices of it, then a square each, then one line of the envelope. */
   function pieces(X, leo) {
     const { b, P, cx, cy, pitch, cols, rows } = L, { m } = S
-    const open = part(X, 0, 1), ink = leo ? C['on-surface'] : C.ink, from = leo ? C.still : C.copper
+    const open = part(X, 0, 1), ink = leo ? C['on-surface'] : C.ink, from = leo ? C.still : C.blue
     const bx = leo ? P.x : P.x + P.w - b.w, by = cy - b.h / 2
     const free = ease(part(open, .12, .34)), apart = ease(part(open, .24, 1)), line = part(X, 3, 3.2)
     // Free of the edge first: the hollow corners close, the straight ones round.
@@ -162,14 +162,14 @@ run((stage, words, refresh) => {
       const L0 = slice[0] <= bx + off + .5, R0 = slice[0] + slice[2] >= bx + off + b.w - .5, T0 = slice[1] <= by + .5, B0 = slice[1] + slice[3] >= by + b.h - .5
       const flip = part(X, 1 + i * .495 / Math.max(1, m - 1), 1.5 + i * .495 / Math.max(1, m - 1)), code = part(X, 2 + i * .495 / Math.max(1, m - 1), 2.5 + i * .495 / Math.max(1, m - 1))
       const shape = () => g.roundRect(q[0], q[1], Math.max(0, q[2] + (k < .02 && !R0 ? .6 : 0)), Math.max(0, q[3] + (v < .02 && !B0 ? .6 : 0)), line ? t * (1 - line) : [corner('l', L0, T0), corner('r', R0, T0), corner('r', R0, B0), corner('l', L0, B0)])
-      if (pass !== 1) { g.fillStyle = (code < 1 ? from : C['copper-ink']).css; g.beginPath(); shape(); g.fill() }
+      if (pass !== 1) { g.fillStyle = (code < 1 ? from : C['blue-ink']).css; g.beginPath(); shape(); g.fill() }
       if (!pass || (still && !flip)) continue
 
       // The sign, then its byte, then what the cipher makes of it: each pushes the one before out of the square.
       const mx = q[0] + q[2] / 2, my = mix(y + (row ? 11 : 22) * b.u, q[1] + q[3] / 2, v), hexed = q[2] * .5, plus = `+${number(S.rest, words.lang)}`, size = rest ? Math.min(hexed, q[2] * 1.45 / plus.length) : hexed
       const push = ease(flip), then = ease(code)
       const marks = () => {
-        if (code > 0 && code < 1) { g.fillStyle = C['copper-ink'].css; g.fillRect(q[0], q[1] + (1 - then) * q[3], q[2], q[3]) }
+        if (code > 0 && code < 1) { g.fillStyle = C['blue-ink'].css; g.fillRect(q[0], q[1] + (1 - then) * q[3], q[2], q[3]) }
         if (flip < 1) {
           if (rest) written(b.others, q[0], q[1] - push * q[3], ink)
           else { const big = mix(16 * b.u, small * .66, k), gx = mix(slice[0] - l + (x0 + x1) / 2, mx, k); sign(p.drawn, 'text', 470, big, gx, my - push * q[3] + big * .34, ink) }

@@ -20,7 +20,7 @@ export function along(path, T) {
 }
 
 const root = document.documentElement
-const NAMES = ['ink', 'on-ink', 'on-surface', 'surface', 'still', 'quiet', 'copper', 'copper-ink', 'teal', 'teal-ink', 'olive', 'blue', 'green', 'gold', 'slate', 'red', 'seal', 'gold-ink']
+const NAMES = ['ink', 'on-ink', 'on-surface', 'surface', 'still', 'quiet', 'blue', 'blue-ink', 'teal', 'teal-ink', 'leaf', 'green', 'gold', 'slate', 'red', 'seal', 'gold-ink']
 const FACES = { text: '"SN Pro"', bytes: '"JetBrains Mono"' }
 /** The page's colours: { css, rgb } by name. */
 export const C = {}
@@ -81,10 +81,10 @@ function stage(view, still, alone) {
       s.W = view.clientWidth; s.H = view.clientHeight
       const w = Math.round(s.W * s.dpr), h = Math.round(s.H * s.dpr)
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h }
-      s.small = still || (alone ? s.W : innerWidth) < 760
+      s.small = still || (alone ? s.W < 560 : innerWidth < 760)
       /** The white panel, in the canvas. */
       if (still) s.P = { x: 10, y: 10, w: s.W - 20, h: s.H - 20, r: 26 }
-      else if (alone) { const e = s.small ? 10 : 14; s.P = { x: e, y: e, w: s.W - 2 * e, h: s.H - 2 * e, r: s.small ? 26 : 36 } }
+      else if (alone) s.P = { x: 10, y: 10, w: s.W - 20, h: s.H - 20, r: 26 }
       else {
         const panel = document.querySelector('.scene .place .panel'), v = view.getBoundingClientRect(), base = panel.parentElement.getBoundingClientRect(), p = panel.getBoundingClientRect()
         s.P = { x: p.left - v.left, y: p.top - base.top, w: p.width, h: p.height, r: parseFloat(getComputedStyle(panel).borderTopLeftRadius) }
