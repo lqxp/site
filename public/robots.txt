@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://getqxchat.com/sitemap.xml
