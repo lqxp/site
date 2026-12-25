@@ -48,4 +48,3 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 *.swp
-content/github.json

@@ -1,9 +1,6 @@
 {
   "name": "qxchat-site",
   "dependencies": {
-    "@nuxtjs/seo": "^5.3.16",
-    "lenis": "^1.3.27",
-    "lottie-web": "^5.13.0",
     "marked": "^18.1.2",
     "nuxt": "^4.4.8",
     "vue": "^3.5.35",
@@ -12,15 +9,11 @@
   "private": true,
   "scripts": {
     "dev": "nuxt dev",
-    "build": "bun run tokens && nuxt generate",
-    "build:server": "bun run tokens && nuxt build",
+    "build": "nuxt generate && cp .output/public/404/index.html .output/public/404.html && rm -rf .output/public/404 .output/public/200.html .output/public/_nuxt/builds .output/public/_nuxt/*.js .output/public/_nuxt/error-*.css",
     "preview": "bunx serve .output/public",
-    "tokens": "bun scripts/build-tokens.ts",
-    "icons": "bun scripts/build-icons.ts",
+    "typecheck": "nuxt typecheck",
+    "sync": "bun scripts/sync-app.ts",
     "postinstall": "nuxt prepare"
   },
-  "type": "module",
-  "devDependencies": {
-    "@material/material-color-utilities": "^0.4.0"
-  }
+  "type": "module"
 }

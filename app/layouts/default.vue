@@ -1,38 +1,19 @@
 <script setup lang="ts">
-useSchemaOrg([
-  {
-    '@type': 'Organization',
-    '@id': 'https://getqxchat.com/#organization',
-    'name': 'QxChat',
-    'url': 'https://getqxchat.com/',
-    'logo': 'https://getqxchat.com/app-icon.svg',
-    'sameAs': ['https://github.com/lqxp', 'https://discord.wf/qxchat'],
-  },
-  {
-    '@type': 'WebSite',
-    '@id': 'https://getqxchat.com/#website',
-    'url': 'https://getqxchat.com/',
-    'name': 'QxChat',
-    'inLanguage': 'en',
-    'publisher': { '@id': 'https://getqxchat.com/#organization' },
-  },
-])
+const { lang, w } = useWords()
+useHead({ htmlAttrs: { lang } })
 </script>
 
 <template>
-  <div class="shell">
+  <div>
+    <a class="skip" href="#main">{{ w.nav.skip }}</a>
     <SiteNav />
-    <SiteTabBar />
-    <main id="main" tabindex="-1">
-      <slot />
-    </main>
+    <main id="main" tabindex="-1"><slot /></main>
     <SiteFooter />
   </div>
 </template>
 
-<style>
-@layer components {
-  .shell { min-height: 100dvh; display: flex; flex-direction: column; }
-  .shell > main { flex: 1; outline: none; }
-}
+<style scoped>
+.skip { position: absolute; z-index: 9; left: 16px; top: -100px; padding: 14px 20px; border-radius: 26px; background: var(--sheet-ink); color: var(--sheet-on-ink); font-weight: 700; }
+.skip:focus { top: 16px; }
+main { outline: none; }
 </style>

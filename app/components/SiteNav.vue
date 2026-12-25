@@ -1,0 +1,35 @@
+<script setup lang="ts">
+import MaterialSymbol from '~/qx/ui/icons/MaterialSymbol.vue'
+import { palette } from '~/qx/ui/icons/symbols'
+
+const { w, to, others } = useWords()
+const route = useRoute()
+</script>
+
+<template>
+  <header class="nav" :class="{ lit: route.meta.lit }" :data-sheet="route.meta.sheet ?? 'blue'">
+    <NuxtLink :to="to('/')" class="mark"><img src="/app-icon.svg" alt="" width="44" height="44">QxChat</NuxtLink>
+    <nav :aria-label="w.nav.menu">
+      <NuxtLink :to="to('/wiki')">{{ w.nav.handbook }}</NuxtLink>
+      <NuxtLink :to="to('/security')">{{ w.nav.security }}</NuxtLink>
+      <a :href="links.github" rel="noopener">{{ w.nav.code }}</a>
+    </nav>
+    <!-- With more than two languages, the footer's list. -->
+    <a v-if="others.length > 1" class="lang" href="#languages">{{ w.nav.languages }}</a>
+    <NuxtLink v-else class="lang" :to="others[0]!.to" :hreflang="others[0]!.lang" :lang="others[0]!.lang">{{ others[0]!.name }}</NuxtLink>
+    <button type="button" class="theme" data-theme-switch :aria-label="w.nav.theme"><MaterialSymbol :icon="palette" /></button>
+  </header>
+</template>
+
+<style scoped>
+.nav { position: relative; z-index: 1; display: flex; align-items: center; gap: 4px; padding: clamp(14px, 1.9vw, 32px) calc(var(--gut) - 16px) 0 var(--gut); font-size: 1.0625rem; font-weight: 620; }
+nav { display: flex; margin-left: auto; }
+a { display: inline-flex; align-items: center; min-height: 48px; padding-inline: 16px; border-radius: 24px; text-decoration: none; }
+a:not(.mark):hover, .theme:hover { background: var(--_strong); }
+a:not(.mark):active, .theme:active { background: var(--_soft); }
+a[aria-current="page"]:not(.mark) { background: var(--_strong); }
+.mark { gap: 12px; padding: 0; font-size: 1.5rem; font-weight: 720; letter-spacing: -.02em; }
+.theme { display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 24px; background: none; cursor: pointer; }
+:root:not(.js) .theme { display: none; }
+@media (width < 760px) { nav { display: none; } .lang { margin-left: auto; } }
+</style>

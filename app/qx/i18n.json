@@ -1,0 +1,543 @@
+{
+ "en": {
+  "members": {
+   "openProfile": "Open profile of {username}"
+  },
+  "composer": {
+   "emoji": "Emoji",
+   "record": "Record a voice message",
+   "tray": {
+    "open": "More to send"
+   }
+  },
+  "message": {
+   "edited": "edited",
+   "reply": "Reply",
+   "edit": "Edit",
+   "copy": "Copy",
+   "replyTo": "Reply to {user}",
+   "moreReactions": "More reactions",
+   "react": "React",
+   "actions": "Message actions",
+   "more": "More",
+   "info": "Message info",
+   "history": "Edit history",
+   "seenBy": "Seen by {count}",
+   "play": "Play",
+   "pause": "Pause",
+   "tick": {
+    "sending": "Sending",
+    "sent": "Sent",
+    "delivered": "Delivered",
+    "read": "Read"
+   }
+  },
+  "call": {
+   "voice": "Voice call",
+   "video": "Video call",
+   "verified": "Audio and video are end-to-end encrypted.",
+   "remoteVideo": "Video of {name}",
+   "localVideo": "Your camera",
+   "peer": {
+    "muted": "{name}'s microphone is off"
+   },
+   "keyChanged": "Key changed · check",
+   "slow": "Slow connection",
+   "screen": {
+    "view": {
+     "tools": "Screen view",
+     "fit": "Fill the tile",
+     "fill": "Fit the whole screen",
+     "zoomIn": "Zoom in",
+     "zoomOut": "Zoom out",
+     "reset": "Reset zoom",
+     "fullscreen": "Full screen",
+     "exitFullscreen": "Leave full screen",
+     "popOut": "Pop out",
+     "popIn": "Bring back"
+    }
+   }
+  },
+  "qxp2": {
+   "unnamed": "(no name)",
+   "verified": "verified",
+   "awaiting": "waiting",
+   "composer": {
+    "placeholder": "Message",
+    "send": "Send",
+    "sendSilently": "Send silently"
+   },
+   "status": {
+    "acked": "accepted by the server",
+    "included": "in the signed feed"
+   }
+  },
+  "shell": {
+   "back": "Back",
+   "cancel": "Cancel",
+   "conversation": {
+    "older": "Show older messages",
+    "latest": "Latest messages",
+    "newMessages": {
+     "one": "{count} new message",
+     "other": "{count} new messages"
+    },
+    "unread": "{count} unread",
+    "timerLine": "Disappearing messages: {timer}"
+   },
+   "message": {
+    "deleted": "Message deleted",
+    "unsupported": "This message needs a newer QxChat.",
+    "unsupportedLearnMore": "Learn more",
+    "unsupportedHelp": "It was written with a kind of content this version cannot show yet. Reload the page or update the app to read it; the message is kept on this device.",
+    "from": "Message from {name} at {time}",
+    "reactWith": "React with {emoji}",
+    "reactionCount": "{emoji}: {count}",
+    "replies": {
+     "one": "{count} reply",
+     "other": "{count} replies"
+    },
+    "replyMissing": "Original message unavailable",
+    "jumpToOriginal": "Show the original message from {name}",
+    "edited": "edited"
+   },
+   "settings": {
+    "title": "Settings"
+   },
+   "contact": {
+    "blockedBadge": "blocked"
+   },
+   "reactions": {
+    "picker": "Choose a reaction"
+   },
+   "composer": {
+    "replyingTo": "Replying to {name}",
+    "editing": "Editing your message",
+    "cancelReply": "Cancel the reply",
+    "cancelEdit": "Cancel the edit",
+    "saveEdit": "Save"
+   },
+   "privacy": {
+    "timer": {
+     "off": "Off",
+     "min1": "1 minute",
+     "min5": "5 minutes",
+     "hour1": "1 hour",
+     "hour8": "8 hours",
+     "day1": "1 day",
+     "week1": "1 week",
+     "week4": "4 weeks"
+    }
+   },
+   "attachment": {
+    "kind": {
+     "image": "Photo",
+     "video": "Video",
+     "audio": "Audio",
+     "voice": "Voice message",
+     "file": "File"
+    },
+    "preview": {
+     "image": "Photo preview",
+     "video": "Video preview"
+    },
+    "openImage": "Open the photo",
+    "loading": "Loading",
+    "uploading": "Sending, {percent}%",
+    "downloading": "Downloading, {percent}%",
+    "scheduled": "Downloads shortly",
+    "expired": "No longer on the server",
+    "failed": {
+     "corrupt": "The file arrived damaged.",
+     "missing": "The server no longer has this file.",
+     "refused": "This file was refused: it is not what it claims to be.",
+     "cancelled": "Transfer cancelled.",
+     "serverRefused": "The server refused the transfer."
+    },
+    "download": "Download",
+    "retry": "Retry",
+    "save": "Save"
+   },
+   "deleteForEveryone": {
+    "action": "Delete for everyone"
+   },
+   "nav": {
+    "chats": "Chats",
+    "calls": "Calls",
+    "people": "People"
+   },
+   "me": "You, {status}",
+   "status": {
+    "online": "Available",
+    "idle": "Back soon",
+    "doNotDisturb": "Do not disturb",
+    "invisible": "Invisible"
+   }
+  },
+  "chatList": {
+   "addByQr": "Add by QR code",
+   "search": "Search chats and messages",
+   "searchShort": "Search",
+   "searchKey": "Ctrl K",
+   "filter": "Filter chats",
+   "filters": {
+    "all": "All",
+    "unread": "Unread",
+    "groups": "Groups"
+   },
+   "network": {
+    "waiting": "Waiting for network",
+    "reconnecting": "Reconnecting…"
+   },
+   "loading": "Loading chats",
+   "noMatch": "No chat matches.",
+   "keyChanged": "key changed",
+   "draft": "Draft:",
+   "mention": "Mentions you",
+   "actions": "Chat actions",
+   "pinned": "Pinned",
+   "archived": "Archived · {count}",
+   "back": "Back to chats",
+   "closeSearch": "Close the search"
+  },
+  "conversation": {
+   "keyChanged": "Key changed",
+   "checkFailed": "Numbers differ",
+   "check": "Check",
+   "search": "Search in chat",
+   "info": "Chat info",
+   "notVerified": "Not verified yet",
+   "settingsHint": "Disappearing messages, mute, typing",
+   "danger": "Block or remove",
+   "intro": "Only you and {name} can read these messages. Not even the server.",
+   "introServer": "The server cannot read these messages.",
+   "typing": "{name} is typing",
+   "disappear": "Messages disappear after {timer}",
+   "keyChangedEvent": "{name}'s safety key changed",
+   "myKeyChangedEvent": "Your safety key changed",
+   "placeholderShort": "Message",
+   "keyGate": {
+    "title": "{name}'s key changed",
+    "failed": "Your numbers with {name} don't match",
+    "recheck": "Check that it is really {name} before you continue.",
+    "body": "Until you verify it again or continue, nothing you send reaches {name}.",
+    "verify": "Verify again",
+    "send": "Continue anyway",
+    "notSent": "Not sent: you have not confirmed this contact's key."
+   }
+  },
+  "groups": {
+   "poll": {
+    "close": "Close poll",
+    "kindClosed": "Poll closed",
+    "one": "One answer",
+    "several": "Several answers",
+    "public": "Votes are public",
+    "votersCount": {
+     "one": "{count} voter",
+     "other": "{count} voters"
+    },
+    "share": "{share}%"
+   }
+  },
+  "forward": {
+   "mark": "Forwarded"
+  },
+  "pins": {
+   "mark": "Pinned"
+  },
+  "saved": {
+   "mark": "Saved"
+  },
+  "receipts": {
+   "lost": {
+    "message": "Not sent: it waited too long for the new key to be confirmed.",
+    "edit": "Change not sent: the other person still sees the earlier text.",
+    "delete": "Not deleted for the other person, who still has this message.",
+    "maybeMessage": "May not have arrived: it was sent, but nothing confirmed it.",
+    "unknown": "Something about this message did not reach the other person. Update QxChat to see what."
+   },
+   "sendAgain": "Send again",
+   "notSentYet": "Not sent yet"
+  },
+  "voice": {
+   "send": "Send voice message",
+   "position": "Position in the voice message",
+   "speed": "Playback speed {speed}"
+  }
+ },
+ "fr": {
+  "members": {
+   "openProfile": "Ouvrir le profil de {username}"
+  },
+  "composer": {
+   "emoji": "Emoji",
+   "record": "Enregistrer un message vocal",
+   "tray": {
+    "open": "Plus d’options d’envoi"
+   }
+  },
+  "message": {
+   "edited": "modifié",
+   "reply": "Répondre",
+   "edit": "Modifier",
+   "copy": "Copier",
+   "replyTo": "Répondre à {user}",
+   "moreReactions": "Plus de réactions",
+   "react": "Réagir",
+   "actions": "Actions du message",
+   "more": "Plus",
+   "info": "Infos du message",
+   "history": "Historique des modifications",
+   "seenBy": "Vu par {count}",
+   "play": "Lire",
+   "pause": "Pause",
+   "tick": {
+    "sending": "Envoi",
+    "sent": "Envoyé",
+    "delivered": "Distribué",
+    "read": "Lu"
+   }
+  },
+  "call": {
+   "voice": "Appel vocal",
+   "video": "Appel vidéo",
+   "verified": "Le son et la vidéo sont chiffrés de bout en bout.",
+   "remoteVideo": "Vidéo de {name}",
+   "localVideo": "Ta caméra",
+   "peer": {
+    "muted": "Le micro de {name} est coupé"
+   },
+   "keyChanged": "Clé changée · vérifier",
+   "slow": "Connexion lente",
+   "screen": {
+    "view": {
+     "tools": "Affichage de l'écran",
+     "fit": "Remplir la vignette",
+     "fill": "Afficher tout l'écran",
+     "zoomIn": "Zoom avant",
+     "zoomOut": "Zoom arrière",
+     "reset": "Réinitialiser le zoom",
+     "fullscreen": "Plein écran",
+     "exitFullscreen": "Quitter le plein écran",
+     "popOut": "Détacher",
+     "popIn": "Rattacher"
+    }
+   }
+  },
+  "qxp2": {
+   "unnamed": "(sans nom)",
+   "verified": "vérifié",
+   "awaiting": "en attente",
+   "composer": {
+    "placeholder": "Message",
+    "send": "Envoyer",
+    "sendSilently": "Envoyer sans son"
+   },
+   "status": {
+    "acked": "accepté par le serveur",
+    "included": "dans le flux signé"
+   }
+  },
+  "shell": {
+   "back": "Retour",
+   "cancel": "Annuler",
+   "conversation": {
+    "older": "Afficher les messages plus anciens",
+    "latest": "Derniers messages",
+    "newMessages": {
+     "one": "{count} nouveau message",
+     "many": "{count} de nouveaux messages",
+     "other": "{count} nouveaux messages"
+    },
+    "unread": {
+     "one": "{count} non lu",
+     "many": "{count} non lus",
+     "other": "{count} non lus"
+    },
+    "timerLine": "Messages éphémères : {timer}"
+   },
+   "message": {
+    "deleted": "Message supprimé",
+    "unsupported": "Ce message nécessite un QxChat plus récent.",
+    "unsupportedLearnMore": "En savoir plus",
+    "unsupportedHelp": "Il contient un type de contenu que cette version ne sait pas encore afficher. Recharge la page ou mets l’application à jour pour le lire ; le message reste sur cet appareil.",
+    "from": "Message de {name} à {time}",
+    "reactWith": "Réagir avec {emoji}",
+    "reactionCount": "{emoji} : {count}",
+    "replies": {
+     "one": "{count} réponse",
+     "many": "{count} de réponses",
+     "other": "{count} réponses"
+    },
+    "replyMissing": "Message d'origine indisponible",
+    "jumpToOriginal": "Afficher le message d'origine de {name}",
+    "edited": "modifié"
+   },
+   "settings": {
+    "title": "Paramètres"
+   },
+   "contact": {
+    "blockedBadge": "bloqué"
+   },
+   "reactions": {
+    "picker": "Choisir une réaction"
+   },
+   "composer": {
+    "replyingTo": "Réponse à {name}",
+    "editing": "Modification de ton message",
+    "cancelReply": "Annuler la réponse",
+    "cancelEdit": "Annuler la modification",
+    "saveEdit": "Enregistrer"
+   },
+   "privacy": {
+    "timer": {
+     "off": "Désactivés",
+     "min1": "1 minute",
+     "min5": "5 minutes",
+     "hour1": "1 heure",
+     "hour8": "8 heures",
+     "day1": "1 jour",
+     "week1": "1 semaine",
+     "week4": "4 semaines"
+    }
+   },
+   "attachment": {
+    "kind": {
+     "image": "Photo",
+     "video": "Vidéo",
+     "audio": "Audio",
+     "voice": "Message vocal",
+     "file": "Fichier"
+    },
+    "preview": {
+     "image": "Aperçu de la photo",
+     "video": "Aperçu de la vidéo"
+    },
+    "openImage": "Ouvrir la photo",
+    "loading": "Chargement",
+    "uploading": "Envoi, {percent} %",
+    "downloading": "Téléchargement, {percent} %",
+    "scheduled": "Téléchargement imminent",
+    "expired": "N'est plus sur le serveur",
+    "failed": {
+     "corrupt": "Le fichier est arrivé endommagé.",
+     "missing": "Le serveur n'a plus ce fichier.",
+     "refused": "Ce fichier a été refusé : il n'est pas ce qu'il prétend être.",
+     "cancelled": "Transfert annulé.",
+     "serverRefused": "Le serveur a refusé le transfert."
+    },
+    "download": "Télécharger",
+    "retry": "Réessaier",
+    "save": "Enregistrer"
+   },
+   "deleteForEveryone": {
+    "action": "Supprimer pour tous"
+   },
+   "nav": {
+    "chats": "Discussions",
+    "calls": "Appels",
+    "people": "Personnes"
+   },
+   "me": "Toi, {status}",
+   "status": {
+    "online": "Disponible",
+    "idle": "Je reviens",
+    "doNotDisturb": "Ne pas déranger",
+    "invisible": "Invisible"
+   }
+  },
+  "chatList": {
+   "addByQr": "Ajouter par QR code",
+   "search": "Rechercher discussions et messages",
+   "searchShort": "Rechercher",
+   "searchKey": "Ctrl K",
+   "filter": "Filtrer les discussions",
+   "filters": {
+    "all": "Toutes",
+    "unread": "Non lues",
+    "groups": "Groupes"
+   },
+   "network": {
+    "waiting": "En attente du réseau",
+    "reconnecting": "Reconnexion…"
+   },
+   "loading": "Chargement des discussions",
+   "noMatch": "Aucune discussion ne correspond.",
+   "keyChanged": "clé changée",
+   "draft": "Brouillon :",
+   "mention": "Te mentionne",
+   "actions": "Actions de la discussion",
+   "pinned": "Épinglée",
+   "archived": "Archivées · {count}",
+   "back": "Retour aux discussions",
+   "closeSearch": "Fermer la recherche"
+  },
+  "conversation": {
+   "keyChanged": "Clé modifiée",
+   "checkFailed": "Numéros différents",
+   "check": "Vérifier",
+   "search": "Rechercher dans la discussion",
+   "info": "Infos de la discussion",
+   "notVerified": "Pas encore vérifié",
+   "settingsHint": "Messages éphémères, sourdine, saisie",
+   "danger": "Bloquer ou retirer",
+   "intro": "Il n’y a que toi et {name} pour lire ces messages. Pas même le serveur.",
+   "introServer": "Le serveur ne peut pas lire ces messages.",
+   "typing": "{name} écrit",
+   "disappear": "Les messages disparaissent après {timer}",
+   "keyChangedEvent": "La clé de sécurité de {name} a changé",
+   "myKeyChangedEvent": "Ta clé de sécurité a changé",
+   "placeholderShort": "Message",
+   "keyGate": {
+    "title": "La clé de {name} a changé",
+    "failed": "Tes numéros avec {name} ne correspondent pas",
+    "recheck": "Vérifie que c’est bien {name} avant de continuer.",
+    "body": "Tant que tu n’as pas vérifié à nouveau ou choisi de continuer, rien de ce que tu envoies ne part.",
+    "verify": "Vérifier à nouveau",
+    "send": "Continuer quand même",
+    "notSent": "Non envoyé : tu n’as pas confirmé la clé de ce contact."
+   }
+  },
+  "groups": {
+   "poll": {
+    "close": "Clore le sondage",
+    "kindClosed": "Sondage clos",
+    "one": "Une réponse",
+    "several": "Plusieurs réponses",
+    "public": "Les votes sont publics",
+    "votersCount": {
+     "one": "{count} votant",
+     "many": "{count} de votants",
+     "other": "{count} votants"
+    },
+    "share": "{share} %"
+   }
+  },
+  "forward": {
+   "mark": "Transféré"
+  },
+  "pins": {
+   "mark": "Épinglé"
+  },
+  "saved": {
+   "mark": "Enregistré"
+  },
+  "receipts": {
+   "lost": {
+    "message": "Non envoyé : l’attente de la confirmation de la nouvelle clé a été trop longue.",
+    "edit": "Modification non envoyée : l’autre personne voit encore l’ancien texte.",
+    "delete": "Non supprimé chez l’autre personne, qui a encore ce message.",
+    "maybeMessage": "Peut-être pas arrivé : envoyé, mais rien ne l’a confirmé.",
+    "unknown": "Une partie de ce message n’est pas arrivée chez l’autre personne. Mets QxChat à jour pour savoir laquelle."
+   },
+   "sendAgain": "Renvoyer",
+   "notSentYet": "Pas encore envoyé"
+  },
+  "voice": {
+   "send": "Envoyer le message vocal",
+   "position": "Position dans le message vocal",
+   "speed": "Vitesse de lecture {speed}"
+  }
+ }
+}

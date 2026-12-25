@@ -1,0 +1,53 @@
+/* The site's own layer over the app's tokens (app/qx/styles). Sizes follow the window; colours are the app's sheets. */
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2"); }
+
+:root {
+  --over: clamp(28px, 3.6vw, 64px);
+  --gut: clamp(20px, 4.6vw, 96px);
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --chat-bubble-r: var(--r-large-increased);
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+html { background: var(--c-surface-container); color: var(--c-on-surface); font-family: var(--font); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; overflow-x: clip; font-size: 1.125rem; line-height: 1.5; font-weight: 470; -webkit-font-smoothing: antialiased; }
+/* Under the app's own rules, which are all in later layers. */
+@layer base {
+  a { color: inherit; }
+  h1, h2, h3, p { margin: 0; }
+  button { font: inherit; color: inherit; }
+}
+
+/* The light theme's colours, kept in both themes: the bright surfaces of the pile. */
+.lit { color: var(--c-on-surface); }
+.lit[data-sheet] { color: var(--_ink); }
+.lit[data-sheet="chat"] { --_f: var(--chat-light); }
+/* And the dark theme's, kept in both. */
+.deep:not([data-sheet]) { color: var(--c-on-surface); }
+:focus-visible { outline: 4px solid currentColor; outline-offset: 4px; }
+::selection { background: var(--sheet-ink); color: var(--sheet-on-ink); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.huge { font-size: clamp(3.4rem, 10.2vw, 13rem); font-weight: 720; line-height: .92; letter-spacing: -.045em; text-wrap: balance; }
+.big { font-size: clamp(2.9rem, 7.6vw, 9.5rem); font-weight: 720; line-height: .95; letter-spacing: -.04em; text-wrap: balance; }
+.say { font-size: clamp(1.25rem, 1.8vw, 2.1rem); font-weight: 520; line-height: 1.36; text-wrap: pretty; max-width: 27em; }
+
+/* The pile: each act lies on the one before, which waits underneath while it is covered. */
+.act { position: relative; margin-top: calc(-1 * var(--over)); border-radius: var(--over) var(--over) 0 0; padding: clamp(64px, 8.4vw, 168px) var(--gut) calc(clamp(64px, 8.4vw, 168px) + var(--over)); }
+.act:first-child { margin-top: 0; border-radius: 0; }
+
+.do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 28px; font-weight: 620; }
+.also { display: inline-flex; align-items: center; min-height: 48px; text-underline-offset: .22em; }
+.go { display: inline-flex; align-items: center; justify-content: center; min-height: 64px; padding: 10px 34px; border-radius: 40px; background: var(--sheet-ink); color: var(--_f); font-size: 1.2rem; font-weight: 700; text-decoration: none; white-space: nowrap; transition: scale var(--m-expressive-fast-spatial-duration) var(--m-expressive-fast-spatial); }
+.go:hover { background: color-mix(in srgb, var(--sheet-ink) 88%, var(--_f)); }
+.go:active { scale: .96; }
+.go:focus-visible { outline-color: var(--sheet-ink); }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  @supports (animation-timeline: view()) {
+    .act:not(:last-child) { animation: act-wait linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    @keyframes act-wait { to { transform: translateY(62vh); } }
+  }
+}

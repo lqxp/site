@@ -1,23 +1,12 @@
 {
   "name": "QxChat",
   "short_name": "QxChat",
-  "description": "End-to-end encrypted chat in real time. No phone number, no email, no IP logs.",
-  "start_url": "https://getqxchat.com/",
-  "scope": "https://getqxchat.com/",
-  "display": "standalone",
-  "background_color": "#f9f9ff",
-  "theme_color": "#1c71d8",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#1d4f90",
+  "theme_color": "#1d4f90",
   "icons": [
-    {
-      "src": "/128x128.png",
-      "sizes": "128x128",
-      "type": "image/png"
-    },
-    {
-      "src": "/app-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    { "src": "/128x128.png", "sizes": "128x128", "type": "image/png" },
+    { "src": "/app-icon.svg", "sizes": "any", "type": "image/svg+xml" }
   ]
 }
