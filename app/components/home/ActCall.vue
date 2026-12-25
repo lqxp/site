@@ -31,7 +31,7 @@ figure { margin: 0; }
 .room { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: clamp(260px, 28vw, 330px) clamp(150px, 16vw, 190px) auto; gap: var(--gap); }
 .room :deep(.call-tile) { grid-column: span 3; border-radius: calc(var(--over) - var(--gap)); outline: none; background-color: var(--_f); color: var(--_ink); }
 .room :deep(.call-tile__avatar) { --_size: min(50cqb, 50cqw); --_type: calc(var(--_size) * .36); border-radius: 50%; clip-path: none; letter-spacing: -.04em; }
-.room :deep(.call-tile__name) { margin: 0 0 12px 12px; padding: 4px 12px; font-size: var(--t-note); }
+.room :deep(.call-tile__name) { inset-block: auto 0; margin: 0 0 12px 12px; padding: 4px 12px; font-size: var(--t-note); }
 .room :deep(.call-tile__top) { margin: 12px 12px 0; }
 .room :deep(.talks) { grid-column: 6 / -1; }
 /* Who speaks: a ring inside the tile, its corner within the corner. */

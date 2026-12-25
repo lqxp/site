@@ -21,7 +21,7 @@ const words = ['harbor', 'violin', 'copper', 'walnut', 'velvet', 'lunar', 'ribbo
 .verify { z-index: 2; padding-inline: 0; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-inline: var(--gut); }
 .top h2 { max-width: 8em; }
-.seal.avatar { clip-path: var(--polygon-seal); --_size: clamp(104px, 11vw, 140px); --_type: 2.5rem; --_bg: var(--sheet-ink); --_fg: var(--_f); letter-spacing: -.04em; }
+.seal.avatar { clip-path: var(--polygon-seal); --_size: clamp(104px, 11vw, 140px); --_type: calc(var(--_size) * .32); --_bg: var(--sheet-ink); --_fg: var(--_f); letter-spacing: -.04em; }
 ol { display: grid; --q: calc((100% - 2 * var(--gut)) / 4); grid-template-columns: calc(var(--q) + var(--gut)) var(--q) var(--q) calc(var(--q) + var(--gut)); margin: 40px 0 32px; padding: 0; list-style: none; }
 li { padding: var(--row) 0; background: var(--_strong); font-size: var(--t-show); font-weight: 700; line-height: 1.2; letter-spacing: -.035em; }
 li:nth-child(4n + 1) { padding-inline-start: var(--gut); }

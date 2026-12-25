@@ -19,7 +19,7 @@ const ways = computed(() => [
 
 <style scoped>
 .end { z-index: 6; display: grid; grid-template: repeat(3, 1fr) / 5fr 7fr; min-height: 420px; padding: 0 0 var(--over); overflow: clip; }
-.who { grid-area: 1 / 1 / 4; display: grid; align-content: center; justify-items: center; padding: 40px 24px; text-align: center; }
+.who { grid-area: 1 / 1 / 4; display: grid; align-content: center; justify-items: start; padding: 40px 24px 40px var(--gut); }
 .who img { width: clamp(120px, 11vw, 150px); height: auto; }
 h2 { margin-top: .4em; font-size: var(--t-section); font-weight: 720; line-height: 1; letter-spacing: -.035em; }
 .say { margin-top: .5em; }
