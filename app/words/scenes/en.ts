@@ -16,7 +16,7 @@ const en = {
   /** The sentence in the bubble, until the reader writes theirs. 1,024 bytes at most. */
   sentence: 'Free tonight?',
   time: '14:31',
-  names: { ana: 'Ana', leo: 'Leo' },
+  names: { ana: 'Ana', leo: 'Léo' },
 
   /** The numbers written in words; above, in digits. */
   numbers: ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen'],

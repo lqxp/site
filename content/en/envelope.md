@@ -6,12 +6,12 @@ Your device encrypts the message twice, then puts it in an envelope of 4,096 byt
 
 The server has three parts. Two of them serve here: the **Guichet** holds the accounts, the **Poste** carries the envelopes. [The parts of the server](/wiki/big-picture).
 
-1. Ana writes to Leo. The text exists in clear only on her phone.
+1. Ana writes to Léo. The text exists in clear only on her phone.
 2. MLS encrypts and signs the text. The key comes from the chat and serves for this message alone.
 3. The result is filled up with zeros, then sealed in an envelope of 4,096 bytes. An “ok” and a long message have the same size.
 4. A token pays for the deposit. The Guichet signed it blind: it cannot recognise it later.
 5. The Poste checks the token and files the envelope under a label that changes every hour. It sees no account, no group and no text.
-6. Leo’s phone asks for labels, not for a name. It keeps the envelope whose code is its own and checks the proof signed by the Poste.
+6. Léo’s phone asks for labels, not for a name. It keeps the envelope whose code is its own and checks the proof signed by the Poste.
 7. It opens the seal, decrypts, checks Ana’s signature and shows the text.
 
 ## Two encryptions, one inside the other {#layers}
