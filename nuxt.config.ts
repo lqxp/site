@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { languages } from './app/utils/languages'
 
 // Before the first paint: the theme chosen earlier, else the system's. The app's colours read data-theme.
@@ -41,6 +42,8 @@ export default defineNuxtConfig({
   },
 
   nitro: {
+    // The scripts of the drawings, served as they are: each page asks only for its own.
+    publicAssets: [{ dir: fileURLToPath(new URL('./app/scenes', import.meta.url)), baseURL: 'scenes', maxAge: 0 }],
     prerender: { crawlLinks: true, failOnError: true, routes: ['/', '/fr', '/404', '/sitemap.xml', ...moved] },
   },
   routeRules: Object.fromEntries(moved.map(path => [path, { redirect: path === '/about' ? '/wiki/what-is-qxchat' : '/wiki' }])),

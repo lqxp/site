@@ -6,7 +6,7 @@ const text = computed(() => readDocument(props.id, lang.value, w.value.handbook.
 </script>
 
 <template>
-  <article class="act frame" :data-sheet="sheet">
+  <article id="text" class="act frame" :data-sheet="sheet" tabindex="-1">
     <header>
       <h1 class="big">{{ title }}</h1>
       <p class="say">{{ lead }}</p>
@@ -35,7 +35,7 @@ const text = computed(() => readDocument(props.id, lang.value, w.value.handbook.
 </template>
 
 <style scoped>
-.frame { padding: clamp(28px, 4vw, 80px) 0 calc(var(--over) + 12px); }
+.frame { outline: none; padding: clamp(28px, 4vw, 80px) 0 calc(var(--over) + 12px); }
 header { padding: 0 var(--gut) clamp(36px, 4.4vw, 80px); }
 h1 { max-width: 14em; }
 .say { margin-top: .9em; }

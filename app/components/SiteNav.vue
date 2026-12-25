@@ -4,10 +4,12 @@ import { palette } from '~/qx/ui/icons/symbols'
 
 const { w, to, others } = useWords()
 const route = useRoute()
+// A page that opens on a drawing begins in its colour.
+const tint = computed(() => { const scene = sceneOf(String(route.params.id)); return scene && scenes[scene][0]![0] })
 </script>
 
 <template>
-  <header class="nav" :class="{ lit: route.meta.lit }" :data-sheet="route.meta.sheet ?? 'blue'">
+  <header class="nav" :class="{ lit: route.meta.lit }" :data-sheet="tint ? undefined : route.meta.sheet ?? 'blue'" :data-tint="tint">
     <NuxtLink :to="to('/')" class="mark"><img src="/app-icon.svg" alt="" width="44" height="44">QxChat</NuxtLink>
     <nav :aria-label="w.nav.menu">
       <NuxtLink :to="to('/wiki')">{{ w.nav.handbook }}</NuxtLink>

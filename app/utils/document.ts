@@ -10,6 +10,12 @@ const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;
 // French puts a space that does not break before ; : ? ! » % and inside its numbers. Commands stay as they are.
 const spaced = (text: string) => text.replace(/```[\s\S]*?```|(?<=\d) (?=\d{3}(?!\d))| (?=[;:?!»%](?:\s|[.,)*|]|$))|(?<=«) /gm, found => found === ' ' ? '\u00A0' : found)
 
+/** The scene a text asks for: `<!-- scene: name -->`. */
+export function sceneOf(id: string) {
+  const name = /<!-- scene: (\w+) -->/.exec(texts[`en/${id}.md`] ?? '')?.[1]
+  return name && name in scenes ? name as SceneName : undefined
+}
+
 export interface Section { id: string, title: string, text: string }
 
 /** A text of content/, as HTML with the list of its parts. In English where the language has none yet. */
@@ -35,7 +41,7 @@ export function readDocument(id: string, lang: Language, copy = '') {
         const page = href.startsWith('/') && !href.startsWith('/.')
         return `<a href="${page ? localePath(lang, href) : href}"${/^https?:/.test(href) ? ' rel="noopener"' : ''}>${this.parser.parseInline(tokens)}</a>`
       },
-      // `<!-- scene: name -->` keeps a place for a component; other comments are for us.
+      // Comments are for us, but `<!-- scene: name -->`, which puts a drawing at the top of the page (sceneOf).
       html: ({ text }: Tokens.HTML | Tokens.Tag) => (text.startsWith('<!--') ? '' : text),
       code({ text, lang: label }: Tokens.Code) {
         return `<div class="code"><header><span>${label || ''}</span><button type="button" data-copy>${copy}</button></header><pre tabindex="0"><code>${escape(text)}</code></pre></div>\n`

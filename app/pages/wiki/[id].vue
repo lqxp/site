@@ -9,11 +9,13 @@ const id = handbook[at]!
 const [title, lead] = w.value.handbook.pages[id] as [string, string]
 usePage(() => title, () => lead)
 const part = partOf(id)
+const scene = sceneOf(id)
 const ways = [[handbook[at - 1], w.value.handbook.previous], [handbook[at + 1], w.value.handbook.next]] as const
 </script>
 
 <template>
   <div>
+    <Scene v-if="scene" :name="scene" />
     <DocumentPage :id="id" sheet="blue" :title="title" :lead="lead">
       <template #aside>
         <nav :aria-label="w.handbook.page[0]">
