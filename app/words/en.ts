@@ -20,7 +20,14 @@ const en = {
   call: { title: ['Out', 'loud.'], text: 'Two of you or the whole group, with or without a camera.', alt: 'A group call of five. Sofia is speaking.' },
   verify: { title: 'Eight words to be sure.', text: 'Read them out loud with Ana, on a call. The same on both screens? It really is Ana.' },
   timer: { title: ['And then', 'nothing.'], text: 'Your messages go after the time you choose.', times: ['1 minute', '5 minutes', '1 hour', '8 hours', '1 day', '1 week', '4 weeks'] },
-  server: { title: 'Your server, if you like.', lines: [['setup', 'Install'], ['doctor', 'Check'], ['backup', 'Back up'], ['upgrade', 'Update']] },
+  moves: {
+    title: 'Follow your words.', text: 'Write them in the bubble, then send them to Léo. They do not leave this page.',
+    send: 'Send', stop: 'Pause', on: 'Go on', again: 'Write something else',
+    more: 'Every step in detail',
+    six: ['Six pages', 'that move.'], tag: 'moves',
+    pages: { message: 'One sentence, from your device to your friend’s.', verify: 'Eight words, worked out on both sides.', call: 'One second of voice, from mouth to ear.', keys: 'Two keys, drawn at the same scale.', stored: 'What goes, and when.', group: 'Someone leaves, the keys change.' },
+  },
+  server: { title: 'Your server, if you like.', lines: [['setup', 'Install'], ['doctor', 'Check'], ['backup', 'Back up']], pick: 'Command to watch', again: 'Play again', stop: 'Skip to the end', real: 'Recorded in a real terminal, with an example domain.' },
   why: {
     title: 'Why a second version?',
     text: ['The first one was there to learn.', 'You said what you wanted.', 'Here it is.'],

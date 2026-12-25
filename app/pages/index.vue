@@ -7,6 +7,7 @@ usePage(() => `QxChat · ${w.value.hero.title.join(' ')}`, () => w.value.hero.te
   <div>
     <ActHero />
     <ActChats />
+    <ActMoves />
     <ActCall />
     <ActVerify />
     <ActTimer />

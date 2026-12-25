@@ -69,7 +69,7 @@ run((stage, words, refresh) => {
 
   /** The bubble in the app's own proportions (MessageList.vue, .run): u is one of its pixels. The browser lays the text out; the canvas follows it. */
   function bubble(P, small) {
-    const el = field?.textContent ? field : ghost(), wide = P.w * (small ? .94 : .9), high = P.h * .72
+    const el = field?.textContent === S.text ? field : ghost(), wide = P.w * (small ? .94 : .9), high = P.h * .72
     const lay = (u, width) => { el.style.fontSize = `${16 * u}px`; el.style.lineHeight = `${22 * u}px`; el.style.height = 'auto'; el.style.width = width }
     const probe = 4
     lay(probe, 'max-content')
@@ -85,6 +85,8 @@ run((stage, words, refresh) => {
       }
       if (one >= u) { u = one; lay(u, 'max-content') }
     } else lay(u, 'max-content')
+    // Typing had scrolled the text before its size followed.
+    el.scrollLeft = 0
     const range = document.createRange(), node = el.firstChild, box = el.getBoundingClientRect(), rects = []
     let at = 0
     for (const s of S.glyphs) {
@@ -352,7 +354,7 @@ run((stage, words, refresh) => {
 
   /** The Poste's sheet and what lies on it, under the sheet that follows. */
   function poste(T, up, rise) {
-    const cover = stage.edge(T, 8), { small, W, H, over } = stage, x = small ? 0 : -over * 2, w = W + (small ? 0 : over * 2)
+    const cover = stage.edge(T, 8), { small, W, H, over } = stage, flush = small || stage.alone, x = flush ? 0 : -over * 2, w = W + (flush ? 0 : over * 2)
     if (rise >= H || cover <= 0) return
     const corner = Math.min(over, rise * .7)
     inside(() => g.roundRect(x, rise, w, cover < H ? cover + over - rise : H + 99, [corner, corner, 0, 0]), () => shelves(T, up))
@@ -374,7 +376,7 @@ function editable({ view }, words, refresh) {
   Object.assign(el, { dir: 'auto', spellcheck: false, autocapitalize: 'sentences', enterKeyHint: 'done', role: 'textbox', ariaLabel: words.field, ariaMultiLine: 'true' })
   for (const name of ['autocorrect', 'data-gramm', 'data-lt-active']) el.setAttribute(name, name === 'autocorrect' ? 'off' : 'false')
 
-  const says = [...document.querySelectorAll('.moment [data-text]')]
+  const says = [...document.querySelectorAll('.scene [data-text]')]
   function follow() {
     let text = el.textContent
     // The app takes 1,024 bytes; what is over does not go in.
@@ -393,7 +395,8 @@ function editable({ view }, words, refresh) {
   el.addEventListener('compositionend', follow)
   el.addEventListener('keydown', (e) => { if (e.key === 'Escape' || (e.key === 'Enter' && !e.shiftKey && !e.isComposing)) { e.preventDefault(); el.blur() } })
   // The sentence that was there gives way to the first letter typed.
-  el.addEventListener('focus', () => { if (el.textContent === words.sentence) setTimeout(() => getSelection().selectAllChildren(el)) })
+  const all = () => el.textContent === words.sentence && getSelection().selectAllChildren(el)
+  el.addEventListener('focus', () => { all(); setTimeout(all) })
   el.addEventListener('drop', e => e.preventDefault())
   el.addEventListener('paste', (e) => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')) })
   el.addEventListener('blur', () => { el.scrollTop = 0; if (!el.textContent.trim()) { el.textContent = words.sentence; follow() } })

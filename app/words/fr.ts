@@ -15,7 +15,14 @@ export default {
   call: { title: ['De vive', 'voix.'], text: 'À deux ou à plusieurs, avec ou sans caméra.', alt: 'Un appel de groupe à cinq. Sofia parle.' },
   verify: { title: 'Huit mots pour être sûr.', text: 'Lis-les à voix haute avec Ana, pendant un appel. Les mêmes sur les deux écrans ? C’est bien Ana.' },
   timer: { title: ['Et puis', 'plus rien.'], text: 'Tes messages s’effacent au bout du temps que tu choisis.', times: ['1 minute', '5 minutes', '1 heure', '8 heures', '1 jour', '1 semaine', '4 semaines'] },
-  server: { title: 'Ton serveur, si tu veux.', lines: [['setup', 'Installer'], ['doctor', 'Vérifier'], ['backup', 'Sauvegarder'], ['upgrade', 'Mettre à jour']] },
+  moves: {
+    title: 'Suis ta phrase.', text: 'Écris-la dans la bulle, puis envoie-la à Léo. Elle ne quitte pas cette page.',
+    send: 'Envoyer', stop: 'Pause', on: 'Continuer', again: 'Écrire autre chose',
+    more: 'Voir les étapes en détail',
+    six: ['Six pages', 's’animent.'], tag: 'animée',
+    pages: { message: 'Une phrase, de ton appareil à celui de ton ami.', verify: 'Huit mots, calculés des deux côtés.', call: 'Une seconde de voix, du micro à l’oreille.', keys: 'Deux clés, dessinées à la même échelle.', stored: 'Ce qui s’efface, et quand.', group: 'Quelqu’un part, les clés changent.' },
+  },
+  server: { title: 'Ton serveur, si tu veux.', lines: [['setup', 'Installer'], ['doctor', 'Vérifier'], ['backup', 'Sauvegarder']], pick: 'Commande à regarder', again: 'Revoir', stop: 'Aller à la fin', real: 'Enregistré dans un vrai terminal, avec un domaine d’exemple.' },
   why: {
     title: 'Pourquoi une deuxième version ?',
     text: ['La première servait à apprendre.', 'Vous avez dit ce que vous vouliez.', 'La voici.'],

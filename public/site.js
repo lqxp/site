@@ -31,6 +31,7 @@ field?.addEventListener('input', () => {
     }
     page.hidden = !holds(page.dataset.page) && !page.querySelector('[data-text]:not([hidden])')
   }
+  document.querySelector('[data-idle]').hidden = words.length > 0
   for (const part of all('[data-part]')) part.hidden = !part.querySelector('[data-page]:not([hidden])')
   document.querySelector('[data-none]').hidden = !!document.querySelector('[data-page]:not([hidden])')
 })

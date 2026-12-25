@@ -21,7 +21,7 @@ const ways = [[handbook[at - 1], w.value.handbook.previous], [handbook[at + 1], 
         <nav :aria-label="w.handbook.page[0]">
           <h2><NuxtLink :to="to('/wiki')">{{ w.handbook.page[0] }}</NuxtLink></h2>
           <h3>{{ w.handbook.parts[part][0] }}</h3>
-          <ul><li v-for="page in handbookParts[part]" :key="page"><NuxtLink :to="to(`/wiki/${page}`)">{{ w.handbook.pages[page][0] }}</NuxtLink></li></ul>
+          <ul><li v-for="page in handbookParts[part]" :key="page"><NuxtLink :to="to(`/wiki/${page}`)">{{ w.handbook.pages[page][0] }}<i v-if="sceneOf(page)" class="moves">{{ w.moves.tag }}</i></NuxtLink></li></ul>
         </nav>
       </template>
       <template #after>

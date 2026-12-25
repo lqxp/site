@@ -20,11 +20,12 @@ const parts = computed(() => (Object.keys(handbookParts) as HandbookPart[]).map(
       <!-- The words to search are on this page: nothing is asked of the server. -->
       <label class="field"><MaterialSymbol :icon="search" /><input type="search" autocomplete="off" spellcheck="false" :aria-label="w.handbook.search" :placeholder="w.handbook.search" data-search></label>
       <p class="none say" role="status" data-none hidden>{{ w.handbook.none }}</p>
+      <div class="alive" data-idle><h2>{{ w.moves.six.join(' ') }}</h2><SceneWays /></div>
       <article v-for="{ part, words, pages } in parts" :id="part" :key="part" data-part>
         <div><h2>{{ words[0] }}</h2><p>{{ words[1] }}</p></div>
         <ul>
           <li v-for="page in pages" :key="page.id" :data-page="`${page.words.join(' ')} ${page.text.before}`">
-            <NuxtLink :to="to(`/wiki/${page.id}`)">{{ page.words[0] }}<small>{{ page.words[1] }}</small></NuxtLink>
+            <NuxtLink :to="to(`/wiki/${page.id}`)">{{ page.words[0] }}<i v-if="sceneOf(page.id)" class="moves">{{ w.moves.tag }}</i><small>{{ page.words[1] }}</small></NuxtLink>
             <!-- Where the words are, once somebody searches. -->
             <ul :lang="page.text.lang"><li v-for="s in page.text.sections" :key="s.id" :data-text="`${page.words[0]} ${s.title} ${s.text}`" hidden><a :href="to(`/wiki/${page.id}`) + `#${s.id}`">{{ s.title }}<small /></a></li></ul>
           </li>
@@ -47,7 +48,8 @@ input::-webkit-search-cancel-button { display: none; }
 :root:not(.js) .field { display: none; }
 :root:not(.js) .say { margin-bottom: 2em; }
 .none { margin: 0 0 2em; }
-article { display: grid; grid-template-columns: 7fr 5fr; gap: 24px 48px; align-items: start; padding: clamp(36px, 4vw, 80px) var(--gut); background: var(--_strong); }
+.alive h2 { padding-inline: var(--gut); margin-bottom: clamp(24px, 2.6vw, 52px); }
+article { position: relative; margin-top: 0; display: grid; grid-template-columns: 7fr 5fr; gap: 24px 48px; align-items: start; padding: clamp(36px, 4vw, 80px) var(--gut); background: var(--_strong); }
 article:nth-of-type(even) { background: var(--_soft); }
 [hidden] { display: none !important; }
 h2 { font-size: clamp(min(2.5rem, 12.5vw), 6vw, 7.6rem); font-weight: 720; line-height: .98; letter-spacing: -.04em; text-wrap: balance; }

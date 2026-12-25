@@ -44,6 +44,9 @@ body { margin: 0; overflow-x: clip; font-size: 1.125rem; line-height: 1.5; font-
 .go:active { scale: .96; }
 .go:focus-visible { outline-color: var(--sheet-ink); }
 
+/* In the handbook's menus: the page opens on a drawing that moves. */
+.moves:is(i) { display: inline-block; margin-inline-start: .6em; padding: 1px 10px 2px; border-radius: 12px; background: var(--sheet-ink); color: var(--sheet-on-ink); font-size: .875rem; font-style: normal; font-weight: 650; line-height: 1.4; vertical-align: .08em; }
+
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
