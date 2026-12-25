@@ -7,6 +7,15 @@
 /** One envelope: qxp-core/src/envelope.rs, qxp-wire/src/body.rs. */
 export const ENVELOPE = 4096, SIGNATURE = 2420, SEALS = 32, TOKEN = 354, LABEL = 32, LIMIT = 1024
 
+/** How long the server keeps the traces of one sending, in hours (feed.rs, db.rs, config.rs). */
+export const LIFE = { envelope: 168, token: 72, deposit: 49 }
+
+/** X-Wing's public key: X25519 and ML-KEM-768 (qxp-core/src/noise.rs, household/pairing.rs). */
+export const DH = 32, KEM = 1184
+
+/** One slice of voice, in bytes: Opus at 24 kbit/s, filled to its slot, then sealed by SFrame (25 more, 27 as the call goes on). */
+export const PACKET = { voice: 60, slot: 128, whole: 153 }
+
 /** Signs as people count them: an accent or an emoji is one. */
 const segmenter = new Intl.Segmenter()
 export const signs = text => [...segmenter.segment(text)].map(s => s.segment)
@@ -56,7 +65,7 @@ export function sentenceValues(text, words, lang) {
 }
 
 /** Figures that never change, for the texts of any scene. */
-export const constants = lang => Object.fromEntries(Object.entries({ envelope: ENVELOPE, signature: SIGNATURE, seals: SEALS, token: TOKEN, label: LABEL, limit: LIMIT }).map(([k, n]) => [k, number(n, lang)]))
+export const constants = lang => Object.fromEntries(Object.entries({ envelope: ENVELOPE, signature: SIGNATURE, seals: SEALS, token: TOKEN, label: LABEL, limit: LIMIT, week: LIFE.envelope / 24, days: LIFE.token / 24, hours: LIFE.deposit, dh: DH, kem: KEM, rows: KEM / DH, voice: PACKET.voice, slot: PACKET.slot, fill: PACKET.slot - PACKET.voice, lock: PACKET.whole - PACKET.slot }).map(([k, n]) => [k, number(n, lang)]))
 
 /** ChaCha20 (RFC 8439), the cipher of our MLS suite. `key`: 8 words of key, then 3 of nonce. */
 export function chacha20(input, key) {
