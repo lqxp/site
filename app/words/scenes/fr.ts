@@ -82,7 +82,7 @@ export default {
   stored: {
     moments: [
       ['Un envoi, trois traces.', 'Le serveur range l’enveloppe chiffrée. Il note aussi le numéro de l’envoi et celui du jeton, pour refuser les doublons.', 'Trois rubans, de longueurs différentes. Au début de chacun, une brique foncée : les traces d’un même envoi.'],
-      ['{hours} heures plus tard.', 'Le numéro de l’envoi est effacé. Un doublon n’est plus possible après ce délai.', 'La brique foncée du ruban le plus court est tombée au bout.'],
+      ['{hours} heures plus tard.', 'Le numéro de l’envoi est effacé. Il ne servait qu’à refuser un envoi arrivé deux fois.', 'La brique foncée du ruban le plus court est tombée au bout.'],
       ['Au troisième jour.', 'Le numéro du jeton est effacé à son tour. Il ne disait pas qui l’avait dépensé.', 'La brique foncée du deuxième ruban est tombée aussi. Il n’en reste qu’une.'],
       ['Sept jours, pas plus.', 'L’enveloppe est jetée, même si personne n’est venu la chercher.', 'Le ruban le plus long n’a plus de brique foncée.'],
       ['Une semaine de silence.', 'Si plus personne n’écrit, ces rubans se vident. Seule exception : si l’opérateur fait des copies de secours, elles sont chiffrées et effacées après 30 jours.', 'Les trois rubans sont vides. Au-dessous, une barre sombre est restée : le compte.'],

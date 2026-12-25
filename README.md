@@ -12,7 +12,8 @@ bun run typecheck
 ## Where things are
 
 - `app/words/<language>.ts`: every word of the pages. `content/<language>/`: the long texts (handbook, privacy, terms, legal notice, security reports), in Markdown.
-- A new language: its code in `app/utils/languages.ts`, its file in `app/words`, its texts in `content`. A text it does not have yet is shown in English.
+- `app/words/scenes/<language>.ts`: the moving drawings at the top of six handbook pages: the sentence, the names and every text, explained at the top of the file. The figures follow by themselves. `app/scenes`: one small script for each drawing, one engine for all; `bun scripts/check-scenes.ts` checks the figures.
+- A new language: its code in `app/utils/languages.ts`, its files in `app/words` and `app/words/scenes`, its texts in `content`. A text it does not have yet is shown in English.
 - `app/utils/release-state.ts`: where QxChat 2.0 stands, `alpha` or `released`. Every page follows it.
 - `app/qx`: the app's own components, colours and signs, copied by `bun run sync <path to the client's src>`. Never edited by hand.
 - `app/pages/compare.vue`: each fact with the page it comes from. Read them again before changing the date.

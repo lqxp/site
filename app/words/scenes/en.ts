@@ -83,7 +83,7 @@ const en = {
   stored: {
     moments: [
       ['One sending, three traces.', 'The server files the encrypted envelope. It also notes the number of the sending and that of the token, to refuse duplicates.', 'Three belts of different lengths. At the start of each, a dark brick: the traces of one sending.'],
-      ['{hours} hours later.', 'The number of the sending is erased. A duplicate is no longer possible after that time.', 'The dark brick of the shortest belt has fallen off its end.'],
+      ['{hours} hours later.', 'The number of the sending is erased. It only served to refuse a sending that arrives twice.', 'The dark brick of the shortest belt has fallen off its end.'],
       ['On the third day.', 'The number of the token is erased in turn. It did not say who spent it.', 'The dark brick of the second belt has fallen too. One is left.'],
       ['Seven days, no more.', 'The envelope is thrown away, even if nobody came for it.', 'The longest belt has no dark brick any more.'],
       ['A week of silence.', 'If nobody writes any more, these belts run empty. One exception: if the operator makes backups, they are encrypted and erased after 30 days.', 'The three belts are empty. Below them, a dark bar has stayed: the account.'],
