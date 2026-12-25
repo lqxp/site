@@ -1,3 +1,5 @@
+> The first version of QxChat is no longer online. This text was written for it and will be revised for QxChat 2.0.
+
 These terms apply to the public QxChat instance at **qxch.at**, run by Anaïs Saraiva for the QxChat project (see the [legal notice](/legal)). They do not apply to servers run by other people: each operator sets their own rules.
 
 We wrote them to protect your freedom as much as the law allows. You can say what you want, with whom you want, without giving us your name, your phone number or your email. The only things we forbid are what the law forbids and what would break the service for everyone else.

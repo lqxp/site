@@ -1,0 +1,45 @@
+> La première version de QxChat n’est plus en ligne. Ce texte a été écrit pour elle et sera revu pour QxChat 2.0.
+
+Cette page donne les informations demandées par la loi française (article 6 de la loi n° 2004-575 du 21 juin 2004, la *LCEN*) pour le site getqxchat.com et l’instance publique de QxChat, qxch.at.
+
+## Éditeur {#publisher}
+
+Le site et l’instance publique sont édités par **Anaïs Saraiva**, à titre personnel, pour le compte du projet libre QxChat.
+
+- Contact : [x@v.bzh](mailto:x@v.bzh)
+- Direction de la publication : Anaïs Saraiva
+
+QxChat n’est pas une entreprise et n’a aucune activité commerciale. Le site ne vend rien et n’affiche aucune publicité.
+
+## Hébergement {#hosting}
+
+Les serveurs sont une infrastructure privée tenue par **Anaïs Saraiva**, à Brest, en Bretagne, France. Contact : [x@v.bzh](mailto:x@v.bzh).
+
+Le trafic web arrive aujourd’hui à ces serveurs par un nœud de sortie hébergé par :
+
+- **OVH SAS** (OVHcloud), 2 rue Kellermann, 59100 Roubaix, France. Centre de données à Gravelines, France. [ovhcloud.com](https://www.ovhcloud.com)
+
+Ce nœud de sortie doit passer chez **Lanestel**, Technopôle Brest-Iroise, Brest, France ([lanestel.fr](http://lanestel.fr)). Cette page sera mise à jour à ce moment-là.
+
+## Noms de domaine {#domain-names}
+
+- Bureau d’enregistrement : **OVH SAS** (OVHcloud), 2 rue Kellermann, 59100 Roubaix, France.
+- Gestion de la zone DNS : **Cloudflare, Inc.**, 101 Townsend Street, San Francisco, CA 94107, États-Unis. Cloudflare répond seulement aux requêtes DNS ; le site lui-même ne passe pas par lui.
+
+## Propriété intellectuelle {#intellectual-property}
+
+Le code source de QxChat, ce site compris, est un logiciel libre publié sous **licence MIT** sur [github.com/lqxp](https://github.com/lqxp). Tu peux l’utiliser, le copier, le modifier et le partager selon les termes de cette licence.
+
+Le nom QxChat et son logo identifient le projet. Tu peux t’en servir pour parler de QxChat ; les fichiers et quelques règles simples sont sur la [page presse](/press). Merci de ne pas les utiliser d’une façon qui laisserait croire qu’une copie ou un autre service est le QxChat officiel.
+
+Les polices et les icônes faites par d’autres gardent leur propre licence, citée dans le code source.
+
+## Données personnelles {#personal-data}
+
+Le site ne collecte aucune donnée personnelle. Il ne pose aucun cookie, ne mesure pas les visites et ne charge rien depuis un autre hôte. La seule chose qu’il garde est ton choix de thème, clair ou sombre, dans ton propre navigateur.
+
+La façon dont les applications QxChat et l’instance publique traitent tes données est expliquée dans la [politique de confidentialité](/privacy). Les règles de l’instance publique sont dans les [conditions d’utilisation](/terms).
+
+## Signaler un contenu {#reporting-content}
+
+Pour signaler un contenu illégal sur l’instance publique, écris à [contact@qxch.at](mailto:contact@qxch.at) comme l’explique la [section 8 des conditions d’utilisation](/terms#reporting-illegal-content). Pour signaler un problème de sécurité, vois la [page sécurité](/security).

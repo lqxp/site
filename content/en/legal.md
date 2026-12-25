@@ -1,3 +1,5 @@
+> The first version of QxChat is no longer online. This text was written for it and will be revised for QxChat 2.0.
+
 This page gives the information required by French law (article 6 of law n° 2004-575 of 21 June 2004, the *LCEN*) for the website getqxchat.com and the public QxChat instance qxch.at.
 
 ## Publisher
@@ -30,7 +32,7 @@ The QxChat source code, including this website, is free software published under
 
 The name QxChat and its logo identify the project. You may use them to talk about QxChat; see the [press kit](/press) for the files and simple usage notes. Please do not use them in a way that suggests a fork or another service is the official QxChat.
 
-Fonts, icons and emoji made by others keep their own licences, credited in the source code.
+Fonts and icons made by others keep their own licences, credited in the source code.
 
 ## Personal data
 

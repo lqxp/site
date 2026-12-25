@@ -1,0 +1,31 @@
+/* The texts written in content/. */
+.prose { overflow-wrap: break-word; font-size: 1.125rem; font-weight: 440; line-height: 1.68; }
+.prose > * { margin: 0 0 1.15em; }
+.prose > :last-child { margin-bottom: 0; }
+.prose :is(h2, h3) { scroll-margin-top: 28px; font-weight: 700; line-height: 1.15; letter-spacing: -.022em; text-wrap: balance; }
+.prose h2 { margin: 2.2em 0 .7em; font-size: clamp(1.7rem, 2.3vw, 2.15rem); }
+.prose > h2:first-child { margin-top: 0; }
+.prose h3 { margin: 1.8em 0 .5em; font-size: 1.35rem; }
+.prose strong { font-weight: 680; }
+.prose a { font-weight: 560; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: .2em; text-decoration-thickness: 2px; }
+.prose a:hover { text-decoration-color: currentColor; }
+.prose :is(ul, ol) { padding-inline-start: 1.35em; }
+.prose li { margin: .45em 0; padding-inline-start: .2em; }
+.prose li::marker { color: var(--c-on-surface-variant); }
+.prose code { padding: .1em .34em; border-radius: 7px; background: var(--c-surface-container-high); font-family: var(--mono); font-size: .88em; overflow-wrap: anywhere; }
+.prose blockquote { margin-inline: 0; padding: 18px 24px; border-radius: 24px; background: var(--note, var(--c-surface-container-high)); }
+.prose blockquote p { margin: 0; }
+.prose .code { overflow: hidden; border-radius: 24px; background: var(--c-surface-container-high); }
+.prose .code header { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 4px 4px 0 24px; color: var(--c-on-surface-variant); font-size: .95rem; font-weight: 600; }
+.prose .code button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 20px; background: none; cursor: pointer; }
+.prose .code button:hover { background: var(--c-surface-container-highest); color: var(--c-on-surface); }
+.prose .code button:focus-visible { outline-offset: -5px; }
+:root:not(.js) .prose .code button { display: none; }
+.prose pre { overflow-x: auto; margin: 0; padding: 8px 24px 22px; line-height: 1.6; }
+.prose pre:focus-visible, .prose .table:focus-visible { outline-offset: -4px; }
+.prose pre code { padding: 0; background: none; font-size: 1rem; overflow-wrap: normal; }
+.prose .table { overflow-x: auto; border-radius: 24px; background: var(--c-surface-container); }
+.prose table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.5; }
+.prose :is(th, td) { min-width: 9rem; padding: 14px 20px; text-align: start; vertical-align: top; }
+.prose th { background: var(--c-surface-container-high); font-weight: 680; }
+.prose tr:nth-child(even) td { background: color-mix(in srgb, var(--c-surface-container-high) 45%, transparent); }

@@ -27,7 +27,7 @@ QxChat is made by volunteers. We do our best to answer quickly, but we cannot pr
 
 - The LQXP server: [github.com/lqxp/lqxp](https://github.com/lqxp/lqxp).
 - The QxChat apps and web client: [github.com/lqxp/app](https://github.com/lqxp/app).
-- The public instance at `qxch.at`.
+- The public instance at `qxch.at`, when it is online.
 - This website: [github.com/lqxp/site](https://github.com/lqxp/site).
 
 Examples of what interests us most: reading or changing messages you should not have access to, taking over an account, getting around rate limits or the proof-of-time challenge at scale, leaking data the [privacy policy](/privacy) says we never store, and anything that runs code on a server or a device.
@@ -40,7 +40,7 @@ Examples of what interests us most: reading or changing messages you should not 
 - Reports from automated scanners with no demonstrated impact.
 - Missing security headers or best practices with no practical attack.
 - Servers run by other people. Report those to their operator.
-- Known limitations we already document, listed in [Changelog and gaps](/wiki/protocol-changes).
+- Known limitations we already document, listed on the [security page](/security).
 
 ## Safe harbour
 
@@ -59,4 +59,4 @@ QxChat has no budget for a paid bug bounty. What we can offer is our thanks, pub
 
 ## Run your own tests
 
-The fastest way to test without any risk to other users is to run your own server. It takes one Rust program and one configuration file: see [Run your own server](/wiki/self-hosting). The [handbook](/wiki) describes every protocol and every cryptographic choice in detail, including the [primitives](/wiki/crypto-primitives) and the [anti-abuse](/wiki/anti-abuse) system.
+The fastest way to test without any risk to other users is to run your own server. It takes one Rust program and one configuration file: see [Run your own server](/wiki/self-hosting). The [handbook](/wiki) explains how it works.
