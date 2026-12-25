@@ -56,7 +56,7 @@ useHead({ script: [{ src: `/scenes/${props.name}.js`, type: 'module', defer: tru
 .place:first-child + .moment { margin-top: 0; border-radius: 0; }
 .moment > :is(h2, p, a) { grid-column: 1; }
 .js .moment .alt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.js .moment .view { position: relative; display: block; grid-area: 1 / 2 / span 9; width: 100%; max-width: 560px; aspect-ratio: 39 / 50; margin-inline: auto; }
+.js .moment .view { position: relative; display: block; grid-area: 1 / 2 / span 9; width: 100%; max-width: 560px; aspect-ratio: 39 / 50; margin-inline: auto; overflow: clip; }
 .moment .art > .panel { position: absolute; inset: 10px; border-radius: 26px; background: var(--s-surface); }
 .art, .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 @media (width < 760px) { .moment h2 { font-size: clamp(1.9rem, 10.2vw, 2.9rem); } .moment { display: flex; flex-direction: column; } .js .moment .view { order: 5; } }
