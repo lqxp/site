@@ -68,12 +68,12 @@ run((stage, words) => {
 
     // His five keys, as they were, leave the tree and lie below in a row.
     if (T >= 1.72) {
-      const lay = P.y + P.h - pad - low + gap, tall = low - gap - (small ? 26 : 34), five = w / LEVELS
+      const lay = P.y + P.h - pad - low + gap, tall = low - gap - (small ? 30 : 40), five = w / LEVELS
       for (let l = 0; l < LEVELS; l++) {
-        const from = box(l, LEO >> (LEVELS - 1 - l)), to = [x + l * five, lay + (small ? 26 : 34), five - gap, tall], k = ease(part(away, (LEVELS - 1 - l) * .1, .6 + (LEVELS - 1 - l) * .1))
+        const from = box(l, LEO >> (LEVELS - 1 - l)), to = [x + l * five, lay + (small ? 30 : 40), five - gap, tall], k = ease(part(away, (LEVELS - 1 - l) * .1, .6 + (LEVELS - 1 - l) * .1))
         fill(from.map((v, n) => mix(v, to[n], k)), C['gold-ink'])
       }
-      tag(old, x, lay - (small ? 2 : 6), part(T, 2.15, 2.3), 1)
+      tag(old, x, lay - (small ? 1 : 4), part(T, 2.15, 2.3), 1)
     } else show(0)
     const under = y + high + (foot - L.th) / 2 - (small ? 2 : 0), centre = x + (LEO + .5) * w / LEAVES
     tag(ana, x, under, 1, -1)

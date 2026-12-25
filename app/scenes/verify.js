@@ -51,7 +51,7 @@ run((stage, words) => {
         if (down < 1) inside(() => g.rect(bx, by, s, s), () => sign(byte, 'bytes', 560, tile * .46, bx + s / 2, by + s / 2 + tile * .165 + down * tile, C.ink))
       })
       else if (!cut) bar(...at, colour, '', 0, 0, mix(0, 22, grow))
-      else four.forEach((word, i) => bar(x, top + (who * 4 + i) * row, w, row - gap * cut, colour, word, fit(w, row), 1 - part(T, 1.12 + i * .07, 1.34 + i * .07), Math.min(row * .24, 22) * cut))
+      else four.forEach((word, i) => bar(x, top + (who * 4 + i) * row, w, row - gap * cut, colour, word, fit(w, row), 1 - part(T, 1.08 + i * .06, 1.28 + i * .06), Math.min(row * .24, 22) * cut))
     })
   }
 
@@ -62,7 +62,7 @@ run((stage, words) => {
     const wide = mix(gap, w * (small ? .15 : .17), ease(part(T, 3.75, 4.05)) * (1 - ease(part(T, 5.35, 5.75))))
     const half = (w - wide) / 2, one = mix(w, half, split), h = row - gap
     const inn = ease(part(T, 4.12, 4.6)) * (1 - ease(part(T, 5.3, 5.65)))
-    // Their rows no longer meet: each side slips by half a bar.
+    // Their rows no longer meet: Léo's slips down by a third of a bar.
     const slip = i => ease(part(T, 4.7 + i * .035, 4.95 + i * .035)) * (1 - ease(part(T, 5.25, 5.45)))
     const size = mix(fit(w, row), fit((w - gap) / 2 - (small ? 8 : 0), row), split * (1 - end)) * (inn || wide > gap ? mix(1, half / ((w - gap) / 2), part(wide, gap, w * .16)) : 1)
 
@@ -71,7 +71,7 @@ run((stage, words) => {
       const left = side ? x + w - one : x, own = side ? [...ANA, ...LEO] : [...ANA, ...LEO], theirs = side ? [...OTHER, ...LEO] : [...ANA, ...OTHER]
       inside(() => g.rect(side ? left - .5 : P.x, P.y, side ? P.x + P.w - left + 1 : left + one - P.x + .5, P.h), () => {
         for (let i = 0; i < 8; i++) {
-          const y = top + i * row, off = slip(i) * row * (small ? .16 : .2) * (side ? 1 : -1), swapped = own[i] !== theirs[i], colour = i < 4 ? C.copper : C.teal
+          const y = top + i * row, off = side * slip(i) * row * .32, swapped = own[i] !== theirs[i], colour = i < 4 ? C.copper : C.teal
           const push = swapped ? inn : 0, dir = side ? 1 : -1
           if (push < 1) bar(left + dir * push * (one + wide), y + off, one, h, colour, join > i ? '' : own[i], size)
           if (push > 0) bar(left - dir * (1 - push) * (one + wide), y + off, one, h, C.seal, theirs[i], size)
