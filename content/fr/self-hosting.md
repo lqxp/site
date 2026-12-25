@@ -1,52 +1,44 @@
-> Cette page décrit la première version, qui n’est plus en ligne. Elle est en cours de réécriture pour QxChat 2.0.
+Il te faut une petite machine Linux, un nom de domaine et la version signée de la page web de QxChat. Tout tourne sur cette machine : une façade, un programme et une base de données.
 
-Le serveur QxChat, `qxprotocol`, est un seul programme Rust, réglé par un seul fichier TOML. Il garde les comptes dans SQLite par défaut, ou dans PostgreSQL, et sert lui-même le client web : les gens que tu invites n’ont besoin que de ton adresse.
+> Pendant l’alpha, l’archive signée et ses clés publiques se demandent sur [Discord](https://discord.wf/qxchat). Aucune version n’est encore en téléchargement libre.
 
-## Ce qu’il te faut {#what-you-need}
+## La machine {#machine}
 
-- Rust 1.88 ou plus récent, `git` et `bun`.
-- Un dossier `QXP_ROOT` où écrire, avec un accès sortant à GitHub et au registre de Bun (le serveur fabrique le client web au démarrage).
-- Un nom de domaine et un certificat TLS si d’autres doivent se connecter. Un serveur TURN si tu veux que les appels passent sur les réseaux stricts.
+| | Minimum |
+|---|---|
+| Système | Debian 13, Ubuntu 22.04 ou plus récent, ou Fedora, fraîchement installé |
+| Processeur | 2 cœurs |
+| Mémoire | 4 Go |
+| Disque libre | 5 Gio |
+| Accès | administrateur (root) |
+| Conteneurs | Docker avec Compose v2, ou Podman 5 sans root |
 
-## Démarrer {#quick-start}
+Le script d’installation propose d’installer Docker s’il manque.
 
-```sh
-git clone https://github.com/lqxp/lqxp
-cd lqxp
-cp files/config.example.toml files/config.custom.toml
-$EDITOR files/config.custom.toml
-cargo run --release
-```
+## Le nom et les ports {#name}
 
-Le serveur écoute sur le port 4560. Ouvre `http://localhost:4560/app/`.
+- Un nom de domaine, par exemple `chat.example.org`, qui pointe déjà vers la machine.
+- Les ports 80 et 443 ouverts. Aucun autre port de QxChat ne doit être ouvert.
 
-Au tout premier démarrage, avec une base vide, le serveur refuse exprès de démarrer. Ajoute `createIfMissing = true` sous `[database]`, démarre une fois, puis retire la ligne.
+## Les fichiers {#files}
 
-## Avec Docker {#with-docker}
+| Fichier | Rôle |
+|---|---|
+| le dépôt du serveur | contient `deploy/production` et ses scripts |
+| `qxchat-web-<version>.tar` | la page web |
+| `.minisig` et `.slhsig` | ses deux signatures |
+| deux clés publiques | une par signature ; sans elles, rien ne s’installe |
 
-```sh
-docker compose up -d --build
-```
+## Ce qui est installé {#pieces}
 
-Le fichier compose monte `files/config.custom.toml` en lecture seule, avec la base SQLite et `files/database.json`.
+| Pièce | Rôle |
+|---|---|
+| nginx | reçoit les connexions chiffrées, seule pièce visible d’internet |
+| `qxp` | le programme de QxChat : page web, [Guichet, Poste et Vitrine](/wiki/big-picture) |
+| PostgreSQL | une base, avec un espace et un compte séparés pour chaque partie |
 
-## Le fichier de réglages {#the-config-file}
+## Les appels {#calls}
 
-| Section | Ce qu’elle règle |
-| --- | --- |
-| `[api]` | Le domaine public, les ports, les points d’entrée |
-| `[web]` | D’où vient le client web : une version signée, ou une fabrication depuis le dépôt du client |
-| `[network]` | Le dossier des envois, le dossier public, le client web intégré |
-| `[rtc]` | Les serveurs TURN, le mode relais seul, et si les appels sont ouverts |
-| `[database]` | Le chemin SQLite ou l’adresse PostgreSQL, `createIfMissing` |
-| `[security]` | Le CAPTCHA, la difficulté de l’épreuve de temps, Privacy Pass, les seuils d’abus |
+L’installation ne met pas en place le relais des appels. Sans lui, un appel sonne mais ne porte ni son ni image. Les messages, les fichiers et les messages vocaux marchent.
 
-## Relier les applications à ton serveur {#pointing-the-apps-at-your-server}
-
-Les applications d’ordinateur et de téléphone lisent `QXP_SERVER_ORIGIN`, `QXP_API_BASE_URL` et `QXP_WS_URL`, ainsi que `QXP_TURN_URLS`, `QXP_TURN_USERNAME`, `QXP_TURN_CREDENTIAL` et `QXP_CALLS_ENABLED` pour les appels. Voir le [dépôt des applications](https://github.com/lqxp/app).
-
-## Mettre à jour {#updating}
-
-Sans Docker, `./update.sh` récupère le code, le refabrique et redémarre avec PM2. Avec Docker, récupère le code et relance `docker compose up -d --build`.
-
-Les messages des salons ne vivent qu’en mémoire : un redémarrage les efface du serveur. Les comptes, les salons et les réglages sont gardés dans la base.
+Ensuite : [installer](/wiki/install).
