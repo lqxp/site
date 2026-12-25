@@ -76,7 +76,7 @@ Sensitive permissions are asked for when you first use the feature that needs th
 
 - Messages in private rooms are encrypted on your device with AES-256-GCM, using a new key for each message, and signed with ECDSA P-256. The server checks where a message goes and how big it is, never what it says.
 - The server keeps about 150 recent messages per room in memory so people can catch up. They are never written to disk and are lost when the server restarts. There is no message history table.
-- Friend requests (QXP-PHANTOM) and device sync (QxCloudSync) go through relays that cannot open what they carry. Friend requests wait in anonymous slots for 24 hours at most.
+- Friend requests (QXP-PHANTOM) and device sync (QxCloudSync) go through relays that cannot open what they carry. Friend requests wait in slots that carry no account name for 24 hours at most.
 - **One exception:** a server operator can set up an official announcement room. To send it to everyone, the server holds that room's key, so treat that one room as readable by the operator.
 
 ## 8. Who else receives data {#sharing}
@@ -87,7 +87,7 @@ Sensitive permissions are asked for when you first use the feature that needs th
 | A TURN relay, chosen by the operator | Encrypted call audio and video, and the IP addresses of the call | Connecting a call when a direct connection fails |
 | The website of a link you post | The server's IP address and the link (fetched within 4 seconds, cached for 5 minutes) | Showing a preview of the link |
 | The update server (`github.com/lqxp/app`; Google Play for Play installs) | The app version, to check for a newer one; updates are verified with minisign | Safe updates |
-| Tor directory servers, only if you turn on Tor on desktop | The normal traffic Tor needs to start | Optional extra anonymity |
+| Tor directory servers, only if you turn on Tor on desktop | The normal traffic Tor needs to start | Hiding your IP address from the server, optional |
 
 Nobody receives data for advertising, analytics or attribution. Discord Rich Presence only talks to the Discord app on your own computer (it shares the app version and your OS) and can be turned off. The app only opens links to `qxch.at`, `github.com`, `metrics.torproject.org`, email and phone links.
 

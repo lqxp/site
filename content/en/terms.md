@@ -29,7 +29,7 @@ QxChat is built so that you can speak freely:
 - **We do not read your messages.** Messages are encrypted on your device before they are sent, and the server only passes them along. We cannot read them, so we do not and cannot monitor them.
 - **We do not monitor.** We have no general obligation to monitor what is sent through the service, and we do not do it (article 8 of the DSA, article 6 of the LCEN). There is no automated content scanning and no algorithm deciding what you see.
 - **We do not censor opinions.** Political, religious, artistic or unpopular opinions, criticism, satire and strong language are allowed, including criticism of QxChat itself.
-- **You stay anonymous.** We never ask for your identity, and we only hand over data when the law forces us to, as described in the [privacy policy](/privacy#sharing). Because of how QxChat is built, there is very little to hand over.
+- **We do not ask who you are.** We only hand over data when the law forces us to, as described in the [privacy policy](/privacy#sharing). Because of how QxChat is built, there is very little to hand over.
 
 ## 5. What is not allowed
 

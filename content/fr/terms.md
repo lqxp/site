@@ -29,7 +29,7 @@ QxChat est fait pour que tu puisses parler librement :
 - **Nous ne lisons pas tes messages.** Ils sont chiffrés sur ton appareil avant l’envoi, et le serveur ne fait que les transmettre. Nous ne pouvons pas les lire, donc nous ne les surveillons pas et ne pouvons pas le faire.
 - **Nous ne surveillons pas.** Nous n’avons aucune obligation générale de surveiller ce qui passe par le service, et nous ne le faisons pas (article 8 du DSA, article 6 de la LCEN). Aucune analyse automatique des contenus, aucun algorithme qui décide de ce que tu vois.
 - **Nous ne censurons pas les opinions.** Les opinions politiques, religieuses, artistiques ou impopulaires, la critique, la satire et les mots crus sont permis, y compris la critique de QxChat lui-même.
-- **Tu restes anonyme.** Nous ne demandons jamais ton identité, et ne remettons des données que lorsque la loi nous y oblige, comme l’explique la [politique de confidentialité](/privacy#sharing). Vu la façon dont QxChat est construit, il y a très peu à remettre.
+- **Nous ne demandons pas qui tu es.** Nous ne remettons des données que lorsque la loi nous y oblige, comme l’explique la [politique de confidentialité](/privacy#sharing). Vu la façon dont QxChat est construit, il y a très peu à remettre.
 
 ## 5. Ce qui n’est pas permis {#what-is-not-allowed}
 

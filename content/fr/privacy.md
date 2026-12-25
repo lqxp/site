@@ -76,7 +76,7 @@ Les autorisations sensibles sont demandées quand tu utilises pour la première 
 
 - Les messages des salons privés sont chiffrés sur ton appareil en AES-256-GCM, avec une nouvelle clé pour chaque message, et signés en ECDSA P-256. Le serveur vérifie où va un message et sa taille, jamais ce qu’il dit.
 - Le serveur garde en mémoire environ 150 messages récents par salon pour que chacun puisse rattraper. Ils ne sont jamais écrits sur le disque et sont perdus quand le serveur redémarre. Il n’y a pas de table d’historique des messages.
-- Les demandes d’ami (QXP-PHANTOM) et la synchronisation des appareils (QxCloudSync) passent par des relais qui ne peuvent pas ouvrir ce qu’ils portent. Les demandes d’ami attendent dans des cases anonymes 24 heures au plus.
+- Les demandes d’ami (QXP-PHANTOM) et la synchronisation des appareils (QxCloudSync) passent par des relais qui ne peuvent pas ouvrir ce qu’ils portent. Les demandes d’ami attendent dans des cases sans nom de compte, 24 heures au plus.
 - **Une exception :** la personne qui tient un serveur peut créer un salon d’annonces officiel. Pour l’envoyer à tout le monde, le serveur a la clé de ce salon : considère donc que ce salon-là est lisible par elle.
 
 ## 8. Qui d’autre reçoit des données {#sharing}
@@ -87,7 +87,7 @@ Les autorisations sensibles sont demandées quand tu utilises pour la première 
 | Un relais TURN, choisi par cette personne | Le son et l’image chiffrés de l’appel, et les adresses IP de l’appel | Relier un appel quand la connexion directe échoue |
 | Le site d’un lien que tu envoies | L’adresse IP du serveur et le lien (lu en 4 secondes au plus, gardé 5 minutes) | Montrer un aperçu du lien |
 | Le serveur de mise à jour (`github.com/lqxp/app` ; Google Play pour les installations Play) | La version de l’application, pour en chercher une plus récente ; les mises à jour sont vérifiées avec minisign | Des mises à jour sûres |
-| Les serveurs d’annuaire de Tor, seulement si tu actives Tor sur ordinateur | Le trafic normal dont Tor a besoin pour démarrer | Un anonymat renforcé, facultatif |
+| Les serveurs d’annuaire de Tor, seulement si tu actives Tor sur ordinateur | Le trafic normal dont Tor a besoin pour démarrer | Cacher ton adresse IP au serveur, facultatif |
 
 Personne ne reçoit de données pour la publicité, la mesure d’audience ou l’attribution. Discord Rich Presence ne parle qu’à l’application Discord de ton propre ordinateur (il partage la version de l’application et ton système) et peut être désactivé. L’application n’ouvre que des liens vers `qxch.at`, `github.com`, `metrics.torproject.org`, des adresses mail et des numéros de téléphone.
 
