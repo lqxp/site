@@ -27,5 +27,17 @@
 .prose .table { overflow-x: auto; border-radius: 24px; background: var(--c-surface-container); }
 .prose table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.5; }
 .prose :is(th, td) { min-width: 9rem; padding: 14px 20px; text-align: start; vertical-align: top; }
+.prose code.short { white-space: nowrap; }
+.prose thead:not(:has(th:not(:empty))) { display: none; }
+/* Alone in its cell, a link is as tall as the cell. */
+.prose td a { padding-block: 13px; }
 .prose th { background: var(--c-surface-container-high); font-weight: 680; }
 .prose tr:nth-child(even) td { background: color-mix(in srgb, var(--c-surface-container-high) 45%, transparent); }
+@media (width < 600px) {
+  .prose .wide thead, .prose .wide td:empty { display: none; }
+  .prose .wide :is(table, tbody, tr, td) { display: block; }
+  .prose .wide td { padding-block: 6px; }
+  .prose .wide td:first-child { padding-top: 18px; font-weight: 680; }
+  .prose .wide td:last-child { padding-bottom: 18px; }
+  .prose .wide td::before { content: attr(data-label); display: block; color: var(--c-on-surface-variant); font-size: .9375rem; }
+}

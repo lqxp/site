@@ -40,9 +40,13 @@ export function readDocument(id: string, lang: Language, copy = '') {
       code({ text, lang: label }: Tokens.Code) {
         return `<div class="code"><header><span>${label || ''}</span><button type="button" data-copy>${copy}</button></header><pre tabindex="0"><code>${escape(text)}</code></pre></div>\n`
       },
+      // An option such as --copy-to does not break after its first hyphen.
+      codespan: ({ text }: Tokens.Codespan) => `<code${text.length < 24 ? ' class="short"' : ''}>${escape(text)}</code>`,
       table(token: Tokens.Table) {
-        const row = (cells: Tokens.TableCell[], tag: string) => `<tr>${cells.map(c => `<${tag}>${this.parser.parseInline(c.tokens)}</${tag}>`).join('')}</tr>`
-        return `<div class="table" tabindex="0"><table><thead>${row(token.header, 'th')}</thead><tbody>${token.rows.map(r => row(r, 'td')).join('')}</tbody></table></div>\n`
+        // On a phone, three columns become one card a row, each cell under the name of its column.
+        const wide = token.header.length > 2
+        const row = (cells: Tokens.TableCell[], tag: string) => `<tr>${cells.map((c, i) => `<${tag}${tag === 'td' && i && wide ? ` data-label="${escape(token.header[i]!.text)}"` : ''}>${this.parser.parseInline(c.tokens)}</${tag}>`).join('')}</tr>`
+        return `<div class="table${wide ? ' wide' : ''}" tabindex="0"><table><thead>${row(token.header, 'th')}</thead><tbody>${token.rows.map(r => row(r, 'td')).join('')}</tbody></table></div>\n`
       },
     },
   })
