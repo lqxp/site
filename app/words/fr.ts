@@ -66,14 +66,50 @@ export default {
     report: { title: ['Une faille ?', 'Dis-le-nous.'], text: 'Écris-nous avant d’en parler ailleurs. En français ou en anglais.', go: 'Écrire à contact@qxch.at', rules: 'Les règles, en entier' },
   },
   download: {
-    page: ['Télécharger', 'QxChat 2.0 est en alpha, sur invitation. Comment entrer, et où ça marche.'],
+    page: ['Télécharger', 'QxChat 2.0 est en alpha, sur invitation. Le fichier de chaque système, sa taille, et ce qui se passe à la première ouverture.'],
     title: { alpha: ['Sur invitation,', 'pour l’instant.'], released: ['QxChat 2.0', 'est là.'] },
-    text: { alpha: 'QxChat 2.0 est en alpha. Il n’y a encore rien à télécharger ici.', released: 'Libre, gratuit, et dans le navigateur si tu ne veux rien installer.' },
+    text: { alpha: 'QxChat 2.0 est en alpha et n’est pas encore publié. Voici ce que tu recevras pour chaque appareil.', released: 'Libre, gratuit, et dans le navigateur si tu ne veux rien installer.' },
     go: { alpha: 'Suivre l’alpha', released: 'Voir les fichiers' },
-    steps: [['Viens sur le Discord.', 'L’alpha s’y organise.'], ['Reçois une invitation.', 'Elle est gratuite.'], ['Crée ton compte.', 'Un nom, un mot de passe. Ni téléphone, ni mail.']],
-    where: ['Où tu veux,', 'ou presque.'],
-    places: ['Navigateur', 'Android', 'Windows', 'Linux'],
-    note: 'Sur iPhone, l’alpha se fait dans le navigateur.',
+    steps: ['Viens sur le Discord, l’alpha s’y organise.', 'Reçois une invitation, elle est gratuite.', 'Crée ton compte : un identifiant, un mot de passe.'],
+    state: { alpha: 'Pas encore publié', released: 'Publié' },
+    places: [
+      { name: 'Navigateur', facts: [
+        ['Le fichier', 'Aucun. Tu ouvres la page et tu te connectes.'],
+        ['Où', 'Sur un ordinateur, un téléphone Android, un iPhone ou un Mac.'],
+        ['La première fois', 'Ton lien d’invitation s’ouvre, puis tu crées ton compte.'],
+        ['À savoir', 'Le code vient du serveur à chaque visite. Page fermée, tu ne reçois pas de notification.'],
+      ] },
+      { name: 'Windows', facts: [
+        ['Le fichier', 'Un installateur .exe, pour ton compte Windows. Pas besoin d’être administrateur.'],
+        ['La taille', 'Environ 27 Mo, puis 107 Mo que l’installateur va chercher.'],
+        ['La première fois', 'Windows prévient qu’il ne connaît pas ce programme : il n’est pas signé auprès de Microsoft. Vérifie d’abord son empreinte. Ensuite : « Informations complémentaires », puis « Exécuter quand même ».'],
+        ['Si ce choix manque', 'Ne coupe pas la protection de Windows. Utilise le navigateur.'],
+      ] },
+      { name: 'Linux', facts: [
+        ['Le fichier', 'Un installateur en un seul fichier, pour les ordinateurs x86-64.'],
+        ['La taille', 'Environ 20 Mo, puis 94 Mo que l’installateur va chercher.'],
+        ['La première fois', 'Rends le fichier exécutable, puis ouvre-le. Il vérifie l’application, l’essaie sur ta machine, puis la met en place.'],
+      ] },
+      { name: 'Android', facts: [
+        ['Le fichier', 'Un APK, à prendre sur ce site. À partir d’Android 8.'],
+        ['La taille', 'Environ 57 Mo pour un téléphone courant (arm64), 59 Mo en x86-64.'],
+        ['La première fois', 'Android demande si ton navigateur a le droit d’installer une application. Accepte, installe, puis retire ce droit.'],
+        ['Les autorisations', 'Le micro et les notifications sont demandés au moment où ils servent. Jamais tes contacts ni ta position.'],
+      ] },
+    ],
+    sizes: 'Tailles mesurées en décembre 2026 sur des versions d’essai.',
+    check: ['Est-ce bien', 'le nôtre ?'],
+    checkText: 'Chaque fichier a une empreinte : une longue suite de chiffres et de lettres. Si un seul octet change, elle change. Compare celle de ton fichier avec celle publiée dans SHA256SUMS.',
+    commands: [['Sur Windows, dans PowerShell', 'Get-FileHash FICHIER'], ['Sur Linux, dans un terminal', 'sha256sum FICHIER']],
+    differs: 'Elles sont différentes ? N’ouvre pas le fichier, efface-le et dis-le-nous.',
+    self: ['Ensuite, ça se', 'vérifie tout seul.'],
+    selfText: 'L’installateur contrôle trois choses avant de poser l’application. Elle les contrôle aussi avant chaque mise à jour.',
+    selfFacts: [
+      ['La signature', 'La liste des versions doit être signée par nous. Sinon, rien ne s’installe.'],
+      ['Le journal public', 'La version doit y être inscrite. On ne peut pas t’en glisser une à toi seul sans laisser de trace.'],
+      ['Le fichier', 'Sa taille et son empreinte doivent être celles de la liste.'],
+    ],
+    more: ['Vérifier une version, en détail', '/wiki/check-the-code'],
   },
   contribute: {
     page: ['Contribuer', 'Le code de QxChat est libre depuis le début. Coder, traduire, essayer, écrire : par où commencer.'],
@@ -180,13 +216,13 @@ export default {
     more: ['Pourquoi QxChat existe', '/wiki/why-qxchat-exists'],
   },
   compare: {
-    page: ['Comparer', 'Discord, Element, QxChat, Signal, Telegram et WhatsApp : huit questions, et la page officielle de chaque réponse.'],
+    page: ['Comparer', 'Discord, Element, QxChat, Signal, Telegram et WhatsApp : huit questions, et la page officielle de chaque réponse.'],
     title: ['Ce qu’ils disent', 'd’eux-mêmes.'],
     text: 'Huit questions, six messageries, par ordre alphabétique. Chaque réponse vient d’une page du service ou de son projet, que tu peux ouvrir.',
     read: 'lu le 26 décembre 2026',
     handbook: 'Manuel de QxChat',
     questions: [
-      { ask: 'Que faut-il pour s’inscrire ?', answers: {
+      { ask: 'Que faut-il pour s’inscrire ?', answers: {
         Discord: 'Une adresse mail ou un numéro de téléphone, et ta date de naissance.',
         Element: 'Un identifiant et un mot de passe. L’adresse mail est facultative.',
         QxChat: 'Un identifiant et un mot de passe. Pendant l’alpha, il faut aussi une invitation.',
@@ -194,7 +230,7 @@ export default {
         Telegram: 'Un numéro de téléphone mobile.',
         WhatsApp: 'Un numéro de téléphone mobile.',
       } },
-      { ask: 'Les messages sont-ils chiffrés de bout en bout ?', answers: {
+      { ask: 'Les messages sont-ils chiffrés de bout en bout ?', answers: {
         Discord: 'Non, et ce n’est pas prévu.',
         Element: 'Oui, d’office dans les nouvelles discussions privées.',
         QxChat: 'Oui, à deux et en groupe. Un canal public est lisible par tous.',
@@ -202,7 +238,7 @@ export default {
         Telegram: 'Seulement dans les discussions secrètes, à deux.',
         WhatsApp: 'Oui, d’office, groupes compris.',
       } },
-      { ask: 'Et les appels ?', answers: {
+      { ask: 'Et les appels ?', answers: {
         Discord: 'Oui, voix et vidéo, sauf dans les salons de conférence.',
         Element: 'Oui, avec Element Call.',
         QxChat: 'Oui, voix, caméra et écran partagé.',
@@ -210,15 +246,15 @@ export default {
         Telegram: 'Oui, à deux et en groupe.',
         WhatsApp: 'Oui, d’office.',
       } },
-      { ask: 'Que garde le serveur ?', answers: {
+      { ask: 'Que garde le serveur ?', answers: {
         Discord: 'Les messages que tu envoies. La page ne donne pas de durée pour eux.',
         Element: 'Les messages, sans limite, sauf si l’administrateur du serveur en fixe une.',
-        QxChat: 'Un message chiffré, 7 jours au plus. Ceux d’un canal public, sans limite.',
+        QxChat: 'Un message chiffré, 7 jours au plus. Ceux d’un canal public, sans limite.',
         Signal: 'Les messages chiffrés qui attendent un appareil déconnecté. L’historique reste sur tes appareils.',
         Telegram: 'Les messages des discussions ordinaires. Pas ceux des discussions secrètes.',
-        WhatsApp: 'Un message non remis, chiffré, 30 jours au plus. Une fois remis, il est effacé.',
+        WhatsApp: 'Un message non remis, chiffré, 30 jours au plus. Une fois remis, il est effacé.',
       } },
-      { ask: 'Peut-on installer son propre serveur ?', answers: {
+      { ask: 'Peut-on installer son propre serveur ?', answers: {
         Discord: 'Ses conditions n’en parlent pas.',
         Element: 'Oui.',
         QxChat: 'Oui.',
@@ -226,7 +262,7 @@ export default {
         Telegram: 'Non. Son architecture ne le prévoit pas pour le moment.',
         WhatsApp: 'Ses conditions n’en parlent pas.',
       } },
-      { ask: 'Peut-on lire le code du serveur ?', answers: {
+      { ask: 'Peut-on lire le code du serveur ?', answers: {
         Discord: 'Le protocole des appels chiffrés est public. Nous n’avons rien trouvé sur le reste.',
         Element: 'Oui, sous licence AGPL-3.0 ou commerciale.',
         QxChat: 'Pas encore celui de la 2.0, prévu sous licence AGPL-3.0. GitHub montre la première version.',
@@ -234,7 +270,7 @@ export default {
         Telegram: 'Non. On peut lire celui des applications, et vérifier qu’elles en viennent.',
         WhatsApp: 'Ses conditions interdisent d’extraire le code de ses services.',
       } },
-      { ask: 'Qui d’extérieur a vérifié ?', answers: {
+      { ask: 'Qui d’extérieur a vérifié ?', answers: {
         Discord: 'Trail of Bits, pour le chiffrement des appels.',
         Element: 'Least Authority, en 2022, pour la bibliothèque de chiffrement.',
         QxChat: 'Personne pour l’instant.',
@@ -242,7 +278,7 @@ export default {
         Telegram: 'Des chercheurs de l’université de Londres et de l’ETH Zurich ont analysé son protocole.',
         WhatsApp: 'NCC Group, pour les sauvegardes chiffrées.',
       } },
-      { ask: 'Une application pour iPhone ?', answers: {
+      { ask: 'Une application pour iPhone ?', answers: {
         Discord: 'Oui.',
         Element: 'Oui, Element X.',
         QxChat: 'Non. Sur iPhone, QxChat s’ouvre dans le navigateur.',
@@ -259,7 +295,7 @@ export default {
       ['Une alpha.', 'On y entre sur invitation, et des choses vont encore changer.'],
       ['Une petite équipe.', 'Deux personnes et des bénévoles.'],
     ],
-    note: 'Une réponse n’est plus vraie ? Écris à contact@qxch.at.',
+    note: 'Une réponse n’est plus vraie ? Écris à contact@qxch.at.',
   },
   documents: {
     privacy: ['Confidentialité', 'Ce que QxChat sait de toi, ce qu’il en fait, et ce que tu peux y changer.', 'Texte du 1er octobre 2026, corrigé le 26 décembre 2026'],
