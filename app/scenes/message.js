@@ -77,7 +77,7 @@ run((stage, words, refresh) => {
     let u = Math.min(wide / (natural + 32), P.h * .62 / (40 + 22 * lines))
     // A long sentence takes several lines, then smaller letters, then scrolls inside.
     const large = (small ? 40 : 58) / 16, least = (small ? 19 : 22) / 16
-    if (u < large) {
+    if (u < large * .72) {
       const one = u
       for (u = large; ; u = Math.max(least, u * .92)) {
         lay(u, `${wide - 32 * u}px`)
