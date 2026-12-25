@@ -1,6 +1,6 @@
 /** The handbook's pages, by part and in reading order. Their titles are in app/words, their texts in content/<language>/<id>.md. */
 export const handbookParts = {
-  use: ['what-is-qxchat', 'account', 'chats', 'check-a-friend', 'disappearing-messages', 'devices', 'lock-and-backups', 'what-is-protected'],
+  use: ['what-is-qxchat', 'why-qxchat-exists', 'account', 'chats', 'check-a-friend', 'disappearing-messages', 'devices', 'lock-and-backups', 'what-is-protected', 'join-community'],
   server: ['self-hosting', 'install', 'domain', 'invite', 'keep-it-running'],
   inside: ['big-picture', 'envelope', 'groups', 'calls', 'keys', 'tokens', 'public-log', 'what-is-stored', 'check-the-code', 'words'],
 } as const

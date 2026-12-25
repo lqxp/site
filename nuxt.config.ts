@@ -1,11 +1,9 @@
 import { fileURLToPath } from 'node:url'
 import { languages } from './app/utils/languages'
+import { moved } from './app/utils/moved'
 
 // Before the first paint: the theme chosen earlier, else the system's. The app's colours read data-theme.
 const boot = `(function(d){d.classList.add('js');var t;try{t=localStorage.getItem('qx-theme')}catch(e){}d.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'})(document.documentElement)`
-
-/** Addresses of the old handbook that others may still link to. */
-const moved = ['/about', '/wiki/why-qxchat-exists', '/wiki/open-source', '/wiki/join-community', '/wiki/how-it-works', '/wiki/the-technology', '/wiki/architecture', '/wiki/authentication', '/wiki/message-transport', '/wiki/phantom-protocol', '/wiki/qxcloudsync', '/wiki/signature-protocol', '/wiki/crypto-primitives', '/wiki/anti-abuse', '/wiki/protocol-changes']
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -44,7 +42,8 @@ export default defineNuxtConfig({
   nitro: {
     // The scripts of the drawings, served as they are: each page asks only for its own.
     publicAssets: [{ dir: fileURLToPath(new URL('./app/scenes', import.meta.url)), baseURL: 'scenes', maxAge: 0 }],
-    prerender: { crawlLinks: true, failOnError: true, routes: ['/', '/fr', '/404', '/sitemap.xml', ...moved] },
+    prerender: { crawlLinks: true, failOnError: true, routes: ['/', '/fr', '/404', '/fr/404', '/sitemap.xml', ...moved.map(([from]) => from)] },
   },
-  routeRules: Object.fromEntries(moved.map(path => [path, { redirect: path === '/about' ? '/wiki/what-is-qxchat' : '/wiki' }])),
+  // A page that sends on, for a server without the rules of scripts/nginx.ts.
+  routeRules: Object.fromEntries(moved.map(([from, to]) => [from, { redirect: { to, statusCode: 301 } }])),
 })

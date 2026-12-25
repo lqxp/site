@@ -29,5 +29,8 @@ export default defineNitroPlugin((nitro) => {
     if (!import.meta.dev)
       html.head.unshift(`<meta http-equiv="Content-Security-Policy" content="${policy}">`)
     html.head.unshift(note)
+    // Cloudflare hides mail addresses behind a script of its own unless told not to: ours work without one.
+    html.bodyPrepend.unshift('<!--email_off-->')
+    html.bodyAppend.push('<!--/email_off-->')
   })
 })

@@ -19,7 +19,13 @@ bun run typecheck
 - `app/pages/compare.vue`: each fact with the page it comes from. Read them again before changing the date.
 - `server/plugins/head.ts`: the content security policy, written into each page.
 
-`update.sh` builds and publishes on the server. The web server must answer unknown addresses with `404.html` and the status 404.
+## The web server
+
+`update.sh` builds and publishes on the server, then checks that an unknown address is answered with 404.
+
+`bun scripts/nginx.ts > qxchat-site.conf` writes the rules nginx needs: the page of each address, the “not found” page with the status 404, in French under `/fr`, and a permanent redirection for each address of the older sites (`app/utils/moved.ts`). Include that file in the `server` block of getqxchat.com, take out the `location /` that was there, then `nginx -t` and reload.
+
+The site goes through Cloudflare. Two of its settings must be off for what the site says of itself to stay true: Network Error Logging (browsers would send reports to Cloudflare) and Email Address Obfuscation (it adds a script and hides the mail address from whoever has none).
 
 ## Licences
 

@@ -4,10 +4,12 @@ QxChat is free software under the AGPL-3.0 licence. Each published release is si
 
 | Repository | Content |
 |---|---|
-| [lqxp](https://github.com/lqxp/lqxp) | the server, the core of the protocol, the `qxp` command |
-| [client](https://github.com/lqxp/client) | the web page |
-| [app](https://github.com/lqxp/app) | the Android and desktop apps |
+| [lqxp](https://github.com/lqxp/lqxp) | the server, the core of the protocol, the `qxp` command, in Rust |
+| [client](https://github.com/lqxp/client) | the web page, in TypeScript with Vue |
+| [app](https://github.com/lqxp/app) | the Android and desktop apps, in Kotlin |
 | [site](https://github.com/lqxp/site) | this site |
+
+With this licence, anyone can read the code, install it, change it and carry on without us. Whoever runs a changed version for other people must offer them its code, so it stays readable elsewhere too.
 
 In the code of 2.0, `crates/qxp-core` encrypts and `crates/qxp-planes` holds the Guichet, the Poste and the Vitrine. The `migrations` files show every table of the database.
 
