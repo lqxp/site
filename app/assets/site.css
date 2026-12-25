@@ -39,6 +39,7 @@ body { margin: 0; overflow-x: clip; font-size: 1.125rem; line-height: 1.5; font-
 
 .do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 28px; font-weight: 620; }
 .also { display: inline-flex; align-items: center; min-height: 48px; text-underline-offset: .22em; }
+.go, .say, dd { overflow-wrap: anywhere; }
 .go { display: inline-flex; align-items: center; justify-content: center; min-height: 64px; padding: 10px 34px; border-radius: 40px; background: var(--sheet-ink); color: var(--_f); font-size: 1.2rem; font-weight: 700; text-align: center; text-decoration: none; transition: scale var(--m-expressive-fast-spatial-duration) var(--m-expressive-fast-spatial); }
 .go:hover { background: color-mix(in srgb, var(--sheet-ink) 88%, var(--_f)); }
 .go:active { scale: .96; }
