@@ -19,7 +19,7 @@ This policy covers the QxChat apps (Android from Google Play or as an APK, iOS, 
 - **We ask for as little as possible.** There is no email field, no phone number field and no real-name field anywhere in QxChat.
 - **We use data only to run the service.** Messages, calls, device sync and keeping the service safe from abuse. Never advertising.
 - **We never sell data.** We do not sell, rent or trade it. The app contains no advertising, analytics, attribution or crash-reporting kit.
-- **You can check all of this.** The server, the apps and this website are open source under the MIT licence, and the [handbook](/wiki) explains how each part works.
+- **You can check all of this.** The server, the apps and this website are open source under the AGPL-3.0 licence, and the [handbook](/wiki) explains how each part works.
 
 ## 3. What we collect and why {#collected}
 
@@ -45,7 +45,7 @@ We do not collect an advertising ID or an IMEI, and there are no analytics event
 | Is data shared with third parties? | **No selling and no analytics sharing.** Data only goes where it must for the feature to work: the server operator you chose, a TURN relay during calls, the website of a link you post (for its preview), and the update server. See section 8. No advertising kit, no Families kit. |
 | Is data encrypted in transit? | **Yes**: HTTPS and secure WebSockets, and message content is also end-to-end encrypted (sections 7 and 11). |
 | Can users ask for deletion? | **Yes**: in the app, or by email (section 10). |
-| Has the app had an independent security review? | Not yet. The code is public under the MIT licence so anyone can review it. |
+| Has the app had an independent security review? | Not yet. The code is public under the AGPL-3.0 licence so anyone can review it. |
 
 ## 5. Android permissions {#permissions}
 
@@ -90,6 +90,12 @@ Sensitive permissions are asked for when you first use the feature that needs th
 | Tor directory servers, only if you turn on Tor on desktop | The normal traffic Tor needs to start | Hiding your IP address from the server, optional |
 
 Nobody receives data for advertising, analytics or attribution. Discord Rich Presence only talks to the Discord app on your own computer (it shares the app version and your OS) and can be turned off. The app only opens links to `qxch.at`, `github.com`, `metrics.torproject.org`, email and phone links.
+
+### When you visit this site {#website}
+
+The website getqxchat.com goes through the network of **Cloudflare, Inc.** Your browser connects to Cloudflare, which [decrypts the request](https://developers.cloudflare.com/fundamentals/concepts/how-cloudflare-works/), passes it to our server and hands you the answer. So Cloudflare sees your internet address, the pages you open and what your browser sends with each request. It also [gives your address](https://developers.cloudflare.com/fundamentals/reference/http-headers/) to our server.
+
+According to [its own policy](https://www.cloudflare.com/privacypolicy/), Cloudflare processes this information for the sites that use it, also uses it to spot and block attacks, and keeps it mainly in the United States and the European Economic Area.
 
 ## 9. Where data is kept, and for how long {#retention}
 

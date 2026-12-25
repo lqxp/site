@@ -21,14 +21,22 @@ Web traffic currently reaches these servers through an exit node hosted by:
 
 This exit node is planned to move to **Lanestel**, Technopôle Brest-Iroise, Brest, France ([lanestel.fr](http://lanestel.fr)). This page will be updated when it does.
 
+## Cloudflare
+
+The website getqxchat.com goes through the network of **Cloudflare, Inc.** Your browser connects to Cloudflare, which [decrypts the request](https://developers.cloudflare.com/fundamentals/concepts/how-cloudflare-works/), passes it to our server and hands you the answer. So Cloudflare sees your internet address, the pages you open and what your browser sends with each request. It also [gives your address](https://developers.cloudflare.com/fundamentals/reference/http-headers/) to our server.
+
+According to [its own policy](https://www.cloudflare.com/privacypolicy/), Cloudflare processes this information for the sites that use it, also uses it to spot and block attacks, and keeps it mainly in the United States and the European Economic Area.
+
+Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, United States.
+
 ## Domain names
 
 - Registrar: **OVH SAS** (OVHcloud), 2 rue Kellermann, 59100 Roubaix, France.
-- DNS zone management: **Cloudflare, Inc.**, 101 Townsend Street, San Francisco, CA 94107, United States. Cloudflare answers DNS queries only; the website itself is not served through it.
+- DNS zone management: **Cloudflare, Inc.**
 
 ## Intellectual property
 
-The QxChat source code, including this website, is free software published under the **MIT licence** on [github.com/lqxp](https://github.com/lqxp). You may use, copy, change and share it under the terms of that licence.
+The QxChat source code, including this website, is free software published under the **AGPL-3.0 licence** on [github.com/lqxp](https://github.com/lqxp). You may use, copy, change and share it under the terms of that licence. If others use a version you changed over a network, you must offer them its code.
 
 The name QxChat and its logo identify the project. You may use them to talk about QxChat; see the [press kit](/press) for the files and simple usage notes. Please do not use them in a way that suggests a fork or another service is the official QxChat.
 
@@ -36,7 +44,7 @@ Fonts and icons made by others keep their own licences, credited in the source c
 
 ## Personal data
 
-The website collects no personal data. It sets no cookies, runs no analytics and loads nothing from other hosts. The only thing it stores is your light or dark theme choice, in your own browser.
+The website asks you for nothing, sets no cookies, runs no analytics and loads nothing from other hosts. Every visit goes through [Cloudflare](#cloudflare). The only thing it stores is your light or dark theme choice, in your own browser.
 
 How the QxChat apps and the public instance handle your data is explained in the [privacy policy](/privacy). Rules for using the public instance are in the [terms of use](/terms).
 

@@ -98,7 +98,7 @@ Nothing in these terms limits liability for intentional misconduct or gross negl
 
 ## 13. Intellectual property
 
-What you send remains yours. You give us only the permission needed to store and deliver it to the people you send it to, for as long as the service needs it. The QxChat software is under the MIT licence; see the [legal notice](/legal#intellectual-property).
+What you send remains yours. You give us only the permission needed to store and deliver it to the people you send it to, for as long as the service needs it. The QxChat software is under the AGPL-3.0 licence; see the [legal notice](/legal#intellectual-property).
 
 ## 14. Changes to these terms
 

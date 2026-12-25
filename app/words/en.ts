@@ -71,7 +71,7 @@ const en = {
     steps: [['Come to the Discord.', 'The alpha is run from there.'], ['Receive an invitation.', 'It is free.'], ['Create your account.', 'A name, a password. No phone number, no email.']],
     where: ['Anywhere,', 'almost.'],
     places: ['Browser', 'Android', 'Windows', 'Linux'],
-    note: 'On an iPhone or a Mac, the alpha runs in the browser.',
+    note: 'On an iPhone, the alpha runs in the browser.',
   },
   contribute: {
     page: ['Contribute', 'QxChat has been open source from the start. Code, translate, try, write: where to begin.'],
@@ -115,9 +115,9 @@ const en = {
     note: 'Is a line no longer true? Write to contact@qxch.at.',
   },
   documents: {
-    privacy: ['Privacy', 'What QxChat knows about you, what it does with it, and what you can change.', 'Text of 1 October 2026, corrected on 25 December 2026'],
-    terms: ['Terms', 'The rules of the public server qxch.at. As few as the law allows.', 'Text of 31 October 2026, corrected on 25 December 2026'],
-    legal: ['Legal notice', 'Who publishes this site and the public server, and where they are hosted.', 'Text of 31 October 2026, corrected on 25 December 2026'],
+    privacy: ['Privacy', 'What QxChat knows about you, what it does with it, and what you can change.', 'Text of 1 October 2026, corrected on 26 December 2026'],
+    terms: ['Terms', 'The rules of the public server qxch.at. As few as the law allows.', 'Text of 31 October 2026, corrected on 26 December 2026'],
+    legal: ['Legal notice', 'Who publishes this site and the public server, and where they are hosted.', 'Text of 31 October 2026, corrected on 26 December 2026'],
     report: ['Report a vulnerability', 'How to tell us, and what we promise in return.', 'Text of 31 October 2026, corrected on 25 December 2026'],
   },
   handbook: {

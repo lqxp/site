@@ -19,7 +19,7 @@ Cette politique couvre les applications QxChat (Android depuis Google Play ou en
 - **Nous demandons le moins possible.** Il n’y a aucun champ pour une adresse mail, un numéro de téléphone ou un vrai nom dans QxChat.
 - **Nous n’utilisons les données que pour faire marcher le service.** Messages, appels, synchronisation des appareils et protection contre les abus. Jamais de publicité.
 - **Nous ne vendons jamais de données.** Ni vente, ni location, ni échange. L’application ne contient aucun outil de publicité, de mesure d’audience, d’attribution ou de rapport de plantage.
-- **Tu peux tout vérifier.** Le serveur, les applications et ce site sont libres, sous licence MIT, et le [manuel](/wiki) explique comment chaque partie marche.
+- **Tu peux tout vérifier.** Le serveur, les applications et ce site sont libres, sous licence AGPL-3.0, et le [manuel](/wiki) explique comment chaque partie marche.
 
 ## 3. Ce que nous collectons, et pourquoi {#collected}
 
@@ -45,7 +45,7 @@ Nous ne collectons ni identifiant publicitaire ni IMEI, et il n’y a aucun év�
 | Des données sont-elles partagées avec des tiers ? | **Aucune vente et aucun partage pour mesurer l’audience.** Les données ne vont que là où la fonction l’exige : à la personne qui tient le serveur que tu as choisi, à un relais TURN pendant les appels, au site d’un lien que tu envoies (pour son aperçu), et au serveur de mise à jour. Voir la section 8. Aucun outil de publicité, aucun outil Familles. |
 | Les données sont-elles chiffrées en transit ? | **Oui** : HTTPS et WebSockets sécurisés, et le contenu des messages est en plus chiffré de bout en bout (sections 7 et 11). |
 | Peut-on demander la suppression ? | **Oui** : dans l’application, ou par mail (section 10). |
-| L’application a-t-elle eu un examen de sécurité indépendant ? | Pas encore. Le code est public sous licence MIT, donc tout le monde peut l’examiner. |
+| L’application a-t-elle eu un examen de sécurité indépendant ? | Pas encore. Le code est public sous licence AGPL-3.0, donc tout le monde peut l’examiner. |
 
 ## 5. Les autorisations Android {#permissions}
 
@@ -90,6 +90,12 @@ Les autorisations sensibles sont demandées quand tu utilises pour la première 
 | Les serveurs d’annuaire de Tor, seulement si tu actives Tor sur ordinateur | Le trafic normal dont Tor a besoin pour démarrer | Cacher ton adresse IP au serveur, facultatif |
 
 Personne ne reçoit de données pour la publicité, la mesure d’audience ou l’attribution. Discord Rich Presence ne parle qu’à l’application Discord de ton propre ordinateur (il partage la version de l’application et ton système) et peut être désactivé. L’application n’ouvre que des liens vers `qxch.at`, `github.com`, `metrics.torproject.org`, des adresses mail et des numéros de téléphone.
+
+### Quand tu visites ce site {#website}
+
+Le site getqxchat.com passe par le réseau de **Cloudflare, Inc.** Ton navigateur se connecte à Cloudflare, qui [déchiffre la demande](https://developers.cloudflare.com/fundamentals/concepts/how-cloudflare-works/), puis la transmet à notre serveur et te rend la réponse. Cloudflare voit donc ton adresse internet, les pages que tu ouvres et ce que ton navigateur envoie avec chaque demande. Il [donne aussi ton adresse](https://developers.cloudflare.com/fundamentals/reference/http-headers/) à notre serveur.
+
+Selon [sa propre politique](https://www.cloudflare.com/privacypolicy/), Cloudflare traite ces informations pour les sites qui l’utilisent, s’en sert aussi pour repérer et bloquer les attaques, et les garde surtout aux États-Unis et dans l’Espace économique européen.
 
 ## 9. Où les données sont gardées, et combien de temps {#retention}
 

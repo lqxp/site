@@ -98,7 +98,7 @@ Rien dans ces conditions ne limite la responsabilité en cas de faute intentionn
 
 ## 13. Propriété intellectuelle {#intellectual-property}
 
-Ce que tu envoies reste à toi. Tu nous donnes seulement la permission nécessaire pour le garder et le remettre aux personnes à qui tu l’envoies, aussi longtemps que le service en a besoin. Le logiciel QxChat est sous licence MIT ; voir les [mentions légales](/legal#intellectual-property).
+Ce que tu envoies reste à toi. Tu nous donnes seulement la permission nécessaire pour le garder et le remettre aux personnes à qui tu l’envoies, aussi longtemps que le service en a besoin. Le logiciel QxChat est sous licence AGPL-3.0 ; voir les [mentions légales](/legal#intellectual-property).
 
 ## 14. Changements de ces conditions {#changes-to-these-terms}
 

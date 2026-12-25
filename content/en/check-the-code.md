@@ -1,6 +1,4 @@
-QxChat is free software under the MIT licence. Each published release is signed and written in a public log, and the programs refuse one whose signature is false.
-
-> During the alpha, the public repositories still hold the previous generation. The code of 2.0 is not there yet. No 2.0 release can be downloaded. This page describes what the programs check.
+QxChat is free software under the AGPL-3.0 licence. Each published release is signed and written in a public log, and the programs refuse one whose signature is false.
 
 ## The code {#source}
 

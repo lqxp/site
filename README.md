@@ -23,4 +23,4 @@ bun run typecheck
 
 ## Licences
 
-The code is under the MIT licence. SN Pro and JetBrains Mono: SIL OFL 1.1. Material Symbols: Apache 2.0.
+The code is under the AGPL-3.0 licence ([`LICENSE`](./LICENSE)). SN Pro and JetBrains Mono: SIL OFL 1.1. Material Symbols: Apache 2.0.
