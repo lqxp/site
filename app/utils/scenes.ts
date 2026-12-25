@@ -10,6 +10,9 @@ type Colour = 'copper' | 'teal' | 'olive' | 'blue' | 'green' | 'gold' | 'slate' 
 export const scenes = {
   message: [['copper'], ['copper', 'soft'], ['copper', 'strong'], ['copper'], ['copper', 'soft'], ['copper', 'strong'], ['olive', '', 'bare'], ['blue', '', 'bare'], ['teal'], ['teal', 'soft'], ['teal', 'strong']],
   verify: [['copper'], ['copper', 'soft'], ['teal'], ['teal', 'strong'], ['red'], ['red', 'strong'], ['olive']],
+  call: [['copper'], ['copper', 'soft'], ['copper', 'strong'], ['copper'], ['blue'], ['blue', 'strong'], ['teal']],
+  keys: [['copper'], ['teal'], ['teal', 'soft'], ['olive'], ['red'], ['gold'], ['olive']],
+  stored: [['copper'], ['slate'], ['gold'], ['teal'], ['teal', 'soft'], ['olive']],
   group: [['gold'], ['gold', 'soft'], ['slate'], ['copper'], ['copper', 'soft'], ['copper', 'strong']],
 } as const satisfies Record<string, readonly (readonly [Colour, ('' | 'soft' | 'strong')?, 'bare'?])[]>
 export type SceneName = keyof typeof scenes
@@ -18,7 +21,8 @@ export type SceneName = keyof typeof scenes
 export function readScene(name: SceneName, lang: Language) {
   const words = sceneWords[lang]
   const values = { ...model.constants(lang), ...model.sentenceValues(words.sentence, words, lang), ...Object.fromEntries(Object.entries(model.KEYS).flatMap(([who, k]) => [[`${who}Words`, k.words.join(', ')], [`${who}First`, k.words[0]!]])) }
-  const own = (text: string) => (lang === 'fr' ? model.spaced(text) : text)
+  // The hyphen of a name such as ML-KEM never ends a line.
+  const own = (text: string) => (lang === 'fr' ? model.spaced(text) : text).replace(/(?<=[A-Z])-(?=[A-Z\d])/g, '\u2060-\u2060')
   const { moments, ...labels } = words[name]
   return {
     skip: words.skip,

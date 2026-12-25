@@ -78,6 +78,63 @@ const en = {
     ] as Moment[],
     old: 'What {leo} keeps',
   },
+
+  /** Page "What the server stores". */
+  stored: {
+    moments: [
+      ['One sending, three traces.', 'The server files the encrypted envelope. It also notes the number of the sending and that of the token, to refuse duplicates.', 'Three belts of different lengths. At the start of each, a dark brick: the traces of one sending.'],
+      ['{hours} hours later.', 'The number of the sending is erased. A duplicate is no longer possible after that time.', 'The dark brick of the shortest belt has fallen off its end.'],
+      ['On the third day.', 'The number of the token is erased in turn. It did not say who spent it.', 'The dark brick of the second belt has fallen too. One is left.'],
+      ['Seven days, no more.', 'The envelope is thrown away, even if nobody came for it.', 'The longest belt has no dark brick any more.'],
+      ['A week of silence.', 'If nobody writes any more, these belts run empty. One exception: if the operator makes backups, they are encrypted and erased after 30 days.', 'The three belts are empty. Below them, a dark bar has stayed: the account.'],
+      ['Your account stays.', 'Until you delete it, or for 180 days without signing in. It holds neither your contacts, nor your groups, nor your messages.', 'The bar of the account fills the whole screen, with what it holds.'],
+    ] as Moment[],
+    envelope: 'The envelope',
+    token: 'The token’s number',
+    deposit: 'The sending’s number',
+    week: '{week} days',
+    days: '{days} days',
+    hours: '{hours} h',
+    account: 'Your account',
+    fields: ['Fingerprint of the identifier', 'Sign-in data', 'Day it was created', 'Week of last sign-in', 'Badges from the server'],
+  },
+
+  /** Page "Keys". */
+  keys: {
+    moments: [
+      ['A key of {dh} bytes.', 'X25519 has stood the test of time. This is its public key: one stripe for each byte.', 'Thirty-two tall stripes side by side.'],
+      ['The other one has {kem}.', 'ML-KEM-768 is designed to resist a quantum computer. At the same scale, its public key takes {rows} more rows.', 'The first key is now a single row of small squares. Below it, {rows} rows have unrolled.'],
+      ['Each gives a secret.', 'With these keys, two devices agree on two secrets. Each is {dh} bytes long, even that of the large key.', 'The {rows} rows have folded into one. Two equal blocks of 32 stripes are left.'],
+      ['One key, made of both.', 'QxChat mixes them, with X-Wing. The key of the chat comes from there. If one of the two secrets is missing, it cannot be found again.', 'The two blocks have slid into each other and form a single dark block, 32 bytes long too.'],
+      ['A quantum computer would open X25519.', 'None is powerful enough today. But people can record now and wait. ML-KEM-768 would stay shut.', 'The X25519 block has lost its colour. The ML-KEM-768 one has kept it.'],
+      ['And if ML-KEM had a flaw?', 'It is recent. X25519 would still protect against today’s computers.', 'The other way round: the ML-KEM-768 block has lost its colour, the X25519 one has kept it.'],
+      ['Both have to be opened.', 'Opening only one gives nothing. That is why QxChat joins them instead of choosing.', 'The two blocks form a single dark block again.'],
+    ] as Moment[],
+    old: '**{dh}** X25519',
+    recent: '**{kem}** ML-KEM-768',
+    secret: '**{dh}** ML-KEM-768',
+    one: '{dh}',
+    unit: 'bytes',
+  },
+
+  /** Page "Calls". */
+  call: {
+    moments: [
+      ['One second of voice.', '{ana} speaks, stops, then goes on. Follow this second to {leo}’s ear.', 'A sound wave made of bars, with a hole in the middle: the pause.'],
+      ['Fifty slices.', 'The device cuts the voice every 20 milliseconds. Loud or soft, each slice weighs {voice} bytes: its size does not give the words away.', 'Each bar has become a column, all of the same height.'],
+      ['All the same size.', 'Filling takes them to {slot} bytes, then the encryption adds a seal of 25 to 27.', 'Each column has grown: the voice at the bottom, the filling in the middle, the seal at the top.'],
+      ['Encrypted before leaving.', 'The key comes from the chat. Only the devices in the call can compute it.', 'The columns have become solid, in a single colour.'],
+      ['The relay copies, unopened.', 'It sends one copy to each person in the call. It does not have the key.', 'The same row of columns, three times: one for {leo}, one for each of the two other people.'],
+      ['A silence shows.', 'During a pause, nothing is sent. So the relay knows when somebody speaks, how long the call lasts and from which internet address people connect. Not what is said.', 'The hole of the pause is marked in the three rows.'],
+      ['{leo} hears {ana}.', 'The device opens each slice and throws the filling away. A signature, every second, proves that the sound comes from {ana}’s device.', 'The same wave as at the start, with the same pause.'],
+    ] as Moment[],
+    /** The two other people in the call. */
+    people: ['', 'Zoe', 'Noah'],
+    voice: '**{voice}** voice',
+    filled: '**{fill}** filling',
+    sealed: '**{lock}** seal',
+    silence: 'nothing',
+  },
 }
 
 export type SceneWords = typeof en

@@ -77,4 +77,61 @@ export default {
     ],
     old: 'Ce que {leo} garde',
   },
+
+  /** Page « Ce que garde le serveur ». */
+  stored: {
+    moments: [
+      ['Un envoi, trois traces.', 'Le serveur range l’enveloppe chiffrée. Il note aussi le numéro de l’envoi et celui du jeton, pour refuser les doublons.', 'Trois rubans, de longueurs différentes. Au début de chacun, une brique foncée : les traces d’un même envoi.'],
+      ['{hours} heures plus tard.', 'Le numéro de l’envoi est effacé. Un doublon n’est plus possible après ce délai.', 'La brique foncée du ruban le plus court est tombée au bout.'],
+      ['Au troisième jour.', 'Le numéro du jeton est effacé à son tour. Il ne disait pas qui l’avait dépensé.', 'La brique foncée du deuxième ruban est tombée aussi. Il n’en reste qu’une.'],
+      ['Sept jours, pas plus.', 'L’enveloppe est jetée, même si personne n’est venu la chercher.', 'Le ruban le plus long n’a plus de brique foncée.'],
+      ['Une semaine de silence.', 'Si plus personne n’écrit, ces rubans se vident. Seule exception : si l’opérateur fait des copies de secours, elles sont chiffrées et effacées après 30 jours.', 'Les trois rubans sont vides. Au-dessous, une barre sombre est restée : le compte.'],
+      ['Ton compte reste.', 'Jusqu’à ce que tu le supprimes, ou 180 jours sans connexion. Il ne contient ni tes contacts, ni tes groupes, ni tes messages.', 'La barre du compte occupe tout l’écran, avec ce qu’elle contient.'],
+    ],
+    envelope: 'L’enveloppe',
+    token: 'Le numéro du jeton',
+    deposit: 'Le numéro de l’envoi',
+    week: '{week} jours',
+    days: '{days} jours',
+    hours: '{hours} h',
+    account: 'Ton compte',
+    fields: ['Empreinte de l’identifiant', 'Données de connexion', 'Jour de création', 'Semaine de dernière connexion', 'Badges du serveur'],
+  },
+
+  /** Page « Les clés ». */
+  keys: {
+    moments: [
+      ['Une clé de {dh} octets.', 'X25519 est éprouvé depuis longtemps. Voici sa clé publique : une bande pour chaque octet.', 'Trente-deux hautes bandes côte à côte.'],
+      ['L’autre en fait {kem}.', 'ML-KEM-768 est conçu pour résister à un ordinateur quantique. À la même échelle, sa clé publique prend {rows} rangées de plus.', 'La première clé n’est plus qu’une rangée de petits carrés. Au-dessous, {rows} rangées se sont déroulées.'],
+      ['Chacune donne un secret.', 'Avec ces clés, deux appareils se mettent d’accord sur deux secrets. Chacun fait {dh} octets, même celui de la grande clé.', 'Les {rows} rangées se sont repliées en une. Il reste deux blocs égaux de 32 bandes.'],
+      ['Une seule clé, faite des deux.', 'QxChat les mélange, avec X-Wing. Celle de la discussion en vient. S’il manque un des deux secrets, on ne la retrouve pas.', 'Les deux blocs ont glissé l’un dans l’autre et forment un seul bloc sombre, de 32 octets lui aussi.'],
+      ['Un ordinateur quantique ouvrirait X25519.', 'Aucun n’est assez puissant aujourd’hui. Mais on peut enregistrer maintenant et attendre. ML-KEM-768 resterait fermé.', 'Le bloc X25519 a perdu sa couleur. Celui de ML-KEM-768 l’a gardée.'],
+      ['Et si ML-KEM avait une faille ?', 'Il est récent. X25519 protégerait encore contre les ordinateurs actuels.', 'C’est l’inverse : le bloc ML-KEM-768 a perdu sa couleur, celui de X25519 l’a gardée.'],
+      ['Il faut ouvrir les deux.', 'En ouvrir un seul ne donne rien. C’est pour cela que QxChat les réunit au lieu de choisir.', 'Les deux blocs forment de nouveau un seul bloc sombre.'],
+    ],
+    old: '**{dh}** X25519',
+    recent: '**{kem}** ML-KEM-768',
+    secret: '**{dh}** ML-KEM-768',
+    one: '{dh}',
+    unit: 'octets',
+  },
+
+  /** Page « Les appels ». */
+  call: {
+    moments: [
+      ['Une seconde de voix.', '{ana} parle, s’arrête, puis reprend. Suis cette seconde jusqu’à l’oreille {de:leo}.', 'Une onde sonore faite de barres, avec un trou au milieu : la pause.'],
+      ['Cinquante tranches.', 'L’appareil coupe la voix toutes les 20 millisecondes. Fort ou doucement, chaque tranche pèse {voice} octets : sa taille ne trahit pas les mots.', 'Chaque barre est devenue une colonne, toutes de la même hauteur.'],
+      ['Toutes à la même taille.', 'Du vide les mène à {slot} octets, puis le chiffrement ajoute un sceau de 25 à 27 octets.', 'Chaque colonne a grandi : la voix en bas, le vide au milieu, le sceau en haut.'],
+      ['Chiffrées avant de partir.', 'La clé vient de la discussion. Seuls les appareils de l’appel peuvent la calculer.', 'Les colonnes sont devenues pleines, d’une seule couleur.'],
+      ['Le relais copie sans ouvrir.', 'Il envoie une copie à chaque personne de l’appel. Il n’a pas la clé.', 'La même rangée de colonnes, trois fois : une pour {leo}, une pour chacune des deux autres personnes.'],
+      ['Un silence se voit.', 'Pendant une pause, rien ne part. Le relais sait donc quand quelqu’un parle, combien de temps dure l’appel et de quelle adresse internet on s’y connecte. Pas ce qui s’y dit.', 'Le trou de la pause est marqué dans les trois rangées.'],
+      ['{leo} entend {ana}.', 'Son appareil ouvre chaque tranche et jette le vide. Une signature, chaque seconde, prouve que le son vient de l’appareil {de:ana}.', 'La même onde qu’au début, avec la même pause.'],
+    ],
+    /** Les deux autres personnes de l’appel. */
+    people: ['', 'Zoé', 'Noah'],
+    voice: '**{voice}** voix',
+    filled: '**{fill}** vide',
+    sealed: '**{lock}** sceau',
+    silence: 'rien',
+  },
 } satisfies SceneWords

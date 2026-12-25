@@ -100,6 +100,10 @@ useHead({ script: [{ src: `/scenes/${props.name}.js`, type: 'module', defer: tru
 .moment .label { font-size: 1rem; }
 /* The names of people. */
 .label.name { font-size: clamp(1.25rem, 1.75vw, 2.1rem); font-weight: 660; }
+/* What a part of a column is: its size, then its name. */
+.label.part { font-size: clamp(1rem, 1.5vw, 1.8rem); line-height: 1.15; }
+.label.patch { padding: .5em .7em; border-radius: .8em; background: var(--s-surface); }
+.label.part b { display: block; font-size: 1.7em; line-height: 1; letter-spacing: -.03em; }
 @media (width < 760px) { .label.large { font-size: 1.3rem; } }
 
 .plate { color: var(--sheet-ink); }
