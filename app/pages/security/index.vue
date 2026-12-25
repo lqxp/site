@@ -71,7 +71,7 @@ li + li { margin-top: .6em; }
 .trust { padding-block: 32px calc(var(--over) + 56px); }
 .trust .say { max-width: 34em; }
 .check { padding-inline: 0; padding-bottom: var(--over); }
-.open { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 32px clamp(48px, 6vw, 96px); align-items: start; }
+.open { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 48px; align-items: start; }
 .open h2 { position: sticky; top: 48px; }
 .open dl { display: grid; gap: 24px; }
 .open dt { font-size: var(--t-small); }

@@ -52,7 +52,7 @@ li a[aria-current] { background: var(--c-surface-container-high); color: var(--c
 .fold { display: none; }
 .only { margin: 0 0 1.6em; color: var(--c-on-surface-variant); }
 @media (width < 1000px) {
-  .paper { grid-template-columns: minmax(0, 40rem); justify-content: center; gap: 28px; margin: 0; padding-block: 28px 64px; border-radius: var(--over); }
+  .paper { grid-template-columns: minmax(0, 40rem); justify-content: center; gap: 28px; margin: 0; padding: 28px var(--gut) 64px; border-radius: var(--over); }
   aside { position: static; max-height: none; margin: 0; }
   .contents { display: none; }
   aside:not(:has(ul)) { display: none; }
