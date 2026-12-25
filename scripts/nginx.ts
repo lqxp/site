@@ -7,6 +7,8 @@ console.log(`# Written by scripts/nginx.ts of the site: change it there. To incl
 root /var/www/qxch.at;
 charset utf-8;
 absolute_redirect off;
+gzip on;
+gzip_types text/css text/javascript application/javascript application/json image/svg+xml;
 # A page is a folder with its index.html: /press answers without a final slash, and never with another page.
 error_page 404 /404.html;
 location / { try_files $uri $uri/index.html =404; }
