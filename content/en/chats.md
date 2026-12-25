@@ -19,7 +19,7 @@ A link can be intercepted on its way. [Check your friend](/wiki/check-a-friend) 
 - **Search** runs on your device. The server does not see it.
 - Offline, you can still read and write. Messages leave when the network is back.
 
-The delivery receipt is always sent. Read receipts and “typing” can be turned off in the settings. QxChat has no online status.
+The delivery receipt is always sent. Read receipts and “typing” can be turned off in the settings. QxChat never says by itself that you are there: your status is the one you choose.
 
 ## Send a file {#files}
 

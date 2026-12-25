@@ -145,7 +145,7 @@ export default {
     missing: [
       ['D’application pour iPhone.', 'QxChat y marche dans le navigateur.'],
       ['De notification quand la page est fermée.', 'C’est le cas dans un navigateur. L’application Android en envoie.'],
-      ['De statut « en ligne ».', 'Personne ne voit quand tu es là.'],
+      ['De « dernière connexion ».', 'Rien ne dit tout seul que tu es là. Ton statut, c’est toi qui le choisis.'],
       ['D’annuaire.', 'On t’ajoute parce que tu as donné un code ou un lien.'],
       ['De messages dans la sauvegarde.', 'Elle ramène ton compte et tes contacts. Ce que tu as écrit reste sur tes appareils.'],
     ],

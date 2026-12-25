@@ -19,7 +19,7 @@ Un lien peut être intercepté avant d’arriver. [Vérifie ton ami](/wiki/check
 - La **recherche** se fait sur ton appareil. Le serveur ne la voit pas.
 - Hors ligne, tu lis et tu écris quand même. Les messages partent au retour du réseau.
 
-L’accusé de réception est toujours envoyé. La confirmation de lecture et « écrit… » se coupent dans Paramètres. QxChat n’a pas de statut « en ligne ».
+L’accusé de réception est toujours envoyé. La confirmation de lecture et « écrit… » se coupent dans Paramètres. QxChat ne dit jamais tout seul que tu es là : ton statut est celui que tu choisis.
 
 ## Envoyer un fichier {#files}
 

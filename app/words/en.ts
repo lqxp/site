@@ -150,7 +150,7 @@ const en = {
     missing: [
       ['An iPhone app.', 'QxChat runs in the browser there.'],
       ['Notifications once the page is closed.', 'That is so in a browser. The Android app does send them.'],
-      ['An “online” status.', 'Nobody sees when you are there.'],
+      ['A “last seen”.', 'Nothing says by itself that you are there. Your status is the one you choose.'],
       ['A directory.', 'People add you because you gave them a code or a link.'],
       ['Messages in the backup.', 'It brings back your account and your contacts. What you wrote stays on your devices.'],
     ],
