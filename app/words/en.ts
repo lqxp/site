@@ -251,7 +251,7 @@ const en = {
       { ask: 'Are messages end-to-end encrypted?', answers: {
         Discord: 'No, and there is no plan to.',
         Element: 'Yes, by default in new private conversations.',
-        QxChat: 'Yes, one to one and in groups. Anyone can read a public channel.',
+        QxChat: 'Yes: one to one, in groups and in a private Kêr. A public Kêr is open to all, so anyone can read it.',
         Signal: 'Yes, always.',
         Telegram: 'Only in secret chats, one to one.',
         WhatsApp: 'Yes, by default, groups included.',

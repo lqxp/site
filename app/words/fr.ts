@@ -246,7 +246,7 @@ export default {
       { ask: 'Les messages sont-ils chiffrés de bout en bout ?', answers: {
         Discord: 'Non, et ce n’est pas prévu.',
         Element: 'Oui, d’office dans les nouvelles discussions privées.',
-        QxChat: 'Oui, à deux et en groupe. Un canal public est lisible par tous.',
+        QxChat: 'Oui : à deux, en groupe et dans un Kêr privé. Un Kêr public est ouvert à tous, donc chacun peut le lire.',
         Signal: 'Oui, toujours.',
         Telegram: 'Seulement dans les discussions secrètes, à deux.',
         WhatsApp: 'Oui, d’office, groupes compris.',
