@@ -5,7 +5,11 @@ import { search } from '~/qx/ui/icons/symbols'
 definePageMeta({ sheet: 'blue' })
 const { lang, w, to } = useWords()
 usePage(() => w.value.handbook.page[0]!, () => w.value.handbook.page[1]!)
-const pages = computed(() => handbook.map(id => ({ id, words: w.value.handbook.pages[id], text: readDocument(id, lang.value) })))
+const parts = computed(() => (Object.keys(handbookParts) as HandbookPart[]).map(part => ({
+  part,
+  words: w.value.handbook.parts[part],
+  pages: handbookParts[part].map(id => ({ id, words: w.value.handbook.pages[id], text: readDocument(id, lang.value) })),
+})))
 </script>
 
 <template>
@@ -16,9 +20,15 @@ const pages = computed(() => handbook.map(id => ({ id, words: w.value.handbook.p
       <!-- The words to search are on this page: nothing is asked of the server. -->
       <label class="field"><MaterialSymbol :icon="search" /><input type="search" autocomplete="off" spellcheck="false" :aria-label="w.handbook.search" :placeholder="w.handbook.search" data-search></label>
       <p class="none say" role="status" data-none hidden>{{ w.handbook.none }}</p>
-      <article v-for="page in pages" :key="page.id" data-page>
-        <div><h2><NuxtLink :to="to(`/wiki/${page.id}`)">{{ page.words[0] }}</NuxtLink></h2><p>{{ page.words[1] }}</p></div>
-        <ul :lang="page.text.lang"><li v-for="s in page.text.sections" :key="s.id" :data-text="`${page.words[0]} ${s.title} ${s.text}`"><a :href="to(`/wiki/${page.id}`) + `#${s.id}`">{{ s.title }}<small /></a></li></ul>
+      <article v-for="{ part, words, pages } in parts" :id="part" :key="part" data-part>
+        <div><h2>{{ words[0] }}</h2><p>{{ words[1] }}</p></div>
+        <ul>
+          <li v-for="page in pages" :key="page.id" :data-page="`${page.words.join(' ')} ${page.text.before}`">
+            <NuxtLink :to="to(`/wiki/${page.id}`)">{{ page.words[0] }}<small>{{ page.words[1] }}</small></NuxtLink>
+            <!-- Where the words are, once somebody searches. -->
+            <ul :lang="page.text.lang"><li v-for="s in page.text.sections" :key="s.id" :data-text="`${page.words[0]} ${s.title} ${s.text}`" hidden><a :href="to(`/wiki/${page.id}`) + `#${s.id}`">{{ s.title }}<small /></a></li></ul>
+          </li>
+        </ul>
       </article>
     </section>
   </div>
@@ -41,10 +51,9 @@ article { display: grid; grid-template-columns: 7fr 5fr; gap: 24px 48px; align-i
 article:nth-of-type(even) { background: var(--_soft); }
 [hidden] { display: none !important; }
 h2 { font-size: clamp(2.5rem, 6vw, 7.6rem); font-weight: 720; line-height: .98; letter-spacing: -.04em; text-wrap: balance; }
-h2 a { text-decoration: none; }
-h2 a:hover { text-decoration: underline; text-decoration-thickness: 5px; text-underline-offset: .12em; }
 h2 + p { max-width: 24em; margin-top: 1em; font-size: clamp(1.2rem, 1.6vw, 1.9rem); font-weight: 520; line-height: 1.36; }
 ul { margin: 0 -16px; padding: 0; list-style: none; }
+ul ul { margin: 0 0 0 20px; }
 li a { display: block; padding: 11px 16px; border-radius: 24px; font-size: 1.1875rem; font-weight: 620; line-height: 1.4; text-decoration: none; }
 li a:hover { background: color-mix(in srgb, var(--_ink) 10%, transparent); }
 li a:active { background: color-mix(in srgb, var(--_ink) 16%, transparent); }

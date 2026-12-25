@@ -8,6 +8,7 @@ if (at < 0)
 const id = handbook[at]!
 const [title, lead] = w.value.handbook.pages[id] as [string, string]
 usePage(() => title, () => lead)
+const part = partOf(id)
 const ways = [[handbook[at - 1], w.value.handbook.previous], [handbook[at + 1], w.value.handbook.next]] as const
 </script>
 
@@ -17,7 +18,8 @@ const ways = [[handbook[at - 1], w.value.handbook.previous], [handbook[at + 1], 
       <template #aside>
         <nav :aria-label="w.handbook.page[0]">
           <h2><NuxtLink :to="to('/wiki')">{{ w.handbook.page[0] }}</NuxtLink></h2>
-          <ul><li v-for="page in handbook" :key="page"><NuxtLink :to="to(`/wiki/${page}`)">{{ w.handbook.pages[page][0] }}</NuxtLink></li></ul>
+          <h3>{{ w.handbook.parts[part][0] }}</h3>
+          <ul><li v-for="page in handbookParts[part]" :key="page"><NuxtLink :to="to(`/wiki/${page}`)">{{ w.handbook.pages[page][0] }}</NuxtLink></li></ul>
         </nav>
       </template>
       <template #after>
@@ -33,11 +35,13 @@ const ways = [[handbook[at - 1], w.value.handbook.previous], [handbook[at + 1], 
 nav h2 { margin: 0; font-size: 1rem; }
 nav h2 a, li a { display: flex; align-items: center; min-height: 44px; padding: 6px 14px; border-radius: 22px; text-decoration: none; }
 nav h2 a { font-weight: 700; }
+h3 { margin: 8px 0 4px; padding-inline: 14px; color: var(--c-on-surface-variant); font-size: 1rem; font-weight: 600; }
 ul { margin: 0 0 24px; padding: 0; list-style: none; }
 li a { font-weight: 540; }
 nav:not(.ways) a:hover { background: var(--c-surface-container-high); }
 a[aria-current="page"] { background: var(--c-surface-container-high); font-weight: 680; }
 nav:not(.ways) a:focus-visible { outline-offset: -4px; }
+@media (width < 1000px) { h3 { display: none; } }
 .ways { display: flex; flex-wrap: wrap; }
 .ways a { flex: 1 1 24rem; padding: clamp(36px, 4vw, 80px) var(--gut); text-decoration: none; }
 .ways a + a { text-align: end; }

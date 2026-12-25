@@ -21,15 +21,17 @@ const plain = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
 const field = document.querySelector('[data-search]')
 field?.addEventListener('input', () => {
   const words = plain(field.value).split(/\s+/).filter(Boolean)
+  const holds = text => words.every(word => plain(text).includes(word))
   for (const page of all('[data-page]')) {
     for (const item of all('[data-text]', page)) {
       const text = item.dataset.text
-      item.hidden = !words.every(word => plain(text).includes(word))
-      const at = words.length && !item.hidden ? plain(text).indexOf(words[0]) : -1
+      item.hidden = !words.length || !holds(text)
+      const at = item.hidden ? -1 : plain(text).indexOf(words[0])
       item.querySelector('small').textContent = at < 0 ? '' : `…${text.slice(Math.max(0, at - 40), at + 80)}…`
     }
-    page.hidden = !page.querySelector('[data-text]:not([hidden])')
+    page.hidden = !holds(page.dataset.page) && !page.querySelector('[data-text]:not([hidden])')
   }
+  for (const part of all('[data-part]')) part.hidden = !part.querySelector('[data-page]:not([hidden])')
   document.querySelector('[data-none]').hidden = !!document.querySelector('[data-page]:not([hidden])')
 })
 

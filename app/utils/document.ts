@@ -7,6 +7,9 @@ const plain = (html: string) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' '
 const slug = (html: string) => plain(html).toLowerCase().replace(/^\d+\.\s+/, '').replace(/[^\p{L}\d\s-]/gu, '').replace(/\s+/g, '-')
 const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
+// French puts a space that does not break before ; : ? ! » % and inside its numbers. Commands stay as they are.
+const spaced = (text: string) => text.replace(/```[\s\S]*?```|(?<=\d) (?=\d{3}(?!\d))| (?=[;:?!»%](?:\s|[.,)*|]|$))|(?<=«) /gm, found => found === ' ' ? '\u00A0' : found)
+
 export interface Section { id: string, title: string, text: string }
 
 /** A text of content/, as HTML with the list of its parts. In English where the language has none yet. */
@@ -32,6 +35,8 @@ export function readDocument(id: string, lang: Language, copy = '') {
         const page = href.startsWith('/') && !href.startsWith('/.')
         return `<a href="${page ? localePath(lang, href) : href}"${/^https?:/.test(href) ? ' rel="noopener"' : ''}>${this.parser.parseInline(tokens)}</a>`
       },
+      // `<!-- scene: name -->` keeps a place for a component; other comments are for us.
+      html: ({ text }: Tokens.HTML | Tokens.Tag) => (text.startsWith('<!--') ? '' : text),
       code({ text, lang: label }: Tokens.Code) {
         return `<div class="code"><header><span>${label || ''}</span><button type="button" data-copy>${copy}</button></header><pre tabindex="0"><code>${escape(text)}</code></pre></div>\n`
       },
@@ -41,8 +46,10 @@ export function readDocument(id: string, lang: Language, copy = '') {
       },
     },
   })
-  const html = marked.parse(source) as string
+  const html = marked.parse(lang === 'fr' ? spaced(source) : source) as string
   // The words of each part, for the search.
-  html.split(/<h2 [^>]*>/).slice(1).forEach((part, i) => { sections[i]!.text = plain(part.replace(/^[\s\S]*?<\/h2>/, '').replace(/<header>[\s\S]*?<\/header>/g, '').replace(/></g, '> <')) })
-  return { html, sections, lang: own ? lang : 'en' as const }
+  const read = (part: string) => plain(part.replace(/^[^<]*<\/h2>|<header>[\s\S]*?<\/header>/g, '').replace(/></g, '> <'))
+  const [before = '', ...parts] = html.split(/<h2 [^>]*>/)
+  parts.forEach((part, i) => { sections[i]!.text = read(part) })
+  return { html, sections, before: read(before), lang: own ? lang : 'en' as const }
 }
