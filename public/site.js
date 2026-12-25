@@ -9,7 +9,7 @@ addEventListener('click', ({ target }) => {
   }
   const copy = target.closest('[data-copy]')
   if (copy)
-    navigator.clipboard.writeText(copy.closest('.code').querySelector('pre').innerText).then(() => {
+    navigator.clipboard.writeText(copy.closest('.code, [data-copied]').querySelector('pre, blockquote').innerText).then(() => {
       const word = copy.textContent
       copy.textContent = '✓'
       setTimeout(() => { copy.textContent = word }, 1200)
