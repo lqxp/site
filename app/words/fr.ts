@@ -311,10 +311,10 @@ export default {
     note: 'Une réponse n’est plus vraie ? Écris à contact@qxch.at.',
   },
   documents: {
-    privacy: ['Confidentialité', 'Ce que QxChat sait de toi, ce qu’il en fait, et ce que tu peux y changer.', 'Texte du 1er octobre 2026, corrigé le 26 décembre 2026'],
-    terms: ['Conditions', 'Les règles du serveur public qxch.at. Aussi peu que la loi le permet.', 'Texte du 31 octobre 2026, corrigé le 26 décembre 2026'],
-    legal: ['Mentions légales', 'Qui publie ce site et le serveur public, et où ils sont hébergés.', 'Texte du 31 octobre 2026, corrigé le 26 décembre 2026'],
-    report: ['Signaler une faille', 'Comment nous le dire, et ce que nous promettons en retour.', 'Texte du 31 octobre 2026, corrigé le 25 décembre 2026'],
+    privacy: ['Confidentialité', 'Ce que QxChat sait de toi, ce qu’il en fait, et ce que tu peux y changer.', 'Texte du 26 décembre 2026, pour QxChat 2.0'],
+    terms: ['Conditions', 'Les règles du serveur public qxch.at. Aussi peu que la loi le permet.', 'Texte du 26 décembre 2026, pour QxChat 2.0'],
+    legal: ['Mentions légales', 'Qui publie ce site et le serveur public, et où ils sont hébergés.', 'Texte du 26 décembre 2026, pour QxChat 2.0'],
+    report: ['Signaler une faille', 'Comment nous le dire, et ce que nous promettons en retour.', 'Texte du 26 décembre 2026, pour QxChat 2.0'],
   },
   handbook: {
     page: ['Manuel', 'Comment QxChat marche, et comment installer ton propre serveur.'],

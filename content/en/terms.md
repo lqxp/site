@@ -1,74 +1,82 @@
-> The first version of QxChat is no longer online. This text was written for it and will be revised for QxChat 2.0.
-
-These terms apply to the public QxChat instance at **qxch.at**, run by Anaïs Saraiva for the QxChat project (see the [legal notice](/legal)). They do not apply to servers run by other people: each operator sets their own rules.
+These terms apply to the public QxChat server, **qxch.at**. The [legal notice](/legal#publisher) says who runs it. They do not apply to servers run by other people: each operator sets their own rules.
 
 We wrote them to protect your freedom as much as the law allows. You can say what you want, with whom you want, without giving us your name, your phone number or your email. The only things we forbid are what the law forbids and what would break the service for everyone else.
 
 ## 1. The service
 
-qxch.at runs the LQXP server, the open-source software published at [github.com/lqxp/lqxp](https://github.com/lqxp/lqxp). It lets you create an account, join rooms, add friends, send messages and files, make calls and sync your devices. It is free, has no advertising and does not use your data for anything other than running the service, as the [privacy policy](/privacy) explains.
+qxch.at runs the server of QxChat 2.0. It lets you create an account, add friends, form groups, send messages and files, make calls and use several devices. It is free, has no advertising and uses your data only to run the service, as the [privacy policy](/privacy) explains.
 
-Under European law, qxch.at is a *hosting service* within the meaning of article 3(g) of the Digital Services Act (Regulation (EU) 2022/2065, the "DSA") and article 6 of French law n° 2004-575 of 21 June 2004 (the "LCEN").
+QxChat 2.0 is in alpha. You enter by invitation, and things may change or break.
+
+For what it keeps at its users’ request, qxch.at considers itself a *hosting service* within the meaning of the European Digital Services Act (Regulation (EU) 2022/2065, the “DSA”) and of French law n° 2004-575 of 21 June 2004 (the “LCEN”).
 
 ## 2. Accepting these terms
 
-By creating an account or using qxch.at, you accept these terms. If you do not accept them, do not use the public instance. You can always [run your own server](/wiki/self-hosting) with your own rules.
+By creating an account or using qxch.at, you accept these terms. If you do not accept them, do not use this server. You can [run your own](/wiki/self-hosting), with your own rules.
 
-You must be at least 13 years old, or older where your country's law requires it (15 in France for consenting to data processing alone, under article 45 of law n° 78-17 of 6 January 1978). Below that age, a parent or guardian must agree.
+You must be at least 13 years old, or older where your country’s law requires it. In France, before 15, a parent must agree together with you (article 45 of law n° 78-17 of 6 January 1978).
 
 ## 3. Your account
 
-- Your account is a username, a password and 12 recovery words. Keep the recovery words safe: we cannot reset your password, because we do not know it and have no email to send a reset link to.
-- You are responsible for what is done with your account. If someone else gets access to it, change your password and tell us.
-- You can delete your account at any time from Settings, Profile, Delete account. Deletion takes effect immediately, as described in the [privacy policy](/privacy#deletion).
+- Your account is a username, a password and 24 recovery words. Keep these words safe: we know neither your password nor your words, and we cannot give you back a lost account.
+- You are responsible for what is done with your account. If someone else gets access to it, change your password: your other devices will be signed out.
+- An account with no sign-in for 180 days is deleted.
+- You can delete your account at any time, in the settings. [What this erases](/privacy#deletion).
 
 ## 4. Your freedom
 
-QxChat is built so that you can speak freely:
-
-- **We do not read your messages.** Messages are encrypted on your device before they are sent, and the server only passes them along. We cannot read them, so we do not and cannot monitor them.
-- **We do not monitor.** We have no general obligation to monitor what is sent through the service, and we do not do it (article 8 of the DSA, article 6 of the LCEN). There is no automated content scanning and no algorithm deciding what you see.
-- **We do not censor opinions.** Political, religious, artistic or unpopular opinions, criticism, satire and strong language are allowed, including criticism of QxChat itself.
-- **We do not ask who you are.** We only hand over data when the law forces us to, as described in the [privacy policy](/privacy#sharing). Because of how QxChat is built, there is very little to hand over.
+- **We do not read your messages.** They are encrypted on your device before they are sent. The server cannot read them.
+- **We do not monitor.** No scanning of content, no algorithm deciding what you see. The law imposes no general monitoring on us (article 8 of the DSA).
+- **We do not censor opinions.** Political, religious, artistic or unpopular opinions, criticism, satire and strong language are allowed, including criticism of QxChat.
+- **We do not ask who you are.** We only hand over data when the law obliges us, and there is [very little to hand over](/privacy#sharing).
 
 ## 5. What is not allowed
 
 You may not use qxch.at to:
 
-1. send, store or share content that is illegal under European Union law or French law, in particular child sexual abuse material, incitement to terrorism or terrorism apology, incitement to hatred or violence against people because of who they are, threats, harassment, and content that infringes someone else's intellectual property rights;
+1. send, store or share content that is illegal under European Union law or French law, in particular child sexual abuse material, incitement to terrorism or terrorism apology, incitement to hatred or violence against people because of who they are, threats, harassment, and content that infringes someone else’s intellectual property rights;
 2. commit or prepare a criminal offence, including fraud, phishing, the sale of illegal goods, and distributing malware;
-3. attack the service or its users: intrusion attempts, denial of service, getting around rate limits or the proof-of-time challenge on a large scale, or automated mass account creation;
-4. send spam, meaning large volumes of unsolicited messages or friend requests;
+3. attack the service or its users: intrusion attempts, denial of service, getting around rate limits on a large scale, or automated mass account creation;
+4. send spam, meaning large volumes of messages or friend requests nobody asked for;
 5. pretend to be the QxChat team or another real person in order to deceive.
 
 Security research that follows the [security policy](/security) is welcome and is not a breach of these terms.
 
 ## 6. What we do about it
 
-Because messages are end-to-end encrypted, we only learn about a breach of section 5 when someone reports it to us with evidence, or when an authority sends us a lawful order.
+As messages are encrypted, we only learn of a breach when someone reports it to us, or when an authority writes to us.
 
-Depending on how serious the breach is, we may remove a message or a file stored on the server, close a public room, suspend an account for a limited time, or delete it. We choose the least restrictive measure that ends the problem, and we take into account your rights, in particular freedom of expression (article 14(4) of the DSA).
+The server does not know which account sent a message. So we can rarely act against a person starting from their message. What we can do:
 
-Automatic protections against abuse, such as rate limits, can slow you down temporarily. They never look at the content of your messages.
+- remove a message from our public channel, or the right to write there;
+- erase a file whose exact address we are given;
+- take back a badge;
+- close an account whose username we are given, for example by an authority.
+
+We choose the mildest measure that ends the problem, taking your freedom of expression into account. You can act too, and faster: block someone, leave a group, or remove a member from it if you administer it.
+
+The server also slows down excessive sending. It does not look at the content to do so.
 
 ## 7. Statement of reasons
 
-When we restrict your account or remove something you posted, we tell you through whatever channel we have to reach you, for example a message in the room concerned, at the latest when the measure takes effect, unless the law or an authority forbids it. We explain what we did, why, which rule or law it is based on, and how you can contest it (article 17 of the DSA).
+When we remove something or close an account, we explain what we did, which rule it rests on and how to contest it (article 17 of the DSA). We have no address at which to reach you: if this happens to you, write to [contact@qxch.at](mailto:contact@qxch.at) and we will answer.
 
 ## 8. Reporting illegal content
 
-Anyone can report content they believe is illegal by writing to [contact@qxch.at](mailto:contact@qxch.at) (article 16 of the DSA). Your report should include:
+You can report a message from the app. The report is encrypted for the administrators and contains only what you choose to send. We do not know who sent it, so we cannot answer you.
+
+To receive an answer, or if you have no account, write to [contact@qxch.at](mailto:contact@qxch.at) (article 16 of the DSA), with:
 
 - why you believe the content is illegal;
-- where to find it: the room, username, and a screenshot or the message itself;
-- your name and email address, except for reports about child sexual abuse material;
-- a statement that you believe in good faith that the report is accurate and complete.
+- where it is, and a screenshot or the message itself;
+- your name and email address, except for child sexual abuse material;
+- a sentence saying that you believe in good faith that your report is accurate and complete.
 
-We confirm receipt, examine the report carefully and without undue delay, tell you what we decided and how to contest it. We do not use automated tools to decide.
+We confirm receipt, examine the report without delay, tell you what we decided and how to contest it. No automated tool decides.
 
-If something you find suggests that a person's life or safety is in danger, we inform the competent authorities as required by article 18 of the DSA. In France, you can also report illegal content to [PHAROS](https://www.internet-signalements.gouv.fr).
+If someone’s life or safety seems in danger, we inform the authorities (article 18 of the DSA). In France, you can also report content to [PHAROS](https://www.internet-signalements.gouv.fr).
 
-Knowingly reporting lawful content as illegal in order to have it removed is an offence under French law (article 6 of the LCEN). Repeated clearly unfounded reports may be ignored (article 23 of the DSA).
+Having content removed by calling it illegal while knowing this to be false is punished by French law.
 
 ## 9. Contesting a decision
 
@@ -82,11 +90,11 @@ The single point of contact for users, for authorities of EU member states, for 
 
 ## 11. Availability
 
-qxch.at is run by volunteers on private hardware. We do our best to keep it online, but we cannot guarantee that it will always be available, fast or free of bugs. We may have to interrupt it for maintenance, updates or reasons outside our control.
+qxch.at is run by volunteers on private hardware. We do our best to keep it online, without being able to promise that it will always be available, fast or free of bugs.
 
-Room messages are kept in server memory only and disappear when the server restarts. Your full history is stored on your devices. Keep your own backups of anything that matters to you.
+The server keeps a message for 7 days at most. If it has not been received by then, it is lost. Your history is on your devices: [make your backups](/wiki/lock-and-backups).
 
-We may stop running the public instance. If we do, we will announce it at least 30 days in advance, except in an emergency, so you can move to another server. The software stays free and open.
+If we stop this server, we will announce it at least 30 days in advance, except in an emergency, so you can move to another.
 
 ## 12. Liability
 
@@ -98,14 +106,12 @@ Nothing in these terms limits liability for intentional misconduct or gross negl
 
 ## 13. Intellectual property
 
-What you send remains yours. You give us only the permission needed to store and deliver it to the people you send it to, for as long as the service needs it. The QxChat software is under the AGPL-3.0 licence; see the [legal notice](/legal#intellectual-property).
+What you send remains yours. You only give us permission to keep it and deliver it to the people you send it to, for as long as that takes. The QxChat software is under the AGPL-3.0 licence: see the [legal notice](/legal#intellectual-property).
 
 ## 14. Changes to these terms
 
-We may update these terms, for example when the law or the service changes. We will publish the new version on this page with its date. For important changes, we will announce them on this page and on the project's Discord at least 30 days before they apply. If you do not agree, you can delete your account before the new version applies.
+We may update these terms, for example when the law or the service changes. We will publish the new version on this page with its date. For important changes, we will announce them on this page and on the project’s Discord at least 30 days before they apply. If you do not agree, you can delete your account before the new version applies.
 
 ## 15. Applicable law
 
 These terms are governed by French law. If you live in the European Union, you also keep the protection of the mandatory rules of your own country, and you may go to the courts of the place where you live. Before going to court, please write to us: most problems are solved faster that way.
-
-*Effective 31 October 2026.*

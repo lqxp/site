@@ -1,95 +1,77 @@
-> The first version of QxChat is no longer online. This text was written for it and will be revised for QxChat 2.0.
+This text says what the public server of QxChat 2.0 receives, what it keeps and for how long. It describes what the program does, with the settings it ships with.
 
-## 1. Who we are and what this covers {#controller}
+## 1. Who is responsible {#controller}
 
-QxChat is made by the QxChat team, the people behind the open-source organisation `lqxp`. You can reach us at [contact@qxch.at](mailto:contact@qxch.at). Security reports follow [/.well-known/security.txt](/.well-known/security.txt).
+QxChat is software anyone can install. Whoever runs the server you use is responsible for what it keeps:
 
-This policy covers the QxChat apps (Android from Google Play or as an APK, iOS, desktop, and the web app) and the server software they connect to, LQXP ([lqxp/lqxp](https://github.com/lqxp/lqxp)).
+- on our public server, `qxch.at`, that is us, and this text applies;
+- on a friend’s or a community’s server, it is the person who runs it: ask them for their rules;
+- on your own server, it is you.
 
-**Who is responsible for your data depends on the server you use.** QxChat is software anyone can host. Whoever runs the server you connect to is responsible for what that server stores:
+Our name and addresses are in the [legal notice](/legal#publisher). For any question about your data: [contact@qxch.at](mailto:contact@qxch.at).
 
-- on your own server, that is you;
-- on a friend's or a community server, that is them;
-- on our public server, `qxch.at`, that is us, and this policy applies with the default settings.
+## 2. What we refuse {#principles}
 
-> Because the code is open, someone could run a modified server. Message content stays unreadable even then, because it is encrypted on your device before it is sent. If you want the strongest guarantee, run the server yourself.
+- **Asking who you are.** QxChat asks for no email address, no phone number and no real name.
+- **Selling or renting data.** There is no advertising.
+- **Counting what you do.** Neither the app nor this site contains a measuring tool, or a report sent to a third party.
+- **Noting visits.** The server keeps no log of internet addresses.
 
-## 2. How we approach your data {#principles}
+## 3. What the server keeps {#retention}
 
-- **We ask for as little as possible.** There is no email field, no phone number field and no real-name field anywhere in QxChat.
-- **We use data only to run the service.** Messages, calls, device sync and keeping the service safe from abuse. Never advertising.
-- **We never sell data.** We do not sell, rent or trade it. The app contains no advertising, analytics, attribution or crash-reporting kit.
-- **You can check all of this.** The server, the apps and this website are open source under the AGPL-3.0 licence, and the [handbook](/wiki) explains how each part works.
+| What | What it is | For how long |
+|---|---|---|
+| Your account | a fingerprint of your username, what it takes to check your password without knowing it, the day of creation, the week of your last sign-in, your badges | until you delete it, or after 180 days without signing in |
+| Your devices | for each, a number, a public key and an end hour | 365 days, extended when the device is used |
+| Your messages | encrypted envelopes, with a label and a day; no sender, no recipient | 7 days at most |
+| Your files | encrypted blocks | 7 days at most |
+| Your account’s backup | an encrypted block, tied to no account | 180 days without renewal |
+| An invitation to sign up | a fingerprint of the code, its last day | until it is used or ends |
+| A report sent from the app | a text encrypted for the administrators, with its day; your account is not noted | 30 days |
+| A public channel | its messages, which anyone can read | without limit |
+| The public log | keys and fingerprints, to spot a false version or a false key | without limit |
+| The administration log | the administrators’ actions, to the hour; granting a badge leaves the fingerprint of the username there | without limit |
 
-## 3. What we collect and why {#collected}
+The server only knows the week of your last sign-in. An abandoned account is therefore deleted between 180 and 193 days after it.
 
-Here, "collect" means sent to the server or stored by the app. The Google Play Data Safety category is in brackets.
+A few things live even shorter, such as the short code of an invitation: 10 minutes. [The full table is in the handbook](/wiki/what-is-stored).
 
-| What | Details | Why |
-| --- | --- | --- |
-| Account (Personal info) | Your username, in lower case, 2 to 24 characters. Your password and your 12 recovery words, stored only as Argon2id hashes. Session tokens, stored as SHA-256 hashes and valid for 7 days after your last use. | Signing in, resetting your password, keeping you signed in |
-| What you send (Messages; Photos and videos; Audio; Files) | Room messages (up to 2,000 characters), encrypted envelopes, reactions, polls, attachments (up to 25 MB), profile pictures (up to 10 MB) and banners (up to 15 MB). Image metadata is removed on upload. | Delivering what you choose to send, to the server you chose |
-| Contacts (Contacts; Social) | The rooms you are in and your role there, friend and block tags, and your friend list as an encrypted blob of up to 64 KiB that the server cannot read. | Your friend list, rooms and blocking |
-| Calls and connection (App activity) | Whether you are online or typing, which rooms and calls you are in, call setup messages (relayed, never stored), device sync identifiers, and app settings such as your microphone and camera choice. | Delivering messages, calls and sync; remembering your settings |
-| Device (Device IDs; App performance) | A random identifier per install, used to route sync between your devices. The app version when it checks for updates. Abuse counters kept in memory only. | Sync, updates, protection against abuse |
+## 4. What the server sees without keeping it {#seen}
 
-We do not collect an advertising ID or an IMEI, and there are no analytics events.
+While you are connected, the server sees your internet address and the time. It needs them to answer you and to slow down abuse. It does not record them. The apps go through Tor unless you turn it off in the settings: the server then does not see your address. The web page connects directly.
 
-> For people in the EEA and the UK, the legal bases are: the contract (running your account and delivering your messages), our legitimate interest (security and abuse prevention), and your consent for optional features such as Tor, public STUN or Discord Rich Presence. Turn the feature off or delete your account to withdraw consent.
+During a call, sound and picture go through our relay. It cannot open them. It sees the internet addresses and the moments when someone speaks, and keeps none of it.
 
-## 4. Google Play Data Safety answers {#safety}
+The server cannot read your messages, your files or your calls. It receives neither your password, nor your 24 words, nor the list of your contacts, nor that of your groups. We do not record who talks to whom. That is a rule of our program, not an impossibility: [what is protected, and what is not](/wiki/what-is-protected).
 
-| Question | Answer |
-| --- | --- |
-| Does the app collect user data? | **Yes**: account, content, contacts and connection data, only to run messaging on the server you chose (section 3). |
-| Is data shared with third parties? | **No selling and no analytics sharing.** Data only goes where it must for the feature to work: the server operator you chose, a TURN relay during calls, the website of a link you post (for its preview), and the update server. See section 8. No advertising kit, no Families kit. |
-| Is data encrypted in transit? | **Yes**: HTTPS and secure WebSockets, and message content is also end-to-end encrypted (sections 7 and 11). |
-| Can users ask for deletion? | **Yes**: in the app, or by email (section 10). |
-| Has the app had an independent security review? | Not yet. The code is public under the AGPL-3.0 licence so anyone can review it. |
+## 5. Why {#use}
 
-## 5. Android permissions {#permissions}
+We use this data for three things: opening your account, delivering your messages and calls, protecting the service from abuse. Never to draw a portrait of you, nor to train an artificial intelligence model.
 
-Sensitive permissions are asked for when you first use the feature that needs them, and you can take them back at any time in your phone's settings. Saying no only turns off that feature.
+Under European law, the first two rest on the contract between you and us, the [terms](/terms). The third rests on our legitimate interest in keeping the service running.
 
-| Permission | What it is used for |
-| --- | --- |
-| `INTERNET` | Talking to your QxChat server, uploading and downloading files, checking for updates. |
-| `CAMERA` | Video calls and photos that you start. Never used in the background. |
-| `RECORD_AUDIO` and `MODIFY_AUDIO_SETTINGS` | Voice calls and voice messages that you start, and echo and speaker control during calls. |
-| `POST_NOTIFICATIONS` | Message and call notifications, created on your phone. QxChat does not use Firebase or Apple push. |
-| `FOREGROUND_SERVICE` and `FOREGROUND_SERVICE_DATA_SYNC` | Keeping the encrypted connection open in the background, so messages arrive without a push service. |
-| `WAKE_LOCK` | Stopping the phone from cutting a call or a sync in progress. |
-| `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO`, `READ_MEDIA_AUDIO`, `READ_MEDIA_VISUAL_USER_SELECTED` (and `READ_EXTERNAL_STORAGE` on Android 12 and older) | Opening only the photos, videos or audio files you pick, to send them or use them on your profile. |
-| Camera and microphone hardware | Marked as optional: text chat works on devices without them. |
+## 6. What stays on your device {#device}
 
-> Released builds only use encrypted connections. Unencrypted HTTP is only used when a developer tests a server on their own machine (for example `127.0.0.1:4560`). The app never reads your location, your contacts, your SMS or your call log.
+The app keeps your messages, your contacts and your keys in an encrypted vault, on your device. In a browser, this vault is in the space the browser sets aside for the page, with your settings. Clearing the browser’s data clears it too.
 
-## 6. What we use data for {#use}
+On Android, the app asks for:
 
-- Running accounts, rooms, direct messages, calls, file transfers, device sync, profiles and blocking.
-- Rate limits and anti-abuse checks, with counters that live in memory and build no profile of you.
-- Keeping the service up, with overall load counts kept in memory.
+- **the microphone**, for calls and voice messages;
+- **notifications**, to let you know;
+- **screen sharing**, each time you start one;
+- the right to stay open in the background, to receive your messages without going through Google’s notification service.
 
-**We never use your data** for advertising, for building a profile of you, to train AI models, or to sell or give to data brokers.
+It asks for neither your contacts nor your location. Permissions can be taken back in the phone’s settings.
 
-## 7. What encryption covers {#e2ee}
+## 7. Who else receives something {#sharing}
 
-- Messages in private rooms are encrypted on your device with AES-256-GCM, using a new key for each message, and signed with ECDSA P-256. The server checks where a message goes and how big it is, never what it says.
-- The server keeps about 150 recent messages per room in memory so people can catch up. They are never written to disk and are lost when the server restarts. There is no message history table.
-- Friend requests (QXP-PHANTOM) and device sync (QxCloudSync) go through relays that cannot open what they carry. Friend requests wait in slots that carry no account name for 24 hours at most.
-- **One exception:** a server operator can set up an official announcement room. To send it to everyone, the server holds that room's key, so treat that one room as readable by the operator.
+- **Your friends** receive what you send them, your name and your picture. They can keep them.
+- **The server’s administrators** read the reports sent to them.
+- **The network host**, named in the [legal notice](/legal#hosting), carries encrypted data.
+- **The Tor network**, when it is on, carries your connection.
+- **An authority**, if the law obliges us. We can only hand over what we have: the table in section 3. No readable messages, no internet address, no contact list.
 
-## 8. Who else receives data {#sharing}
-
-| Who | What they get | Why |
-| --- | --- | --- |
-| The operator of the server you use | Your account record, encrypted messages, presence and routing information, uploaded files | Running the service you connected to |
-| A TURN relay, chosen by the operator | Encrypted call audio and video, and the IP addresses of the call | Connecting a call when a direct connection fails |
-| The website of a link you post | The server's IP address and the link (fetched within 4 seconds, cached for 5 minutes) | Showing a preview of the link |
-| The update server (`github.com/lqxp/app`; Google Play for Play installs) | The app version, to check for a newer one; updates are verified with minisign | Safe updates |
-| Tor directory servers, only if you turn on Tor on desktop | The normal traffic Tor needs to start | Hiding your IP address from the server, optional |
-
-Nobody receives data for advertising, analytics or attribution. Discord Rich Presence only talks to the Discord app on your own computer (it shares the app version and your OS) and can be turned off. The app only opens links to `qxch.at`, `github.com`, `metrics.torproject.org`, email and phone links.
+Nobody else. The apps’ updates come from the QxChat server itself.
 
 ### When you visit this site {#website}
 
@@ -97,49 +79,37 @@ The website getqxchat.com goes through the network of **Cloudflare, Inc.** Your 
 
 According to [its own policy](https://www.cloudflare.com/privacypolicy/), Cloudflare processes this information for the sites that use it, also uses it to spot and block attacks, and keeps it mainly in the United States and the European Economic Area.
 
-## 9. Where data is kept, and for how long {#retention}
+This site sets no cookies. It only remembers your choice of theme, light or dark, in your browser.
 
-- **On your device:** a local vault with your session, your keys, recent rooms and messages (about 500 per room) and your settings, plus a longer history of about 2,000 items. With Client Lock on, it is sealed with your PIN (PBKDF2 with 250,000 rounds, then AES-GCM), and secrets in memory are wiped when the app locks.
-- **On the server, in memory only, gone on restart:** recent room messages, friend request envelopes (24 hours at most), anti-abuse counters, link preview cache (5 minutes) and connection counters.
-- **On the server, until you delete them:** your account record, sessions, public keys, block tags, your encrypted friend list, rooms, and uploaded files (up to about 10 GB per server), in SQLite or PostgreSQL.
-- Sessions end after 7 days without use. Poll votes are stored as hashes that cannot be linked back to you. If an operator makes backups, how long they keep them is up to them: ask them.
+## 8. Deleting your account {#deletion}
 
-## 10. Deleting your account and data {#deletion}
+In the settings, choose “Delete account” and give your password. The server immediately erases your account, your devices, your badges and your backup. The app erases its vault.
 
-- **In the app, on any platform including Android:** `Settings → Profile → Delete account`, confirm, then enter your password. The server deletes your sessions, public keys, block tags, account record, profile picture and banner, and signs out all your devices. The app then clears its local data.
-- **Only on this device:** `Settings → Clear local data` removes the local vault and history and leaves your account as it is.
-- **Messages and rooms:** deleting a message removes it and its attachment. Room owners can delete a whole room, and a room can be set to remove your messages when you leave.
-- **By email:** write to [contact@qxch.at](mailto:contact@qxch.at) for accounts on `qxch.at`, with your username. We will ask you to prove the account is yours before deleting anything. For accounts on other servers, contact that server's operator.
-- **How fast:** deletion in the app is immediate. Messages in server memory are gone at the next restart at the latest. Operator backups, if any, expire on their own schedule. Once your account is deleted, your recovery words no longer work.
+What remains after that:
 
-## 11. How we protect it {#security}
+- what your friends have already received, on their side;
+- envelopes still waiting, for 7 days at most;
+- a copy in our encrypted backups, for 30 days at most;
+- the lines of the public log and of the administration log, which cannot be erased.
 
-- **In transit:** HTTPS and secure WebSockets in production, with end-to-end encryption on top. TURN credentials are never logged.
-- **Stored:** passwords and recovery words as Argon2id hashes, session tokens as SHA-256 hashes, no secret stored in plain text, and metadata removed from uploaded images.
-- **Against abuse:** rate limits, quota tokens, a proof-of-time puzzle and a CAPTCHA, sign-in checks that do not reveal whether a username exists, and link previews that cannot be pointed at internal addresses.
-- **What no software can do:** protect an unlocked device in someone else's hands, or hide metadata from a server that was modified on purpose. Lock your devices, turn on Client Lock, check download signatures, and host your own server for the most control.
+If you have lost your password, your 24 words let you choose another. With neither, we cannot know that the account is yours: it will be erased on its own after 180 days without signing in.
 
-## 12. Children {#children}
+## 9. Your rights {#rights}
 
-QxChat is a general messaging app and is not meant for children under 13, or under 16 where local law sets that age. We do not knowingly collect data from children. If you think a child has given us data, write to [contact@qxch.at](mailto:contact@qxch.at) and to the operator of their server, and we will delete it.
+The law gives you the right to see your data, correct it, erase it, limit its use, object to it and receive a copy. The app already shows you your name, your picture and your devices, and lets you change or erase them.
 
-## 13. Where your data lives {#transfers}
+For the rest, write to [contact@qxch.at](mailto:contact@qxch.at). We answer within a month at most. As we do not know who you are, we will ask you to prove that the account is yours, without ever asking for your password or your 24 words.
 
-There is no central QxChat cloud. Your data sits where the server you chose is hosted, together with its file storage and TURN relay. Host your own server to choose the country. A call may go through a TURN relay in another region when a direct connection fails, and link previews make the server visit the linked site. For people in the EEA and the UK, transfers rely on encryption, collecting little, and the operator's own safeguards where they apply.
+You can also complain to your country’s authority. In France, that is the [CNIL](https://www.cnil.fr/en/home).
 
-## 14. Your rights {#rights}
+## 10. Where the data is {#transfers}
 
-- **See your data:** the app shows your profile and settings; the server returns your stored profile at `GET /api/auth/me`.
-- **Correct it:** change your profile and status in the app, and your username once a week.
-- **Delete, restrict, object or take a copy:** delete your account, messages and rooms (section 10), turn off optional features, and ask your server operator about restriction. There is no automatic export yet: ask your operator, or [contact@qxch.at](mailto:contact@qxch.at) for `qxch.at`.
-- Start with the operator of your server, since they hold your account. You can also complain to your data protection authority, such as a national authority in the EU or the ICO in the UK, or report the Play version of the app through Google Play.
+The public server is in France. The hosts’ exact addresses are in the [legal notice](/legal#hosting). Only visits to this site go through Cloudflare, which may process data outside Europe.
 
-## 15. Changes to this policy {#changes}
+## 11. Children {#children}
 
-Every change is public in our repositories ([lqxp/lqxp](https://github.com/lqxp/lqxp), [lqxp/client](https://github.com/lqxp/client), [lqxp/site](https://github.com/lqxp/site)). Important changes are mentioned in the release notes and move the effective date at the top of this page. Using QxChat after that date means you accept the new version. Older versions stay in the git history.
+QxChat is not made for people under 13. The [terms](/terms#accepting-these-terms) say what applies between 13 and 15. If a younger child has an account, write to us.
 
-## 16. Contact {#contact}
+## 12. If this text changes {#changes}
 
-- **Privacy questions and data requests for qxch.at:** [contact@qxch.at](mailto:contact@qxch.at).
-- **Security issues:** [contact@qxch.at](mailto:contact@qxch.at), see [/.well-known/security.txt](/.well-known/security.txt). Never post secrets or recovery words on Discord or GitHub.
-- **Everything else:** [Discord](https://discord.wf/qxchat) or [GitHub](https://github.com/lqxp).
+The new version is published here, with its date. An important change is announced on this page and on the Discord before it applies.

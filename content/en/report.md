@@ -8,7 +8,7 @@ Please do not open a public GitHub issue, post on Discord or publish anything ab
 
 A useful report includes:
 
-- what is affected: the server (`lqxp/lqxp`), an app (Android, iOS, desktop, web), this website, or the public instance `qxch.at`;
+- what is affected: the server (`lqxp/lqxp`), an app (Android, Windows, Linux, web), this website, or the public server `qxch.at`;
 - the version or commit you tested;
 - the steps to reproduce, or a proof of concept;
 - what an attacker could do with it, as far as you can tell;
@@ -19,18 +19,19 @@ A useful report includes:
 - We confirm we received your report, usually within a few days.
 - We check it, reproduce it and tell you whether we consider it a vulnerability.
 - We work on a fix and keep you informed of the progress.
-- Once the fix is released, we publish a note describing the problem and credit you, unless you prefer to stay anonymous.
+- Once the fix is released, we publish a note describing the problem and credit you, unless you prefer not to be named.
 
 QxChat is made by volunteers. We do our best to answer quickly, but we cannot promise fixed delays. We ask you to give us a reasonable time to fix the problem before you disclose it, normally up to 90 days from your report. If a fix needs longer, we will tell you why and agree on a date with you.
 
 ## In scope
 
-- The LQXP server: [github.com/lqxp/lqxp](https://github.com/lqxp/lqxp).
-- The QxChat apps and web client: [github.com/lqxp/app](https://github.com/lqxp/app).
-- The public instance at `qxch.at`, when it is online.
+- The server: [github.com/lqxp/lqxp](https://github.com/lqxp/lqxp).
+- The Android, Windows and Linux apps: [github.com/lqxp/app](https://github.com/lqxp/app).
+- The web page: [github.com/lqxp/client](https://github.com/lqxp/client).
+- The public server `qxch.at`, when it is online.
 - This website: [github.com/lqxp/site](https://github.com/lqxp/site).
 
-Examples of what interests us most: reading or changing messages you should not have access to, taking over an account, getting around rate limits or the proof-of-time challenge at scale, leaking data the [privacy policy](/privacy) says we never store, and anything that runs code on a server or a device.
+Examples of what interests us most: reading or changing messages you should not have access to, taking over an account, getting around rate limits at scale, leaking data the [privacy policy](/privacy) says we never store, and anything that runs code on a server or a device.
 
 ## Out of scope
 
@@ -47,7 +48,7 @@ Examples of what interests us most: reading or changing messages you should not 
 We will not take legal action against you, and will not ask anyone to, for research that respects these rules:
 
 - you only use accounts you own, or accounts whose owners agreed to it;
-- you do not access, keep or share other people's data beyond the minimum needed to show the problem, and you delete it afterwards;
+- you do not access, keep or share other people’s data beyond the minimum needed to show the problem, and you delete it afterwards;
 - you do not degrade the service for other users;
 - you give us reasonable time to fix the problem before telling anyone else.
 
@@ -55,8 +56,8 @@ If in doubt, write to us before you test. Research done in good faith that accid
 
 ## Rewards
 
-QxChat has no budget for a paid bug bounty. What we can offer is our thanks, public credit in the release notes and in the advisory, and a mention on the project's Discord or Github if you want one.
+QxChat has no budget for a paid bug bounty. What we can offer is our thanks, public credit in the release notes and in the advisory, and a mention on the project’s Discord or GitHub if you want one.
 
 ## Run your own tests
 
-The fastest way to test without any risk to other users is to run your own server. It takes one Rust program and one configuration file: see [Run your own server](/wiki/self-hosting). The [handbook](/wiki) explains how it works.
+The fastest way to test without any risk to other users is to run your own server. The page [Run your own server](/wiki/self-hosting) explains how. The [handbook](/wiki) says how QxChat works.

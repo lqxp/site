@@ -316,10 +316,10 @@ const en = {
     note: 'Is an answer no longer true? Write to contact@qxch.at.',
   },
   documents: {
-    privacy: ['Privacy', 'What QxChat knows about you, what it does with it, and what you can change.', 'Text of 1 October 2026, corrected on 26 December 2026'],
-    terms: ['Terms', 'The rules of the public server qxch.at. As few as the law allows.', 'Text of 31 October 2026, corrected on 26 December 2026'],
-    legal: ['Legal notice', 'Who publishes this site and the public server, and where they are hosted.', 'Text of 31 October 2026, corrected on 26 December 2026'],
-    report: ['Report a vulnerability', 'How to tell us, and what we promise in return.', 'Text of 31 October 2026, corrected on 25 December 2026'],
+    privacy: ['Privacy', 'What QxChat knows about you, what it does with it, and what you can change.', 'Text of 26 December 2026, for QxChat 2.0'],
+    terms: ['Terms', 'The rules of the public server qxch.at. As few as the law allows.', 'Text of 26 December 2026, for QxChat 2.0'],
+    legal: ['Legal notice', 'Who publishes this site and the public server, and where they are hosted.', 'Text of 26 December 2026, for QxChat 2.0'],
+    report: ['Report a vulnerability', 'How to tell us, and what we promise in return.', 'Text of 26 December 2026, for QxChat 2.0'],
   },
   handbook: {
     page: ['Handbook', 'How QxChat works, and how to run your own server.'],

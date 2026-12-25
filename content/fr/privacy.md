@@ -1,95 +1,77 @@
-> La première version de QxChat n’est plus en ligne. Ce texte a été écrit pour elle et sera revu pour QxChat 2.0.
+Ce texte dit ce que le serveur public de QxChat 2.0 reçoit, ce qu’il garde et pendant combien de temps. Il décrit ce que fait le programme, avec les réglages livrés avec lui.
 
-## 1. Qui nous sommes, et ce que ce texte couvre {#controller}
+## 1. Qui est responsable {#controller}
 
-QxChat est fait par l’équipe QxChat, les personnes derrière l’organisation libre `lqxp`. Tu peux nous joindre à [contact@qxch.at](mailto:contact@qxch.at). Les signalements de sécurité suivent [/.well-known/security.txt](/.well-known/security.txt).
+QxChat est un logiciel que chacun peut installer. La personne qui tient le serveur que tu utilises est responsable de ce qu’il garde :
 
-Cette politique couvre les applications QxChat (Android depuis Google Play ou en APK, iOS, ordinateur, et l’application web) et le logiciel serveur auquel elles se connectent, LQXP ([lqxp/lqxp](https://github.com/lqxp/lqxp)).
+- sur notre serveur public, `qxch.at`, c’est nous, et ce texte s’applique ;
+- sur le serveur d’un ami ou d’une communauté, c’est la personne qui le tient : demande-lui ses règles ;
+- sur ton propre serveur, c’est toi.
 
-**La personne responsable de tes données dépend du serveur que tu utilises.** QxChat est un logiciel que tout le monde peut héberger. Qui tient le serveur auquel tu te connectes est responsable de ce que ce serveur garde :
+Notre nom et nos adresses sont dans les [mentions légales](/legal#publisher). Pour toute question sur tes données : [contact@qxch.at](mailto:contact@qxch.at).
 
-- sur ton propre serveur, c’est toi ;
-- sur le serveur d’un ami ou d’une communauté, c’est lui ou elle ;
-- sur notre serveur public, `qxch.at`, c’est nous, et cette politique s’applique avec les réglages par défaut.
+## 2. Ce que nous refusons {#principles}
 
-> Comme le code est ouvert, quelqu’un pourrait faire tourner un serveur modifié. Le contenu des messages reste illisible même dans ce cas, car il est chiffré sur ton appareil avant l’envoi. Si tu veux la garantie la plus forte, tiens le serveur toi-même.
+- **Demander qui tu es.** QxChat ne demande ni adresse mail, ni numéro de téléphone, ni vrai nom.
+- **Vendre ou louer des données.** Il n’y a pas de publicité.
+- **Compter ce que tu fais.** Ni l’application ni ce site ne contiennent d’outil de mesure ou de rapport envoyé à un tiers.
+- **Noter les visites.** Le serveur ne tient pas de journal des adresses internet.
 
-## 2. Notre façon de voir tes données {#principles}
+## 3. Ce que le serveur garde {#retention}
 
-- **Nous demandons le moins possible.** Il n’y a aucun champ pour une adresse mail, un numéro de téléphone ou un vrai nom dans QxChat.
-- **Nous n’utilisons les données que pour faire marcher le service.** Messages, appels, synchronisation des appareils et protection contre les abus. Jamais de publicité.
-- **Nous ne vendons jamais de données.** Ni vente, ni location, ni échange. L’application ne contient aucun outil de publicité, de mesure d’audience, d’attribution ou de rapport de plantage.
-- **Tu peux tout vérifier.** Le serveur, les applications et ce site sont libres, sous licence AGPL-3.0, et le [manuel](/wiki) explique comment chaque partie marche.
+| Quoi | Ce que c’est | Combien de temps |
+|---|---|---|
+| Ton compte | une empreinte de ton identifiant, de quoi contrôler ton mot de passe sans le connaître, le jour de création, la semaine de ta dernière connexion, tes badges | jusqu’à ce que tu le supprimes, ou après 180 jours sans connexion |
+| Tes appareils | pour chacun, un numéro, une clé publique et une heure de fin | 365 jours, prolongés quand l’appareil sert |
+| Tes messages | des enveloppes chiffrées, avec une étiquette et un jour ; ni expéditeur, ni destinataire | 7 jours au plus |
+| Tes fichiers | des blocs chiffrés | 7 jours au plus |
+| La sauvegarde de ton compte | un bloc chiffré, rattaché à aucun compte | 180 jours sans renouvellement |
+| Une invitation à s’inscrire | une empreinte du code, son dernier jour | jusqu’à son usage ou sa fin |
+| Un signalement envoyé depuis l’application | un texte chiffré pour les administrateurs, avec son jour ; ton compte n’y est pas noté | 30 jours |
+| Un canal public | ses messages, que tout le monde peut lire | sans limite |
+| Le journal public | des clés et des empreintes, pour repérer une fausse version ou une fausse clé | sans limite |
+| Le journal d’administration | les actions des administrateurs, à l’heure près ; un badge donné y laisse l’empreinte de l’identifiant | sans limite |
 
-## 3. Ce que nous collectons, et pourquoi {#collected}
+Le serveur connaît seulement la semaine de ta dernière connexion. Un compte abandonné est donc supprimé entre 180 et 193 jours après elle.
 
-Ici, « collecter » veut dire envoyé au serveur ou gardé par l’application. La catégorie de la section Sécurité des données de Google Play est entre parenthèses.
+Quelques éléments vivent encore moins longtemps, comme le code court d’une invitation : 10 minutes. [Le tableau complet est dans le manuel](/wiki/what-is-stored).
 
-| Quoi | Détail | Pourquoi |
-| --- | --- | --- |
-| Compte (informations personnelles) | Ton nom d’utilisateur, en minuscules, de 2 à 24 caractères. Ton mot de passe et tes 12 mots de récupération, gardés seulement sous forme d’empreintes Argon2id. Les jetons de session, gardés sous forme d’empreintes SHA-256 et valables 7 jours après ta dernière utilisation. | Te connecter, réinitialiser ton mot de passe, garder ta session ouverte |
-| Ce que tu envoies (messages ; photos et vidéos ; audio ; fichiers) | Les messages des salons (jusqu’à 2 000 caractères), les enveloppes chiffrées, les réactions, les sondages, les pièces jointes (jusqu’à 25 Mo), les photos de profil (jusqu’à 10 Mo) et les bannières (jusqu’à 15 Mo). Les métadonnées des images sont retirées à l’envoi. | Remettre ce que tu choisis d’envoyer, au serveur que tu as choisi |
-| Contacts (contacts ; social) | Les salons où tu es et ton rôle dans chacun, les étiquettes d’ami et de blocage, et ta liste d’amis sous la forme d’un bloc chiffré de 64 Kio au plus, que le serveur ne peut pas lire. | Ta liste d’amis, tes salons et les blocages |
-| Appels et connexion (activité dans l’application) | Si tu es en ligne ou en train d’écrire, dans quels salons et appels tu es, les messages de mise en place des appels (transmis, jamais gardés), les identifiants de synchronisation des appareils, et des réglages comme ton choix de micro et de caméra. | Remettre les messages, les appels et la synchronisation ; retenir tes réglages |
-| Appareil (identifiants d’appareil ; performances) | Un identifiant au hasard par installation, pour diriger la synchronisation entre tes appareils. La version de l’application quand elle cherche une mise à jour. Des compteurs contre les abus, gardés en mémoire seulement. | Synchronisation, mises à jour, protection contre les abus |
+## 4. Ce que le serveur voit sans le garder {#seen}
 
-Nous ne collectons ni identifiant publicitaire ni IMEI, et il n’y a aucun événement de mesure d’audience.
+Pendant que tu es connecté, le serveur voit ton adresse internet et l’heure. Il en a besoin pour te répondre et pour freiner les abus. Il ne les enregistre pas. Les applications passent par Tor, sauf si tu l’éteins dans les réglages : le serveur ne voit alors pas ton adresse. La page web se connecte directement.
 
-> Pour les personnes de l’EEE et du Royaume-Uni, les bases légales sont : le contrat (tenir ton compte et remettre tes messages), notre intérêt légitime (sécurité et prévention des abus), et ton consentement pour les fonctions facultatives comme Tor, un STUN public ou Discord Rich Presence. Désactive la fonction ou supprime ton compte pour retirer ton consentement.
+Pendant un appel, le son et l’image passent par notre relais. Il ne peut pas les ouvrir. Il voit les adresses internet et les moments où quelqu’un parle, et n’en garde rien.
 
-## 4. Réponses à la section Sécurité des données de Google Play {#safety}
+Le serveur ne peut pas lire tes messages, tes fichiers ni tes appels. Il ne reçoit ni ton mot de passe, ni tes 24 mots, ni la liste de tes contacts, ni celle de tes groupes. Nous n’enregistrons pas qui parle à qui. C’est une règle de notre programme, pas une impossibilité : [ce qui est protégé, et ce qui ne l’est pas](/wiki/what-is-protected).
 
-| Question | Réponse |
-| --- | --- |
-| L’application collecte-t-elle des données ? | **Oui** : compte, contenu, contacts et données de connexion, seulement pour faire marcher la messagerie sur le serveur que tu as choisi (section 3). |
-| Des données sont-elles partagées avec des tiers ? | **Aucune vente et aucun partage pour mesurer l’audience.** Les données ne vont que là où la fonction l’exige : à la personne qui tient le serveur que tu as choisi, à un relais TURN pendant les appels, au site d’un lien que tu envoies (pour son aperçu), et au serveur de mise à jour. Voir la section 8. Aucun outil de publicité, aucun outil Familles. |
-| Les données sont-elles chiffrées en transit ? | **Oui** : HTTPS et WebSockets sécurisés, et le contenu des messages est en plus chiffré de bout en bout (sections 7 et 11). |
-| Peut-on demander la suppression ? | **Oui** : dans l’application, ou par mail (section 10). |
-| L’application a-t-elle eu un examen de sécurité indépendant ? | Pas encore. Le code est public sous licence AGPL-3.0, donc tout le monde peut l’examiner. |
+## 5. Pourquoi {#use}
 
-## 5. Les autorisations Android {#permissions}
+Nous utilisons ces données pour trois choses : ouvrir ton compte, remettre tes messages et tes appels, protéger le service des abus. Jamais pour dresser un portrait de toi, ni pour entraîner un modèle d’intelligence artificielle.
 
-Les autorisations sensibles sont demandées quand tu utilises pour la première fois la fonction qui en a besoin, et tu peux les retirer à tout moment dans les réglages de ton téléphone. Dire non désactive seulement cette fonction.
+En droit européen, les deux premières reposent sur le contrat entre toi et nous, les [conditions](/terms). La troisième repose sur notre intérêt légitime à garder le service debout.
 
-| Autorisation | À quoi elle sert |
-| --- | --- |
-| `INTERNET` | Parler à ton serveur QxChat, envoyer et recevoir des fichiers, chercher les mises à jour. |
-| `CAMERA` | Les appels vidéo et les photos que tu lances. Jamais en arrière-plan. |
-| `RECORD_AUDIO` et `MODIFY_AUDIO_SETTINGS` | Les appels vocaux et les messages vocaux que tu lances, et le réglage de l’écho et du haut-parleur pendant les appels. |
-| `POST_NOTIFICATIONS` | Les notifications de messages et d’appels, créées sur ton téléphone. QxChat n’utilise ni Firebase ni les notifications d’Apple. |
-| `FOREGROUND_SERVICE` et `FOREGROUND_SERVICE_DATA_SYNC` | Garder la connexion chiffrée ouverte en arrière-plan, pour que les messages arrivent sans service de notification. |
-| `WAKE_LOCK` | Empêcher le téléphone de couper un appel ou une synchronisation en cours. |
-| `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO`, `READ_MEDIA_AUDIO`, `READ_MEDIA_VISUAL_USER_SELECTED` (et `READ_EXTERNAL_STORAGE` sur Android 12 et avant) | Ouvrir seulement les photos, vidéos ou fichiers audio que tu choisis, pour les envoyer ou les mettre sur ton profil. |
-| Caméra et micro (matériel) | Marqués comme facultatifs : la discussion écrite marche sur les appareils qui n’en ont pas. |
+## 6. Ce qui reste sur ton appareil {#device}
 
-> Les versions publiées n’utilisent que des connexions chiffrées. Le HTTP non chiffré ne sert qu’à une personne qui développe et essaie un serveur sur sa propre machine (par exemple `127.0.0.1:4560`). L’application ne lit jamais ta position, tes contacts, tes SMS ni ton journal d’appels.
+L’application garde tes messages, tes contacts et tes clés dans un coffre chiffré, sur ton appareil. Dans un navigateur, ce coffre est dans l’espace que le navigateur réserve à la page, avec tes réglages. Effacer les données du navigateur l’efface aussi.
 
-## 6. À quoi servent les données {#use}
+Sur Android, l’application demande :
 
-- Faire marcher les comptes, les salons, les messages privés, les appels, les envois de fichiers, la synchronisation des appareils, les profils et les blocages.
-- Les limites de débit et les vérifications contre les abus, avec des compteurs qui vivent en mémoire et ne dressent aucun profil de toi.
-- Garder le service debout, avec des mesures de charge globales gardées en mémoire.
+- **le micro**, pour les appels et les messages vocaux ;
+- **les notifications**, pour te prévenir ;
+- **le partage d’écran**, chaque fois que tu en lances un ;
+- le droit de rester ouverte en arrière-plan, pour recevoir tes messages sans passer par le service de notification de Google.
 
-**Nous n’utilisons jamais tes données** pour la publicité, pour dresser un profil de toi, pour entraîner des modèles d’IA, ni pour les vendre ou les donner à des courtiers en données.
+Elle ne demande ni tes contacts, ni ta position. Les autorisations se retirent dans les réglages du téléphone.
 
-## 7. Ce que le chiffrement couvre {#e2ee}
+## 7. Qui d’autre reçoit quelque chose {#sharing}
 
-- Les messages des salons privés sont chiffrés sur ton appareil en AES-256-GCM, avec une nouvelle clé pour chaque message, et signés en ECDSA P-256. Le serveur vérifie où va un message et sa taille, jamais ce qu’il dit.
-- Le serveur garde en mémoire environ 150 messages récents par salon pour que chacun puisse rattraper. Ils ne sont jamais écrits sur le disque et sont perdus quand le serveur redémarre. Il n’y a pas de table d’historique des messages.
-- Les demandes d’ami (QXP-PHANTOM) et la synchronisation des appareils (QxCloudSync) passent par des relais qui ne peuvent pas ouvrir ce qu’ils portent. Les demandes d’ami attendent dans des cases sans nom de compte, 24 heures au plus.
-- **Une exception :** la personne qui tient un serveur peut créer un salon d’annonces officiel. Pour l’envoyer à tout le monde, le serveur a la clé de ce salon : considère donc que ce salon-là est lisible par elle.
+- **Tes amis** reçoivent ce que tu leur envoies, ton nom et ton image. Ils peuvent les garder.
+- **Les administrateurs du serveur** lisent les signalements qu’on leur envoie.
+- **L’hébergeur du réseau**, nommé dans les [mentions légales](/legal#hosting), transporte des données chiffrées.
+- **Le réseau Tor**, quand il est allumé, transporte ta connexion.
+- **Une autorité**, si la loi nous y oblige. Nous ne pouvons remettre que ce que nous avons : le tableau de la section 3. Pas de messages lisibles, pas d’adresse internet, pas de liste de contacts.
 
-## 8. Qui d’autre reçoit des données {#sharing}
-
-| Qui | Ce qu’il reçoit | Pourquoi |
-| --- | --- | --- |
-| La personne qui tient le serveur que tu utilises | Ton compte, les messages chiffrés, la présence et les informations d’acheminement, les fichiers envoyés | Faire marcher le service auquel tu t’es connecté |
-| Un relais TURN, choisi par cette personne | Le son et l’image chiffrés de l’appel, et les adresses IP de l’appel | Relier un appel quand la connexion directe échoue |
-| Le site d’un lien que tu envoies | L’adresse IP du serveur et le lien (lu en 4 secondes au plus, gardé 5 minutes) | Montrer un aperçu du lien |
-| Le serveur de mise à jour (`github.com/lqxp/app` ; Google Play pour les installations Play) | La version de l’application, pour en chercher une plus récente ; les mises à jour sont vérifiées avec minisign | Des mises à jour sûres |
-| Les serveurs d’annuaire de Tor, seulement si tu actives Tor sur ordinateur | Le trafic normal dont Tor a besoin pour démarrer | Cacher ton adresse IP au serveur, facultatif |
-
-Personne ne reçoit de données pour la publicité, la mesure d’audience ou l’attribution. Discord Rich Presence ne parle qu’à l’application Discord de ton propre ordinateur (il partage la version de l’application et ton système) et peut être désactivé. L’application n’ouvre que des liens vers `qxch.at`, `github.com`, `metrics.torproject.org`, des adresses mail et des numéros de téléphone.
+Personne d’autre. Les mises à jour des applications viennent du serveur QxChat lui-même.
 
 ### Quand tu visites ce site {#website}
 
@@ -97,49 +79,37 @@ Le site getqxchat.com passe par le réseau de **Cloudflare, Inc.** Ton navigateu
 
 Selon [sa propre politique](https://www.cloudflare.com/privacypolicy/), Cloudflare traite ces informations pour les sites qui l’utilisent, s’en sert aussi pour repérer et bloquer les attaques, et les garde surtout aux États-Unis et dans l’Espace économique européen.
 
-## 9. Où les données sont gardées, et combien de temps {#retention}
+Ce site ne pose aucun cookie. Il retient seulement ton choix de thème, clair ou sombre, dans ton navigateur.
 
-- **Sur ton appareil :** un coffre local avec ta session, tes clés, tes salons et messages récents (environ 500 par salon) et tes réglages, plus un historique plus long d’environ 2 000 éléments. Avec le verrouillage de l’application, il est scellé par ton code (PBKDF2 en 250 000 tours, puis AES-GCM), et les secrets en mémoire sont effacés quand l’application se verrouille.
-- **Sur le serveur, en mémoire seulement, perdu au redémarrage :** les messages récents des salons, les enveloppes des demandes d’ami (24 heures au plus), les compteurs contre les abus, les aperçus de liens (5 minutes) et les compteurs de connexions.
-- **Sur le serveur, jusqu’à ce que tu les supprimes :** ton compte, tes sessions, tes clés publiques, tes étiquettes de blocage, ta liste d’amis chiffrée, les salons et les fichiers envoyés (jusqu’à environ 10 Go par serveur), dans SQLite ou PostgreSQL.
-- Les sessions se ferment après 7 jours sans utilisation. Les votes des sondages sont gardés sous forme d’empreintes qu’on ne peut pas relier à toi. Si la personne qui tient le serveur fait des sauvegardes, leur durée dépend d’elle : demande-lui.
+## 8. Supprimer ton compte {#deletion}
 
-## 10. Supprimer ton compte et tes données {#deletion}
+Dans les réglages, choisis « Supprimer le compte » et donne ton mot de passe. Le serveur efface aussitôt ton compte, tes appareils, tes badges et ta sauvegarde. L’application efface son coffre.
 
-- **Dans l’application, partout, Android compris :** `Réglages → Profil → Supprimer le compte`, confirme, puis entre ton mot de passe. Le serveur supprime tes sessions, tes clés publiques, tes étiquettes de blocage, ton compte, ta photo de profil et ta bannière, et déconnecte tous tes appareils. L’application efface ensuite ses données locales.
-- **Seulement sur cet appareil :** `Réglages → Effacer les données locales` retire le coffre local et l’historique, et laisse ton compte tel quel.
-- **Messages et salons :** supprimer un message le retire avec sa pièce jointe. Les propriétaires d’un salon peuvent le supprimer en entier, et un salon peut être réglé pour retirer tes messages quand tu le quittes.
-- **Par mail :** écris à [contact@qxch.at](mailto:contact@qxch.at) pour les comptes de `qxch.at`, avec ton nom d’utilisateur. Nous te demanderons de prouver que le compte est à toi avant de supprimer quoi que ce soit. Pour un compte sur un autre serveur, contacte la personne qui le tient.
-- **En combien de temps :** la suppression dans l’application est immédiate. Les messages en mémoire sur le serveur disparaissent au plus tard au prochain redémarrage. Les sauvegardes de la personne qui tient le serveur, s’il y en a, expirent à leur propre rythme. Une fois ton compte supprimé, tes mots de récupération ne marchent plus.
+Il reste après cela :
 
-## 11. Comment nous les protégeons {#security}
+- ce que tes amis ont déjà reçu, chez eux ;
+- les enveloppes encore en attente, 7 jours au plus ;
+- une copie dans nos sauvegardes chiffrées, 30 jours au plus ;
+- les lignes du journal public et du journal d’administration, qui ne s’effacent pas.
 
-- **En transit :** HTTPS et WebSockets sécurisés en production, avec le chiffrement de bout en bout par-dessus. Les identifiants TURN ne sont jamais écrits dans les journaux.
-- **Au repos :** les mots de passe et les mots de récupération sous forme d’empreintes Argon2id, les jetons de session sous forme d’empreintes SHA-256, aucun secret gardé en clair, et les métadonnées retirées des images envoyées.
-- **Contre les abus :** des limites de débit, des jetons de quota, une épreuve de temps et un CAPTCHA, des vérifications de connexion qui ne révèlent pas si un nom existe, et des aperçus de liens qu’on ne peut pas diriger vers des adresses internes.
-- **Ce qu’aucun logiciel ne peut faire :** protéger un appareil déverrouillé dans les mains de quelqu’un d’autre, ou cacher les métadonnées à un serveur modifié exprès. Verrouille tes appareils, active le verrouillage de l’application, vérifie la signature des téléchargements, et tiens ton propre serveur pour garder le plus de contrôle.
+Si tu as perdu ton mot de passe, tes 24 mots permettent d’en choisir un autre. Sans l’un ni les autres, nous ne pouvons pas savoir que le compte est à toi : il s’effacera seul après 180 jours sans connexion.
 
-## 12. Les enfants {#children}
+## 9. Tes droits {#rights}
 
-QxChat est une messagerie générale et ne s’adresse pas aux enfants de moins de 13 ans, ou de moins de 16 ans là où la loi locale fixe cet âge. Nous ne collectons pas sciemment de données sur les enfants. Si tu penses qu’un enfant nous a donné des données, écris à [contact@qxch.at](mailto:contact@qxch.at) et à la personne qui tient son serveur, et nous les supprimerons.
+La loi te donne le droit de voir tes données, de les corriger, de les effacer, d’en limiter l’usage, de t’y opposer et d’en recevoir une copie. L’application te montre déjà ton nom, ton image et tes appareils, et te laisse les changer ou les effacer.
 
-## 13. Où vivent tes données {#transfers}
+Pour le reste, écris à [contact@qxch.at](mailto:contact@qxch.at). Nous répondons en un mois au plus. Comme nous ne savons pas qui tu es, nous te demanderons de prouver que le compte est à toi, sans jamais te demander ton mot de passe ni tes 24 mots.
 
-Il n’y a pas de nuage central de QxChat. Tes données sont là où est hébergé le serveur que tu as choisi, avec ses fichiers et son relais TURN. Tiens ton propre serveur pour choisir le pays. Un appel peut passer par un relais TURN d’une autre région quand la connexion directe échoue, et les aperçus de liens font visiter le site par le serveur. Pour les personnes de l’EEE et du Royaume-Uni, les transferts reposent sur le chiffrement, sur le peu de données collectées, et sur les garanties propres de la personne qui tient le serveur, quand elles s’appliquent.
+Tu peux aussi te plaindre à l’autorité de ton pays. En France, c’est la [CNIL](https://www.cnil.fr/fr/plaintes).
 
-## 14. Tes droits {#rights}
+## 10. Où sont les données {#transfers}
 
-- **Voir tes données :** l’application montre ton profil et tes réglages ; le serveur renvoie ton profil gardé à `GET /api/auth/me`.
-- **Les corriger :** change ton profil et ton statut dans l’application, et ton nom d’utilisateur une fois par semaine.
-- **Supprimer, limiter, t’opposer ou prendre une copie :** supprime ton compte, tes messages et tes salons (section 10), désactive les fonctions facultatives, et demande une limitation à la personne qui tient ton serveur. Il n’y a pas encore d’export automatique : demande-lui, ou à [contact@qxch.at](mailto:contact@qxch.at) pour `qxch.at`.
-- Commence par la personne qui tient ton serveur, puisque c’est elle qui a ton compte. Tu peux aussi te plaindre à ton autorité de protection des données, comme une autorité nationale dans l’Union européenne ou l’ICO au Royaume-Uni, ou signaler la version Play de l’application à Google Play.
+Le serveur public est en France. L’adresse exacte des hébergeurs est dans les [mentions légales](/legal#hosting). Seule la visite de ce site passe par Cloudflare, qui peut traiter des données hors d’Europe.
 
-## 15. Changements de cette politique {#changes}
+## 11. Les enfants {#children}
 
-Chaque changement est public dans nos dépôts ([lqxp/lqxp](https://github.com/lqxp/lqxp), [lqxp/client](https://github.com/lqxp/client), [lqxp/site](https://github.com/lqxp/site)). Les changements importants sont cités dans les notes de version et déplacent la date d’effet en haut de cette page. Utiliser QxChat après cette date veut dire que tu acceptes la nouvelle version. Les anciennes versions restent dans l’historique git.
+QxChat n’est pas fait pour les moins de 13 ans. Les [conditions](/terms#accepting-these-terms) disent ce qu’il en est entre 13 et 15 ans. Si un enfant plus jeune a un compte, écris-nous.
 
-## 16. Contact {#contact}
+## 12. Si ce texte change {#changes}
 
-- **Questions de confidentialité et demandes sur les données de qxch.at :** [contact@qxch.at](mailto:contact@qxch.at).
-- **Problèmes de sécurité :** [contact@qxch.at](mailto:contact@qxch.at), voir [/.well-known/security.txt](/.well-known/security.txt). N’écris jamais de secrets ni de mots de récupération sur Discord ou GitHub.
-- **Tout le reste :** [Discord](https://discord.wf/qxchat) ou [GitHub](https://github.com/lqxp).
+La nouvelle version est publiée ici, avec sa date. Un changement important est annoncé sur cette page et sur le Discord avant de s’appliquer.
