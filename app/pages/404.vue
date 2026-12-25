@@ -23,7 +23,7 @@ const colours = ['gold', 'green', 'blue', 'ink']
 .words { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 48px; align-items: end; align-self: center; padding: 40px var(--gut) 56px; }
 h1 { font-size: var(--t-home); }
 /* A pile seen from the front: each sheet stands higher than the one before and lies over its edge. */
-ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; margin: 0 calc(-1 * var(--over)) 0 0; padding: 0; list-style: none; }
+ul { --w: calc((100% - 2 * var(--gut)) / 4); display: grid; grid-template-columns: calc(var(--gut) + var(--w)) var(--w) var(--w) 1fr; align-items: end; margin: 0; padding: 0; list-style: none; }
 li { margin-left: calc(-1 * var(--over)); }
 li:first-child { margin: 0; }
 a:not(.go) { display: block; height: calc(120px + var(--i) * 40px); padding: 24px calc(var(--over) + 8px) 0 24px; border-radius: var(--over) var(--over) 0 0; font-size: var(--t-small); font-weight: 720; line-height: 1.12; letter-spacing: -.035em; text-decoration: none; transition: translate var(--m-expressive-fast-spatial-duration) var(--m-expressive-fast-spatial); }

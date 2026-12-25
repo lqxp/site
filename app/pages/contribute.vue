@@ -55,7 +55,7 @@ strong { font-size: var(--t-show); font-weight: 720; line-height: 1.1; letter-sp
 .first a:focus-visible { outline-offset: -16px; }
 .code { background: var(--c-surface); }
 .code ul { margin: 32px calc(-1 * var(--gut)) 0; }
-.code a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 32px; padding: 12px var(--gut); text-decoration: none; }
+.code a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: baseline; gap: 4px 48px; padding: 12px var(--gut); text-decoration: none; }
 .code a:hover { background: var(--c-surface-container-high); }
 .code a:active { background: var(--c-surface-container-highest); }
 .code a:focus-visible { outline-offset: -6px; }

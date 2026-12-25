@@ -25,6 +25,11 @@
   --chat-bubble-r: var(--r-large-increased);
 }
 
+/* The app's two dark reds turn brown over a whole sheet. */
+:root:not([data-theme="light"]) { --sheet-red: #852b38; --sheet-brick: #852b38; }
+/* And its light gold, a sand: here a clear yellow. */
+.lit, :root[data-theme="light"] { --sheet-gold: #f7d98b; }
+
 *, ::before, ::after { box-sizing: border-box; }
 html { background: var(--c-surface-container); color: var(--c-on-surface); font-family: var(--font); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
 body { margin: 0; overflow-x: clip; font-size: var(--t-text); line-height: 1.5; font-weight: 470; -webkit-font-smoothing: antialiased; }

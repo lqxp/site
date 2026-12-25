@@ -43,7 +43,7 @@ const en = {
       ['ana', 'Seen v2 yet?', 20], ['ana', 'It’s so clean', 20, '❤️'], ['ana', 'Free tonight?', 31], ['leo', 'On my way', 32], ['ana', 'Making pancakes', 33],
     ] as Line[],
     rows: [
-      ['LAN party', 'Yann: Leave it to me', 'amber', 'group'], ['Sofia', 'Voice message · 0:42', 'rose', ''], ['Ivan', 'Thanks, it works', 'blue', ''], ['Family', 'Mum: Photo', 'olive', 'group'], ['Noah', 'the cat still sleeps on the keyboard', 'green', ''], ['Yann', 'the server holds', 'slate', ''],
+      ['LAN party', 'Yann: Leave it to me', 'amber', 'group'], ['Sofia', 'Voice message · 0:42', 'rose', ''], ['Ivan', 'Thanks, it works', 'blue', ''], ['Family', 'Mum: Photo', 'copper', 'group'], ['Noah', 'the cat still sleeps on the keyboard', 'green', ''], ['Yann', 'the server holds', 'slate', ''],
     ],
     poll: { question: 'Which date for the LAN?', options: ['12 April', '19 April', '26 April'] },
     replies: { date: 'The 19th, no question', cable: 'I’ll bring the cable', long: 'The long one this time?', pizza: 'And the pizzas?', mine: 'Leave it to me' },

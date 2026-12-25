@@ -123,7 +123,11 @@ blockquote { margin: .5em 0 0; text-wrap: pretty; }
 .logo .light { border-radius: 0 var(--over) 0 0; }
 .logo .black, .logo .white { margin-top: calc(-1 * var(--over)); padding-bottom: calc(88px + var(--over)); border-radius: var(--over) 0 0 0; }
 .logo .white { border-radius: 0 var(--over) 0 0; }
+.logo .deep, .logo .black { padding-right: var(--col); }
+.logo .light, .logo .white { padding-left: var(--col); }
 .logo li p { position: absolute; right: calc(var(--gut) - 16px); bottom: calc(var(--over) + 12px); left: var(--gut); display: flex; flex-wrap: wrap; align-items: center; }
+.logo .deep p, .logo .black p { right: var(--col); }
+.logo .light p, .logo .white p { left: var(--col); }
 .logo li strong { margin-inline-end: 14px; font-weight: 680; }
 code { margin-inline-end: auto; font-family: var(--mono); }
 .marks { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: center; }
@@ -165,6 +169,8 @@ dd { margin: .2em 0 0; }
   .pocket li { padding-block: 8px; line-height: 1.3; }
   .pocket li span { display: block; margin: 0; }
   .logo ul { display: block; }
+  .logo li { padding-inline: var(--gut) !important; }
+  .logo li p { right: calc(var(--gut) - 16px) !important; left: var(--gut) !important; }
   .logo li, .logo li.white, .logo li.light { min-height: 250px; border-radius: var(--over) var(--over) 0 0; }
   .logo li img, .logo .blue img { width: 72%; }
 }

@@ -54,6 +54,6 @@ dd { margin: 0; font-weight: 520; line-height: 1.45; }
 @media (width < 760px) {
   .people { grid-template-columns: minmax(0, 1fr); }
   .people > div { min-height: 0; }
-  .people > div + div { margin: calc(-1 * var(--over)) 0 0; }
+  .people > div + div { margin: calc(-1 * var(--over)) 0 0; padding-left: var(--gut); }
 }
 </style>

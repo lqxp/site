@@ -38,7 +38,7 @@ export default {
       ['ana', 'T’as vu la v2 ?', 20], ['ana', 'C’est trop propre', 20, '❤️'], ['ana', 'Tu passes ce soir ?', 31], ['leo', 'Je finis et j’arrive', 32], ['ana', 'Je fais des crêpes', 33],
     ],
     rows: [
-      ['LAN party', 'Yann : Je m’en occupe', 'amber', 'group'], ['Sofia', 'Message vocal · 0:42', 'rose', ''], ['Ivan', 'Merci, ça marche', 'blue', ''], ['Famille', 'Maman : Photo', 'olive', 'group'], ['Noah', 'le chat dort encore sur le clavier', 'green', ''], ['Yann', 'le serveur tient', 'slate', ''],
+      ['LAN party', 'Yann : Je m’en occupe', 'amber', 'group'], ['Sofia', 'Message vocal · 0:42', 'rose', ''], ['Ivan', 'Merci, ça marche', 'blue', ''], ['Famille', 'Maman : Photo', 'copper', 'group'], ['Noah', 'le chat dort encore sur le clavier', 'green', ''], ['Yann', 'le serveur tient', 'slate', ''],
     ],
     poll: { question: 'Quelle date pour la LAN ?', options: ['12 avril', '19 avril', '26 avril'] },
     replies: { date: 'Le 19, sans hésiter', cable: 'Je ramène le câble', long: 'Le long, cette fois ?', pizza: 'Et les pizzas ?', mine: 'Je m’en occupe' },
