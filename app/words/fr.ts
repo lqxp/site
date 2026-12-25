@@ -56,7 +56,7 @@ export default {
       ['Et dans vingt ans', 'Les clés de tes messages comptent déjà avec les ordinateurs quantiques : un message copié aujourd’hui doit rester fermé.', 'Les clés', '/wiki/keys'],
     ],
     server: ['Vu du serveur.'],
-    sees: ['Il voit', ['ton adresse internet, sauf avec Tor', 'quand un appareil se connecte', 'combien d’enveloppes passent', 'ce qui est écrit dans un canal public']],
+    sees: ['Il voit', ['ton adresse internet, sauf avec Tor', 'quand un appareil se connecte', 'combien d’enveloppes passent', 'ce qui est écrit dans un Kêr public']],
     blind: ['Il ne voit pas', ['tes messages et tes fichiers', 'ta voix, ta caméra, ton écran', 'le nom que voient tes amis', 'qui est dans un groupe']],
     trust: 'Il pourrait noter les connexions pendant qu’elles ont lieu. Notre programme ne le fait pas, mais il faut nous faire confiance là-dessus, ou installer ton propre serveur.',
     check: ['Vérifie', 'par toi-même.'],
@@ -262,7 +262,7 @@ export default {
       { ask: 'Que garde le serveur ?', answers: {
         Discord: 'Les messages que tu envoies. La page ne donne pas de durée pour eux.',
         Element: 'Les messages, sans limite, sauf si l’administrateur du serveur en fixe une.',
-        QxChat: 'Un message chiffré, 7 jours au plus. Ceux d’un canal public, sans limite.',
+        QxChat: 'Un message chiffré, 7 jours au plus. Ceux d’un Kêr public, sans limite.',
         Signal: 'Les messages chiffrés qui attendent un appareil déconnecté. L’historique reste sur tes appareils.',
         Telegram: 'Les messages des discussions ordinaires. Pas ceux des discussions secrètes.',
         WhatsApp: 'Un message non remis, chiffré, 30 jours au plus. Une fois remis, il est effacé.',

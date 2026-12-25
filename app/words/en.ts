@@ -61,7 +61,7 @@ const en = {
       ['And in twenty years', 'The keys of your messages already reckon with quantum computers: a message copied today should stay shut.', 'The keys', '/wiki/keys'],
     ],
     server: ['Seen from the server.'],
-    sees: ['It sees', ['your internet address, except with Tor', 'when a device connects', 'how many envelopes go by', 'what is written in a public channel']],
+    sees: ['It sees', ['your internet address, except with Tor', 'when a device connects', 'how many envelopes go by', 'what is written in a public Kêr']],
     blind: ['It does not see', ['your messages and your files', 'your voice, your camera, your screen', 'the name your friends see', 'who is in a group']],
     trust: 'It could note connections while they happen. Our program does not, but you have to trust us on that, or run your own server.',
     check: ['Check it', 'yourself.'],
@@ -267,7 +267,7 @@ const en = {
       { ask: 'What does the server keep?', answers: {
         Discord: 'The messages you send. The page gives no duration for them.',
         Element: 'Messages, without limit, unless the server’s administrator sets one.',
-        QxChat: 'An encrypted message, for 7 days at most. Those of a public channel, without limit.',
+        QxChat: 'An encrypted message, for 7 days at most. Those of a public Kêr, without limit.',
         Signal: 'Encrypted messages waiting for a device that is offline. Your history stays on your devices.',
         Telegram: 'Messages of ordinary chats. Not those of secret chats.',
         WhatsApp: 'An undelivered message, encrypted, for 30 days at most. Once delivered, it is deleted.',
