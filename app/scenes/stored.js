@@ -16,7 +16,7 @@ run((stage, words) => {
   const { g, inside, sign, label, tag } = stage
   const names = [words.envelope, words.token, words.deposit].map((t) => { const el = label('name'); write(el.firstChild, t); return el })
   const ends = [words.week, words.days, words.hours]
-  const kept = label('name'); write(kept.firstChild, words.account); kept.style.color = 'var(--sheet-on-ink)'
+  const kept = label('name dark'); write(kept.firstChild, words.account);
   let L
 
   function measure() {
@@ -51,7 +51,7 @@ run((stage, words) => {
     if (grow > 0) { g.fillStyle = C.surface.css; g.fillRect(x - 1, top - 2, w + 2, h) }
     g.fillStyle = C.ink.css; g.beginPath(); g.roundRect(x, top, w, h, r); g.fill()
     tag(kept, x + (small ? 14 : 26), mix(account.y + (account.h - th) / 2, top + (small ? 14 : 26), grow), 1)
-    const from = top + th + (small ? 24 : 50), line = (top + h - from - (small ? 6 : 16)) / words.fields.length, size = Math.min(line * .5, w / (small ? 15 : 14.5))
+    const from = top + th + (small ? 24 : 50), line = (top + h - from - (small ? 6 : 16)) / words.fields.length, size = Math.min(line * .5, w / (.6 * Math.max(...words.fields.map(t => t.length))))
     g.textAlign = 'left'
     words.fields.forEach((t, i) => {
       const k = ease(part(T, 4.95 + i * .07, 5.15 + i * .07))

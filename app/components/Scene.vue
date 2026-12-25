@@ -45,7 +45,7 @@ useHead({ script: [{ src: `/scenes/${props.name}.js`, type: 'module', defer: tru
 
 .moment h2 { font-size: clamp(2.6rem, 5.6vw, 7.5rem); font-weight: 720; line-height: .95; letter-spacing: -.04em; text-wrap: balance; }
 .moment p { max-width: 25em; font-size: clamp(1.125rem, 1.55vw, 1.9rem); font-weight: 520; line-height: 1.4; text-wrap: pretty; overflow-wrap: anywhere; }
-.moment .alt { color: color-mix(in srgb, var(--sheet-ink) 80%, var(--_f)); font-size: 1.125rem; }
+.moment .alt { color: color-mix(in srgb, var(--sheet-ink) 90%, var(--_f)); font-size: 1.125rem; }
 .skip-text { display: inline-flex; align-items: center; align-self: start; min-height: 48px; font-size: 1.125rem; font-weight: 650; text-underline-offset: .22em; }
 
 /* Read as a document: without script, or when less motion is asked. */
@@ -59,7 +59,7 @@ useHead({ script: [{ src: `/scenes/${props.name}.js`, type: 'module', defer: tru
 .js .moment .view { position: relative; display: block; grid-area: 1 / 2 / span 9; width: 100%; max-width: 560px; aspect-ratio: 39 / 50; margin-inline: auto; }
 .moment .art > .panel { position: absolute; inset: 10px; border-radius: 26px; background: var(--s-surface); }
 .art, .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-@media (width < 760px) { .moment { display: flex; flex-direction: column; } .js .moment .view { order: 5; } }
+@media (width < 760px) { .moment h2 { font-size: clamp(1.9rem, 10.2vw, 2.9rem); } .moment { display: flex; flex-direction: column; } .js .moment .view { order: 5; } }
 
 /* The pile that moves. Everything lies in one cell; each sheet waits lower, and stays once it has landed. */
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -83,7 +83,6 @@ useHead({ script: [{ src: `/scenes/${props.name}.js`, type: 'module', defer: tru
       & .place .panel { inset: var(--edge) var(--edge) calc(var(--over) + 4px) var(--edge); border-radius: 26px; }
       & .moment { z-index: 1; top: 60svh; width: 100%; height: 40svh; margin-top: calc(var(--n) * var(--step) + 60svh); gap: 12px; padding: 26px 22px 12px; }
       & .moment p:not(.alt) { margin-top: 0; }
-      & .moment h2 { font-size: clamp(2rem, 10.2vw, 2.9rem); }
       & .moment p { font-size: clamp(1rem, 4.45vw, 1.2rem); line-height: 1.36; }
       & .stage .view { inset: 0 0 40svh 0; }
     }
@@ -99,6 +98,7 @@ useHead({ script: [{ src: `/scenes/${props.name}.js`, type: 'module', defer: tru
 .label.on-sheet { color: var(--sheet-ink); }
 .moment .label { font-size: 1rem; }
 /* The names of people. */
+.label.name.dark { color: var(--sheet-on-ink); background: var(--sheet-ink); }
 .label.name { font-size: clamp(1.25rem, 1.75vw, 2.1rem); font-weight: 660; }
 /* What a part of a column is: its size, then its name. */
 .label.part { font-size: clamp(1rem, 1.5vw, 1.8rem); line-height: 1.15; }
@@ -119,5 +119,5 @@ useHead({ script: [{ src: `/scenes/${props.name}.js`, type: 'module', defer: tru
 .sentence { position: absolute; top: 0; left: 0; z-index: 1; overflow: hidden auto; scrollbar-width: none; border-radius: 12px; color: var(--sheet-ink); font-weight: 470; white-space: pre-wrap; overflow-wrap: anywhere; outline-offset: 6px; pointer-events: auto; cursor: text; }
 .sentence:focus-visible { outline: 3px solid color-mix(in srgb, var(--sheet-ink) 45%, transparent); }
 .sentence:empty::before { content: attr(data-default); opacity: .6; }
-.label.change { color: var(--s-quiet); }
+.label.change { color: var(--s-quiet); background: var(--s-surface); }
 </style>
