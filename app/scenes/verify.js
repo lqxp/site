@@ -85,10 +85,12 @@ run((stage, words) => {
       g.fillStyle = (i < 4 ? C.copper : C.teal).css
       const mid = x + w / 2, reach = h * .5 * k
       g.fillRect(x + half - reach, top + i * row + h * (1 - k) / 2, wide + 2 * reach, h * k)
-      // Two halves of one word when the screens become one wall.
-      const y = top + i * row, at = (w - half) / 2 * (1 - end), word = [...ANA, ...LEO][i]
-      if (end === 1) sign(word, 'text', 640, size, mid, y + h / 2 + size * .33, C.ink)
-      else for (const d of [-1, 1]) inside(() => g.rect(d < 0 ? x : mid, y, w / 2, h), () => sign(word, 'text', 640, size, mid + d * at, y + h / 2 + size * .33, C.ink))
+      // When the screens become one wall, Léo's word sinks into the bar, then Ana's slides to the middle: never two words on each other.
+      const y = top + i * row, word = [...ANA, ...LEO][i], down = clamp(end * 3), at = (w - half) / 2 * (1 - clamp(end * 1.5 - .5))
+      inside(() => g.rect(x, y, w, h), () => {
+        sign(word, 'text', 640, size, mid - at, y + h / 2 + size * .33, C.ink)
+        if (down < 1) sign(word, 'text', 640, size, mid + (w - half) / 2, y + h / 2 + size * .33 + down * h, C.ink)
+      })
     }
     // The one in between, as high as the screen.
     const rise = ease(part(T, 3.85, 4.15)) * (1 - ease(part(T, 5.4, 5.7)))
