@@ -1,135 +1,77 @@
 <script setup lang="ts">
-useSeoMeta({
-  title: 'Contribute',
-  description: 'Help build QxChat: code for the Rust server and the Vue client, translations, testing, bug reports and documentation. Everything is MIT and on GitHub.',
-  ogTitle: 'Contribute to QxChat',
-  ogUrl: 'https://getqxchat.com/contribute',
-})
-useHead({ link: [{ rel: 'canonical', href: 'https://getqxchat.com/contribute' }] })
+import MaterialSymbol from '~/qx/ui/icons/MaterialSymbol.vue'
+import { chevronRight } from '~/qx/ui/icons/symbols'
 
-const ways = [
-  {
-    emoji: '1f6e0_fe0f',
-    title: 'Write code',
-    body: 'The server is Rust, the client is Vue and TypeScript, the native apps are Tauri. Pick an open issue or fix something that annoys you, then open a pull request.',
-    action: { label: 'Open issues', href: links.issues },
-  },
-  {
-    emoji: '1f30d',
-    title: 'Translate',
-    body: 'The app speaks English, French, Russian and Spanish. Each language is one JSON file in the client. Fix a string or add your language.',
-    action: { label: 'Language files', href: `${links.client}/tree/main/src/i18n` },
-  },
-  {
-    emoji: '1f50e',
-    title: 'Test and report bugs',
-    body: 'Try the app on your devices and tell us what breaks. A good report says what you did, what you expected, what happened, and on which platform and version.',
-    action: { label: 'Report a bug', href: links.issues },
-  },
-  {
-    emoji: '270f_fe0f',
-    title: 'Improve the docs',
-    body: 'The handbook and this website are Markdown and Vue in one repository. If something was hard to understand, it can be written better.',
-    action: { label: 'Website source', href: links.site },
-  },
-]
-
-const repos = [
-  { name: 'lqxp/lqxp', what: 'The server', lang: 'Rust', href: links.server },
-  { name: 'lqxp/client', what: 'The web client', lang: 'Vue, TypeScript', href: links.client },
-  { name: 'lqxp/app', what: 'Desktop and mobile apps', lang: 'Tauri, Rust', href: links.appRepo },
-  { name: 'lqxp/site', what: 'This website and the handbook', lang: 'Nuxt', href: links.site },
-]
-
-const github = 'M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3'
-
-const start = `git clone https://github.com/lqxp/client
-cd client
-bun install
-bun run dev`
+definePageMeta({ sheet: 'olive' })
+const { w } = useWords()
+usePage(() => w.value.contribute.page[0]!, () => w.value.contribute.page[1]!)
+const colours = ['green', 'blue', 'red', 'gold']
+const start = ['git clone https://github.com/lqxp/client', 'cd client', 'bun install', 'bun run dev']
 </script>
 
 <template>
   <div>
-    <PageHero
-      emoji="1f973"
-      title="Build it with us"
-      lead="QxChat is made by volunteers, in the open. You do not need to be a cryptographer to help."
-    >
-      <span class="chip"><span class="icon" aria-hidden="true">code</span>MIT licence</span>
-    </PageHero>
-
-    <section class="wrap">
-      <div class="ways">
-        <article v-for="(w, i) in ways" :key="w.title" v-reveal="i" class="way">
-          <Emoji :code="w.emoji" class="way-emoji" />
-          <h2 class="t-title-l">{{ w.title }}</h2>
-          <p class="t-body-m muted">{{ w.body }}</p>
-          <MButton :href="w.action.href" variant="text" trailing="arrow_outward" class="way-btn">{{ w.action.label }}</MButton>
-        </article>
-      </div>
-    </section>
-
-    <section class="wrap section">
-      <h2 v-reveal class="h2">Where the code lives</h2>
-      <ul class="repos">
-        <li v-for="(r, i) in repos" :key="r.name" v-reveal="i">
-          <a :href="r.href" target="_blank" rel="noopener" class="repo">
-            <svg class="repo-icon" viewBox="0 0 24 24" aria-hidden="true"><path :d="github" /></svg>
-            <span class="repo-text">
-              <span class="t-title-m mono">{{ r.name }}</span>
-              <span class="t-body-m muted">{{ r.what }}, {{ r.lang }}</span>
-            </span>
-            <span class="icon" aria-hidden="true">arrow_outward</span>
-          </a>
+    <section class="act first" data-sheet="olive">
+      <h1 class="huge"><Lines :of="w.contribute.title" /></h1>
+      <p class="say">{{ w.contribute.text }}</p>
+      <ul>
+        <li v-for="([what, how, where], i) in w.contribute.ways" :key="what" :style="{ '--i': i }">
+          <a class="lit" :data-sheet="colours[i]" :href="links[where]" rel="noopener"><strong>{{ what }}</strong><span>{{ how }}</span><MaterialSymbol :icon="chevronRight" /></a>
         </li>
       </ul>
     </section>
-
-    <section class="wrap section split-2">
-      <div v-reveal>
-        <h2 class="h2">Run the client in a minute</h2>
-        <p class="t-body-l muted">You need Bun 1.3 or newer. The dev server connects to a QxChat server you choose; to run your own, see <NuxtLink to="/wiki/self-hosting" class="text-link">Run your own server</NuxtLink>.</p>
-      </div>
-      <CodeBlock v-reveal :code="start" label="Terminal" />
+    <section class="act code deep">
+      <h2 class="big"><Lines :of="w.contribute.where" /></h2>
+      <ul><li v-for="[name, what, where] in w.contribute.repos" :key="name"><a :href="links[where]" rel="noopener"><code>{{ name }}</code><span>{{ what }}</span></a></li></ul>
     </section>
-
-    <section class="wrap section">
-      <div v-reveal class="cta">
-        <Emoji code="1f44b" class="cta-emoji" />
-        <div>
-          <p class="t-headline-s">Not sure where to start?</p>
-          <p class="t-body-l muted">Say hi on Discord and tell us what you like doing. Security problems go to the <NuxtLink to="/security" class="text-link">security page</NuxtLink> instead.</p>
-        </div>
-        <MButton :href="links.discord" trailing="arrow_outward">Join the Discord</MButton>
-      </div>
+    <section class="act start deep" data-sheet="blue">
+      <div><h2 class="big"><Lines :of="w.contribute.start" /></h2><p class="say">{{ w.contribute.startText }}</p></div>
+      <pre tabindex="0"><code><span v-for="line in start" :key="line">{{ line }}{{ '\n' }}</span></code></pre>
+    </section>
+    <section class="act hello lit" data-sheet="olive">
+      <h2 class="big"><Lines :of="w.contribute.hello" /></h2>
+      <div><p class="say">{{ w.contribute.helloText }}</p><p class="do"><a class="go" :href="links.discord" rel="noopener">{{ w.contribute.go }}</a></p></div>
     </section>
   </div>
 </template>
 
 <style scoped>
-@layer components {
-  .ways { display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
-  .way { display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--s-2); padding: var(--s-6) var(--s-6) var(--s-4); border-radius: var(--r-2xl); background: var(--surface-container-low); }
-  .way-emoji { --emoji: var(--s-12); margin-bottom: var(--s-2); }
-  .way-btn { justify-self: start; margin-inline-start: calc(var(--s-3) * -1); margin-top: var(--s-2); }
-
-  .h2 { margin-bottom: var(--s-6); font-size: clamp(1.8rem, 3.5vw, 2.6rem); letter-spacing: -0.03em; line-height: 1.1; }
-  .repos { list-style: none; padding: 0; display: grid; gap: var(--s-2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
-  .repo { display: flex; align-items: center; gap: var(--s-4); padding: var(--s-4) var(--s-5); border-radius: var(--r-xl); background: var(--surface-container-low); color: var(--on-surface); transition: background-color var(--dur-effects) var(--ease-effects), border-radius var(--dur-spatial) var(--ease-spatial); }
-  .repo:hover { background: var(--surface-container-high); border-radius: var(--r-2xl); }
-  .repo-icon { width: var(--s-8); height: var(--s-8); flex: none; fill: currentColor; }
-  .repo-text { display: grid; flex: 1; min-width: 0; }
-  .repo > .icon { color: var(--on-surface-variant); }
-
-  .split-2 { display: grid; gap: var(--s-6); align-items: center; }
-  .split-2 .h2 { margin-bottom: var(--s-3); }
-  @media (min-width: 900px) { .split-2 { grid-template-columns: 1fr 1fr; } }
-
-  .cta { display: grid; gap: var(--s-5); align-items: center; padding: var(--s-8); border-radius: var(--r-2xl); background: var(--primary-container); color: var(--on-primary-container); }
-  .cta .muted { color: var(--on-primary-container); }
-  .cta .text-link { color: inherit; text-decoration: underline; }
-  .cta-emoji { --emoji: var(--s-16); }
-  @media (min-width: 900px) { .cta { grid-template-columns: auto 1fr auto; } }
+.first { padding: clamp(36px, 5vw, 96px) 0 0; }
+h1, .first .say { padding-inline: var(--gut); }
+.first .say { margin-top: 1.1em; }
+ul { margin: 0; padding: 0; list-style: none; }
+.first ul { margin-top: clamp(56px, 7vw, 140px); }
+/* A stair on its side: each step starts further in and lies on the ones before, which go on under it. */
+.first ul { overflow: clip; }
+.first li { position: relative; margin-left: calc(var(--i) * 8.4vw); }
+.first li a::after { position: absolute; top: 100%; right: 0; left: 0; height: 200vh; background: var(--_f); content: ""; pointer-events: none; }
+.first li:last-child a { padding-bottom: calc(clamp(26px, 3vw, 60px) + var(--over)); }
+.first a { display: grid; grid-template-columns: 1fr minmax(0, 22em) auto; gap: 8px 32px; align-items: center; padding: clamp(26px, 3vw, 60px) var(--gut); border-radius: var(--over) 0 0 0; text-decoration: none; }
+strong { font-size: clamp(2.6rem, 7vw, 8.8rem); font-weight: 720; line-height: .95; letter-spacing: -.042em; }
+.first a span { font-size: clamp(1.1rem, 1.5vw, 1.8rem); font-weight: 560; line-height: 1.35; }
+.first a :deep(svg) { width: clamp(32px, 3.6vw, 64px); height: auto; transition: translate var(--m-expressive-fast-spatial-duration) var(--m-expressive-fast-spatial); }
+.first a:hover :deep(svg) { translate: .5vw 0; }
+.first a:active { background: color-mix(in srgb, var(--_f) 90%, #000); }
+.first a:focus-visible { outline-offset: -16px; }
+.code { background: var(--c-surface); }
+.code ul { margin: clamp(32px, 4vw, 80px) calc(-1 * var(--gut)) 0; }
+.code a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 32px; padding: clamp(12px, 1.3vw, 26px) var(--gut); text-decoration: none; }
+.code a:hover { background: var(--c-surface-container-high); }
+.code a:active { background: var(--c-surface-container-highest); }
+.code a:focus-visible { outline-offset: -6px; }
+code { font-family: var(--mono); font-weight: 600; letter-spacing: -.045em; }
+.code code { font-size: clamp(2.3rem, 5.4vw, 6.8rem); line-height: 1.15; }
+.code a span { color: var(--c-on-surface-variant); font-size: clamp(1.1rem, 1.5vw, 1.8rem); font-weight: 560; }
+.start { display: grid; grid-template-columns: 5fr 7fr; gap: 40px 48px; align-items: center; padding-inline-end: 0; }
+.start .say { margin-top: 1em; }
+pre { overflow-x: auto; margin: 0; padding: clamp(28px, 3.4vw, 68px) clamp(24px, 3vw, 60px); border-radius: var(--over) 0 0 var(--over); background: var(--_strong); font-size: clamp(1.1rem, 1.85vw, 2.3rem); line-height: 1.75; }
+pre span { display: block; }
+.hello { display: grid; grid-template-columns: 7fr 5fr; gap: 32px 48px; align-items: end; }
+@media (width < 1100px) { .start, .hello { grid-template-columns: minmax(0, 1fr); } }
+@media (width < 760px) {
+  .first li { margin-left: calc(var(--i) * 22px); }
+  .first a { grid-template-columns: 1fr auto; }
+  .first a span { grid-column: 1; grid-row: 2; }
+  .first a :deep(svg) { grid-area: 1 / 2 / 3; }
 }
 </style>
