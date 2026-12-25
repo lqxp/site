@@ -1,6 +1,6 @@
 Il te faut une petite machine Linux, un nom de domaine et la version signée de la page web de QxChat. Tout tourne sur cette machine : une façade, un programme et une base de données.
 
-> Pendant l’alpha, l’archive signée et ses clés publiques se demandent sur [Discord](https://discord.wf/qxchat). Aucune version n’est encore en téléchargement libre.
+> Pendant l’alpha, le dépôt du serveur, l’archive signée et ses clés publiques se demandent sur [Discord](https://discord.wf/qxchat). Aucune version n’est encore en téléchargement libre.
 
 ## La machine {#machine}
 

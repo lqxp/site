@@ -8,7 +8,7 @@ Le serveur ne peut pas lire tes messages, tes fichiers ni tes appels. Il voit en
 | Ton fournisseur d’accès | que tu te connectes à ce serveur | le reste |
 | Quelqu’un qui copie la base de données | des blocs chiffrés et [ce tableau](/wiki/what-is-stored) | tes messages, ton mot de passe, ton identifiant en clair |
 | Un ami | ce que tu lui envoies, tes confirmations | ton adresse internet, tes autres discussions |
-| Qui tient ton appareil ouvert | tout ce que tu lis | |
+| Qui tient ton appareil ouvert | tout ce que tu lis | rien ne l’arrête |
 
 ## Qui parle à qui {#who-talks}
 

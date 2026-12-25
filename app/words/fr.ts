@@ -152,7 +152,7 @@ export default {
       'tokens': ['Des jetons contre les abus', 'Comment le serveur limite le spam sans relier un message à un compte.'],
       'public-log': ['Le journal public', 'Ce que le serveur doit montrer à tous, et qui le surveille.'],
       'what-is-stored': ['Ce que le serveur garde', 'Chaque chose conservée, et quand elle est effacée.'],
-      'check-the-code': ['Vérifier une version', 'Le code ouvert, les signatures, et comment comparer ce que tu utilises.'],
+      'check-the-code': ['Vérifier une version', 'Les signatures, le journal public, et comment comparer ce que tu utilises.'],
       'words': ['Les mots employés', 'Les termes de ce manuel, au même endroit.'],
     },
   },

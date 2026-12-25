@@ -1,6 +1,6 @@
 You need a small Linux machine, a domain name and the signed release of QxChat’s web page. Everything runs on that machine: a front, one program and one database.
 
-> During the alpha, ask for the signed archive and its public keys on [Discord](https://discord.wf/qxchat). No release can be downloaded freely yet.
+> During the alpha, ask for the server’s repository, the signed archive and its public keys on [Discord](https://discord.wf/qxchat). No release can be downloaded freely yet.
 
 ## The machine {#machine}
 

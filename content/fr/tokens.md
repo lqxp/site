@@ -1,4 +1,4 @@
-Chaque envoi coûte un jeton à usage unique. Le Guichet en donne un nombre limité à chaque compte, mais il les signe à l’aveugle : quand un jeton est dépensé, personne ne peut le rattacher au compte qui l’a reçu.
+Chaque envoi coûte un jeton à usage unique. Le Guichet en donne un nombre limité à chaque compte, mais il les signe à l’aveugle : quand un jeton est dépensé, rien en lui ne désigne le compte qui l’a reçu.
 
 ## Le problème {#problem}
 

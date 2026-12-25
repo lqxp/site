@@ -8,7 +8,7 @@ The server cannot read your messages, your files or your calls. It does see that
 | Your internet provider | that you connect to this server | the rest |
 | Somebody who copies the database | encrypted blocks and [this table](/wiki/what-is-stored) | your messages, your password, your login in clear |
 | A friend | what you send them, your receipts | your internet address, your other chats |
-| Whoever holds your open device | everything you read | |
+| Whoever holds your open device | everything you read | nothing stops them |
 
 ## Who talks to whom {#who-talks}
 

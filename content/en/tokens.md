@@ -1,4 +1,4 @@
-Each deposit costs a single-use token. The Guichet gives each account a limited number of them, but signs them blind: when a token is spent, nobody can link it to the account that received it.
+Each deposit costs a single-use token. The Guichet gives each account a limited number of them, but signs them blind: when a token is spent, nothing in it points to the account that received it.
 
 ## The problem {#problem}
 

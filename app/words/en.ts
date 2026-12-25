@@ -157,7 +157,7 @@ const en = {
       'tokens': ['Tokens against abuse', 'How the server limits spam without linking a message to an account.'],
       'public-log': ['The public log', 'What the server must show to everyone, and who watches it.'],
       'what-is-stored': ['What the server stores', 'Each thing kept, and when it is deleted.'],
-      'check-the-code': ['Check a release', 'Open source, signatures, and how to compare what you run.'],
+      'check-the-code': ['Check a release', 'Signatures, the public log, and how to compare what you run.'],
       'words': ['Words used', 'The terms of this handbook, in one place.'],
     } satisfies Record<HandbookId, [string, string]>,
   },
