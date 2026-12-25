@@ -51,5 +51,5 @@ nav:not(.ways) a:focus-visible { outline-offset: -4px; }
 .ways a:active { background: var(--_strong); }
 .ways a:focus-visible { outline-offset: -16px; }
 .ways span { display: block; color: var(--_quiet); font-size: 1.25rem; font-weight: 620; }
-strong { font-size: clamp(2.2rem, 5vw, 6.4rem); font-weight: 720; line-height: 1.02; letter-spacing: -.038em; text-wrap: balance; }
+strong { font-size: clamp(min(2.2rem, 11vw), 5vw, 6.4rem); font-weight: 720; line-height: 1.02; letter-spacing: -.038em; text-wrap: balance; }
 </style>

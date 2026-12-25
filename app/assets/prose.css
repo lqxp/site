@@ -3,7 +3,7 @@
 .prose > * { margin: 0 0 1.15em; }
 .prose > :last-child { margin-bottom: 0; }
 .prose :is(h2, h3) { scroll-margin-top: 28px; font-weight: 700; line-height: 1.15; letter-spacing: -.022em; text-wrap: balance; }
-.prose h2 { margin: 2.2em 0 .7em; font-size: clamp(1.7rem, 2.3vw, 2.15rem); }
+.prose h2 { margin: 2.2em 0 .7em; font-size: clamp(min(1.7rem, 13.6vw), 2.3vw, 2.15rem); }
 .prose > h2:first-child { margin-top: 0; }
 .prose h3 { margin: 1.8em 0 .5em; font-size: 1.35rem; }
 .prose strong { font-weight: 680; }
@@ -27,7 +27,7 @@
 .prose .table { overflow-x: auto; border-radius: 24px; background: var(--c-surface-container); }
 .prose table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.5; }
 .prose :is(th, td) { min-width: 9rem; padding: 14px 20px; text-align: start; vertical-align: top; }
-.prose code.short { white-space: nowrap; }
+.prose code.short { display: inline-block; max-width: 100%; padding-block: 0; }
 .prose thead:not(:has(th:not(:empty))) { display: none; }
 /* Alone in its cell, a link is as tall as the cell. */
 .prose td a { padding-block: 13px; }

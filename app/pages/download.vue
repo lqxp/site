@@ -36,12 +36,12 @@ ol { position: relative; margin: calc(-1 * var(--over)) 0 0; padding: 0; list-st
 ol li { position: relative; display: grid; grid-template-columns: 5fr 7fr; gap: 0 48px; align-items: center; margin-bottom: calc(-1 * var(--over)); padding: 0 var(--gut) var(--over); overflow: clip; border-radius: var(--over) var(--over) 0 0; }
 li[data-sheet="ink"] { color: var(--sheet-on-ink); }
 /* The figure stands on the next surface, which covers its foot. */
-.number { align-self: end; font-size: clamp(11rem, 29vw, 34rem); font-weight: 720; line-height: .74; letter-spacing: -.06em; margin-bottom: -.07em; padding-top: .12em; }
-ol h2 { font-size: clamp(2.3rem, 5vw, 6.4rem); font-weight: 720; line-height: 1; letter-spacing: -.038em; text-wrap: balance; }
+.number { align-self: end; font-size: clamp(min(11rem, 55vw), 29vw, 34rem); font-weight: 720; line-height: .74; letter-spacing: -.06em; margin-bottom: -.07em; padding-top: .12em; }
+ol h2 { font-size: clamp(min(2.3rem, 11.5vw), 5vw, 6.4rem); font-weight: 720; line-height: 1; letter-spacing: -.038em; text-wrap: balance; }
 ol .say { margin-top: .7em; }
 .where { margin-top: 0; background: var(--c-surface); }
 .where ul { display: flex; flex-wrap: wrap; gap: clamp(8px, .9vw, 16px); margin: clamp(40px, 5vw, 96px) 0; padding: 0; list-style: none; }
-.where li { flex: 1 1 40%; padding: clamp(18px, 2.6vw, 52px) clamp(24px, 3.4vw, 68px); border-radius: clamp(28px, 3vw, 56px); font-size: clamp(2.4rem, 6vw, 7.6rem); font-weight: 720; line-height: 1; letter-spacing: -.04em; text-align: center; }
+.where li { flex: 1 1 40%; padding: clamp(18px, 2.6vw, 52px) clamp(24px, 3.4vw, 68px); border-radius: clamp(28px, 3vw, 56px); font-size: clamp(min(2.4rem, 12vw), 6vw, 7.6rem); font-weight: 720; line-height: 1; letter-spacing: -.04em; text-align: center; }
 @media (width < 1000px) { .first { grid-template-columns: 1fr; } }
 @media (width < 760px) {
   ol li { grid-template-columns: minmax(0, 1fr) auto; gap: 16px; padding-top: 36px; }

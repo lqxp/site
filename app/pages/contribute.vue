@@ -2,16 +2,16 @@
 import MaterialSymbol from '~/qx/ui/icons/MaterialSymbol.vue'
 import { chevronRight } from '~/qx/ui/icons/symbols'
 
-definePageMeta({ sheet: 'olive' })
+definePageMeta({ sheet: 'brick' })
 const { w } = useWords()
 usePage(() => w.value.contribute.page[0]!, () => w.value.contribute.page[1]!)
-const colours = ['green', 'blue', 'red', 'gold']
+const colours = ['gold', 'green', 'blue', 'red']
 const start = ['git clone https://github.com/lqxp/client', 'cd client', 'bun install', 'bun run dev']
 </script>
 
 <template>
   <div>
-    <section class="act first" data-sheet="olive">
+    <section class="act first" data-sheet="brick">
       <h1 class="huge"><Lines :of="w.contribute.title" /></h1>
       <p class="say">{{ w.contribute.text }}</p>
       <ul>
@@ -28,7 +28,7 @@ const start = ['git clone https://github.com/lqxp/client', 'cd client', 'bun ins
       <div><h2 class="big"><Lines :of="w.contribute.start" /></h2><p class="say">{{ w.contribute.startText }}</p></div>
       <pre tabindex="0"><code><span v-for="line in start" :key="line">{{ line }}{{ '\n' }}</span></code></pre>
     </section>
-    <section class="act hello lit" data-sheet="olive">
+    <section class="act hello lit" data-sheet="brick">
       <h2 class="big"><Lines :of="w.contribute.hello" /></h2>
       <div><p class="say">{{ w.contribute.helloText }}</p><p class="do"><a class="go" :href="links.discord" rel="noopener">{{ w.contribute.go }}</a></p></div>
     </section>
@@ -47,7 +47,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .first li a::after { position: absolute; top: 100%; right: 0; left: 0; height: 200vh; background: var(--_f); content: ""; pointer-events: none; }
 .first li:last-child a { padding-bottom: calc(clamp(26px, 3vw, 60px) + var(--over)); }
 .first a { display: grid; grid-template-columns: 1fr minmax(0, 22em) auto; gap: 8px 32px; align-items: center; padding: clamp(26px, 3vw, 60px) var(--gut); border-radius: var(--over) 0 0 0; text-decoration: none; }
-strong { font-size: clamp(2.6rem, 7vw, 8.8rem); font-weight: 720; line-height: .95; letter-spacing: -.042em; }
+strong { font-size: clamp(min(2.6rem, 13vw), 7vw, 8.8rem); font-weight: 720; line-height: .95; letter-spacing: -.042em; }
 .first a span { font-size: clamp(1.1rem, 1.5vw, 1.8rem); font-weight: 560; line-height: 1.35; }
 .first a :deep(svg) { width: clamp(32px, 3.6vw, 64px); height: auto; transition: translate var(--m-expressive-fast-spatial-duration) var(--m-expressive-fast-spatial); }
 .first a:hover :deep(svg) { translate: .5vw 0; }
@@ -60,7 +60,7 @@ strong { font-size: clamp(2.6rem, 7vw, 8.8rem); font-weight: 720; line-height: .
 .code a:active { background: var(--c-surface-container-highest); }
 .code a:focus-visible { outline-offset: -6px; }
 code { font-family: var(--mono); font-weight: 600; letter-spacing: -.045em; }
-.code code { font-size: clamp(2.3rem, 5.4vw, 6.8rem); line-height: 1.15; }
+.code code { font-size: clamp(min(2.3rem, 11.5vw), 5.4vw, 6.8rem); line-height: 1.15; }
 .code a span { color: var(--c-on-surface-variant); font-size: clamp(1.1rem, 1.5vw, 1.8rem); font-weight: 560; }
 .start { display: grid; grid-template-columns: 5fr 7fr; gap: 40px 48px; align-items: center; padding-inline-end: 0; }
 .start .say { margin-top: 1em; }
@@ -70,7 +70,7 @@ pre span { display: block; }
 @media (width < 1100px) { .start, .hello { grid-template-columns: minmax(0, 1fr); } }
 @media (width < 760px) {
   .first li { margin-left: calc(var(--i) * 22px); }
-  .first a { grid-template-columns: 1fr auto; }
+  .first a { grid-template-columns: minmax(0, 1fr) auto; }
   .first a span { grid-column: 1; grid-row: 2; }
   .first a :deep(svg) { grid-area: 1 / 2 / 3; }
 }

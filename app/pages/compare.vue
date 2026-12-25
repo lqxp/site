@@ -34,7 +34,7 @@ h1, .say { padding-inline: var(--gut); }
 .say + article { margin-top: clamp(48px, 6.4vw, 128px); }
 article { display: grid; grid-template-columns: 5fr 7fr; gap: 16px 48px; padding: clamp(28px, 3.2vw, 64px) var(--gut); background: var(--_strong); }
 article:nth-of-type(even) { background: var(--_soft); }
-h2 { font-size: clamp(2.7rem, 6.4vw, 8rem); font-weight: 720; line-height: .95; letter-spacing: -.042em; }
+h2 { font-size: clamp(min(2.7rem, 13.5vw), 6.4vw, 8rem); font-weight: 720; line-height: .95; letter-spacing: -.042em; }
 ul { display: grid; align-content: center; margin: 0; padding: 0; list-style: none; }
 li a { display: block; padding: 11px 0; font-size: clamp(1.2rem, 1.7vw, 2rem); font-weight: 560; line-height: 1.35; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-decoration-thickness: 2px; text-underline-offset: .22em; }
 li a:hover, .note a:hover { text-decoration-color: currentColor; }

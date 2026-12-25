@@ -44,7 +44,7 @@ details { background: var(--_strong); }
 details:nth-child(even) { background: var(--_soft); }
 summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(18px, 2vw, 40px) var(--gut); cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
-summary h2 { font-size: clamp(2rem, 5.2vw, 6.6rem); font-weight: 700; line-height: 1.08; letter-spacing: -.035em; }
+summary h2 { font-size: clamp(min(2rem, 10vw), 5.2vw, 6.6rem); font-weight: 700; line-height: 1.08; letter-spacing: -.035em; }
 summary :deep(svg) { flex: none; width: clamp(36px, 4.2vw, 80px); height: auto; transition: rotate var(--m-expressive-fast-spatial-duration) var(--m-expressive-fast-spatial); }
 details[open] summary :deep(svg) { rotate: 45deg; }
 summary:hover { background: color-mix(in srgb, var(--_ink) 8%, transparent); }
@@ -54,7 +54,7 @@ details .say { padding: 0 var(--gut) clamp(28px, 3.2vw, 60px); }
 .open { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 48px clamp(48px, 6vw, 120px); align-items: start; }
 .open h2 { position: sticky; top: 48px; }
 dl { display: grid; gap: clamp(28px, 3.4vw, 64px); margin: 0; }
-dt { font-size: clamp(1.7rem, 3vw, 3.8rem); font-weight: 700; line-height: 1.1; letter-spacing: -.03em; }
+dt { font-size: clamp(min(1.7rem, 13.6vw), 3vw, 3.8rem); font-weight: 700; line-height: 1.1; letter-spacing: -.03em; }
 dd { max-width: 27em; margin: .4em 0 0; font-size: clamp(1.15rem, 1.5vw, 1.7rem); font-weight: 520; line-height: 1.4; }
 .ink { color: var(--sheet-on-ink); }
 .after { margin-top: 1em; }

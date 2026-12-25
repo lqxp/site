@@ -50,7 +50,7 @@ input::-webkit-search-cancel-button { display: none; }
 article { display: grid; grid-template-columns: 7fr 5fr; gap: 24px 48px; align-items: start; padding: clamp(36px, 4vw, 80px) var(--gut); background: var(--_strong); }
 article:nth-of-type(even) { background: var(--_soft); }
 [hidden] { display: none !important; }
-h2 { font-size: clamp(2.5rem, 6vw, 7.6rem); font-weight: 720; line-height: .98; letter-spacing: -.04em; text-wrap: balance; }
+h2 { font-size: clamp(min(2.5rem, 12.5vw), 6vw, 7.6rem); font-weight: 720; line-height: .98; letter-spacing: -.04em; text-wrap: balance; }
 h2 + p { max-width: 24em; margin-top: 1em; font-size: clamp(1.2rem, 1.6vw, 1.9rem); font-weight: 520; line-height: 1.36; }
 ul { margin: 0 -16px; padding: 0; list-style: none; }
 ul ul { margin: 0 0 0 20px; }

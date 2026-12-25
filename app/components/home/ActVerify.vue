@@ -23,7 +23,7 @@ const words = ['harbor', 'violin', 'copper', 'walnut', 'velvet', 'lunar', 'ribbo
 .top h2 { max-width: 8em; }
 .seal.avatar { clip-path: var(--polygon-seal); --_size: clamp(120px, 17vw, 330px); --_type: clamp(2.6rem, 6vw, 7rem); --_bg: var(--sheet-ink); --_fg: var(--_f); letter-spacing: -.04em; }
 ol { display: grid; --q: calc((100% - 2 * var(--gut)) / 4); grid-template-columns: calc(var(--q) + var(--gut)) var(--q) var(--q) calc(var(--q) + var(--gut)); margin: clamp(40px, 5.6vw, 112px) 0 clamp(32px, 3.6vw, 72px); padding: 0; list-style: none; }
-li { padding: clamp(14px, 2.2vw, 44px) 0 clamp(16px, 2.5vw, 50px); background: var(--_strong); font-size: clamp(2rem, 5.5vw, 7rem); font-weight: 700; line-height: 1.1; letter-spacing: -.035em; }
+li { padding: clamp(14px, 2.2vw, 44px) 0 clamp(16px, 2.5vw, 50px); background: var(--_strong); font-size: clamp(min(2rem, 10vw), 5.5vw, 7rem); font-weight: 700; line-height: 1.1; letter-spacing: -.035em; }
 li:nth-child(4n + 1) { padding-inline-start: var(--gut); }
 li:nth-child(n + 5) { background: var(--_soft); }
 .say { padding-inline: var(--gut); max-width: 34em; }

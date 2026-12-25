@@ -28,17 +28,18 @@ body { margin: 0; overflow-x: clip; font-size: 1.125rem; line-height: 1.5; font-
 ::selection { background: var(--sheet-ink); color: var(--sheet-on-ink); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.huge { font-size: clamp(3.4rem, 10.2vw, 13rem); font-weight: 720; line-height: .92; letter-spacing: -.045em; text-wrap: balance; }
-.big { font-size: clamp(2.9rem, 7.6vw, 9.5rem); font-weight: 720; line-height: .95; letter-spacing: -.04em; text-wrap: balance; }
+.huge { font-size: clamp(min(3.4rem, 17vw), 10.2vw, 13rem); font-weight: 720; line-height: .92; letter-spacing: -.045em; text-wrap: balance; }
+.big { font-size: clamp(min(2.9rem, 14.5vw), 7.6vw, 9.5rem); font-weight: 720; line-height: .95; letter-spacing: -.04em; text-wrap: balance; }
 .say { font-size: clamp(1.25rem, 1.8vw, 2.1rem); font-weight: 520; line-height: 1.36; text-wrap: pretty; max-width: 27em; }
 
+/* With the text at 200 % on a phone, a title takes the width it has and no more: the min() of every large size. */
 /* The pile: each act lies on the one before, which waits underneath while it is covered. */
 .act { position: relative; margin-top: calc(-1 * var(--over)); border-radius: var(--over) var(--over) 0 0; padding: clamp(64px, 8.4vw, 168px) var(--gut) calc(clamp(64px, 8.4vw, 168px) + var(--over)); }
 .act:first-child { margin-top: 0; border-radius: 0; }
 
 .do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 28px; font-weight: 620; }
 .also { display: inline-flex; align-items: center; min-height: 48px; text-underline-offset: .22em; }
-.go { display: inline-flex; align-items: center; justify-content: center; min-height: 64px; padding: 10px 34px; border-radius: 40px; background: var(--sheet-ink); color: var(--_f); font-size: 1.2rem; font-weight: 700; text-decoration: none; white-space: nowrap; transition: scale var(--m-expressive-fast-spatial-duration) var(--m-expressive-fast-spatial); }
+.go { display: inline-flex; align-items: center; justify-content: center; min-height: 64px; padding: 10px 34px; border-radius: 40px; background: var(--sheet-ink); color: var(--_f); font-size: 1.2rem; font-weight: 700; text-align: center; text-decoration: none; transition: scale var(--m-expressive-fast-spatial-duration) var(--m-expressive-fast-spatial); }
 .go:hover { background: color-mix(in srgb, var(--sheet-ink) 88%, var(--_f)); }
 .go:active { scale: .96; }
 .go:focus-visible { outline-color: var(--sheet-ink); }

@@ -24,7 +24,7 @@ const tint = computed(() => { const scene = sceneOf(String(route.params.id)); re
 </template>
 
 <style scoped>
-.nav { position: relative; z-index: 1; display: flex; align-items: center; gap: 4px; padding: clamp(14px, 1.9vw, 32px) calc(var(--gut) - 16px) 0 var(--gut); font-size: 1.0625rem; font-weight: 620; }
+.nav { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: clamp(14px, 1.9vw, 32px) calc(var(--gut) - 16px) 0 var(--gut); font-size: 1.0625rem; font-weight: 620; }
 nav { display: flex; margin-left: auto; }
 a { display: inline-flex; align-items: center; min-height: 48px; padding-inline: 16px; border-radius: 24px; text-decoration: none; }
 a:not(.mark):hover, .theme:hover { background: var(--_strong); }

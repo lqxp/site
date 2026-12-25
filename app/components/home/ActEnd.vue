@@ -21,9 +21,9 @@ const ways = computed(() => [
 .end { z-index: 6; display: grid; grid-template: repeat(3, 1fr) / 5fr 7fr; min-height: max(48vw, 560px); padding: 0 0 var(--over); overflow: clip; }
 .who { grid-area: 1 / 1 / 4; display: grid; align-content: center; justify-items: center; padding: 40px 24px; text-align: center; }
 .who img { width: clamp(150px, 19vw, 360px); height: auto; }
-h2 { margin-top: .3em; font-size: clamp(2.6rem, 5vw, 6.4rem); font-weight: 720; line-height: 1; letter-spacing: -.035em; }
+h2 { margin-top: .3em; font-size: clamp(min(2.6rem, 13vw), 5vw, 6.4rem); font-weight: 720; line-height: 1; letter-spacing: -.035em; }
 .say { margin-top: .7em; }
-.way { display: flex; grid-column: 2; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: calc(-1 * var(--over)); padding: 0 var(--gut) var(--over) 3.6vw; border-radius: var(--over) 0 0 0; font-size: clamp(2rem, 4.6vw, 6rem); font-weight: 720; line-height: 1; letter-spacing: -.035em; text-decoration: none; }
+.way { display: flex; grid-column: 2; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: calc(-1 * var(--over)); padding: 0 var(--gut) var(--over) 3.6vw; border-radius: var(--over) 0 0 0; font-size: clamp(min(2rem, 10vw), 4.6vw, 6rem); font-weight: 720; line-height: 1; letter-spacing: -.035em; text-decoration: none; }
 .way[data-sheet="ink"] { color: var(--sheet-on-ink); }
 .way :deep(svg) { flex: none; width: 1em; height: 1em; transition: translate var(--m-expressive-fast-spatial-duration) var(--m-expressive-fast-spatial); }
 .way:hover :deep(svg) { translate: .18em 0; }

@@ -43,7 +43,7 @@ useHead({ script: [{ src: `/scenes/${props.name}.js`, type: 'module', defer: tru
 [data-tone="soft"] { background: var(--_soft); }
 [data-tone="strong"] { background: var(--_s); }
 
-.moment h2 { font-size: clamp(2.6rem, 5.6vw, 7.5rem); font-weight: 720; line-height: .95; letter-spacing: -.04em; text-wrap: balance; }
+.moment h2 { font-size: clamp(min(2.6rem, 13vw), 5.6vw, 7.5rem); font-weight: 720; line-height: .95; letter-spacing: -.04em; text-wrap: balance; }
 .moment p { max-width: 25em; font-size: clamp(1.125rem, 1.55vw, 1.9rem); font-weight: 520; line-height: 1.4; text-wrap: pretty; overflow-wrap: anywhere; }
 .moment .alt { color: color-mix(in srgb, var(--sheet-ink) 90%, var(--_f)); font-size: 1.125rem; }
 .skip-text { display: inline-flex; align-items: center; align-self: start; min-height: 48px; font-size: 1.125rem; font-weight: 650; text-underline-offset: .22em; }
@@ -59,7 +59,7 @@ useHead({ script: [{ src: `/scenes/${props.name}.js`, type: 'module', defer: tru
 .js .moment .view { position: relative; display: block; grid-area: 1 / 2 / span 9; width: 100%; max-width: 560px; aspect-ratio: 39 / 50; margin-inline: auto; overflow: clip; }
 .moment .art > .panel { position: absolute; inset: 10px; border-radius: 26px; background: var(--s-surface); }
 .art, .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-@media (width < 760px) { .moment h2 { font-size: clamp(1.9rem, 10.2vw, 2.9rem); } .moment { display: flex; flex-direction: column; } .js .moment .view { order: 5; } }
+@media (width < 760px) { .moment h2 { font-size: clamp(min(1.9rem, 15.2vw), 10.2vw, 2.9rem); } .moment { display: flex; flex-direction: column; } .js .moment .view { order: 5; } }
 
 /* The pile that moves. Everything lies in one cell; each sheet waits lower, and stays once it has landed. */
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -108,7 +108,7 @@ useHead({ script: [{ src: `/scenes/${props.name}.js`, type: 'module', defer: tru
 
 .plate { color: var(--sheet-ink); }
 .plate > span { position: absolute; inset: clamp(8px, .9vw, 18px) auto auto clamp(10px, 1.3vw, 24px); }
-.plate b { display: block; margin-bottom: 2px; font-size: clamp(1.75rem, 3.9vw, 5rem); line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.plate b { display: block; margin-bottom: 2px; font-size: clamp(min(1.75rem, 14vw), 3.9vw, 5rem); line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
 .moment .plate b { font-size: 1.75rem; }
 .plate.flat > span { top: 0; } .plate.flat b { display: inline; font-size: 1em; letter-spacing: 0; }
 .shelf { right: 0; }
