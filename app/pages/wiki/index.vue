@@ -1,71 +1,54 @@
 <script setup lang="ts">
-useSeoMeta({
-  title: 'Handbook',
-  description: 'How QxChat works: accounts, rooms, encryption, QXP-PHANTOM friends, device sync, anti-abuse, and how to run your own server.',
-  ogTitle: 'The QxChat handbook',
-  ogUrl: 'https://getqxchat.com/wiki',
-})
-useHead({ link: [{ rel: 'canonical', href: 'https://getqxchat.com/wiki' }] })
+import MaterialSymbol from '~/qx/ui/icons/MaterialSymbol.vue'
+import { search } from '~/qx/ui/icons/symbols'
 
-onMounted(() => {
-  const id = location.hash.slice(1)
-  if (handbookPage(id))
-    navigateTo(`/wiki/${id}`, { replace: true })
-})
+definePageMeta({ sheet: 'blue' })
+const { lang, w, to } = useWords()
+usePage(() => w.value.handbook.page[0]!, () => w.value.handbook.page[1]!)
+const pages = computed(() => handbook.map(id => ({ id, words: w.value.handbook.pages[id], text: readDocument(id, lang.value) })))
 </script>
 
 <template>
-  <HandbookShell>
-    <header class="head">
-      <Emoji code="1f913" class="head-emoji enter-pop" />
-      <h1 class="title enter-rise">Handbook</h1>
-      <p class="lead enter-rise" style="--i: 1">
-        How QxChat works, written down for people who want to check. Start with the first two pages;
-        the rest is the protocol reference, byte for byte.
-      </p>
-    </header>
-
-    <section v-for="g in handbookGroups" :key="g.title" class="group">
-      <h2 v-reveal class="t-title-l">{{ g.title }}</h2>
-      <div class="cards" :class="{ big: g.title === 'Start here' }">
-        <NuxtLink v-for="(p, i) in g.pages" :key="p.id" v-reveal="i" :to="`/wiki/${p.id}`" class="card state">
-          <Emoji :code="p.emoji" class="em" />
-          <h3 class="t-title-l">{{ p.title }}</h3>
-          <p class="t-body-m muted">{{ p.summary }}</p>
-          <span class="go icon" aria-hidden="true">arrow_forward</span>
-        </NuxtLink>
-      </div>
+  <div>
+    <section class="act" data-sheet="blue">
+      <h1 class="huge">{{ w.handbook.page[0] }}</h1>
+      <p class="say">{{ w.handbook.text }}</p>
+      <!-- The words to search are on this page: nothing is asked of the server. -->
+      <label class="field"><MaterialSymbol :icon="search" /><input type="search" autocomplete="off" spellcheck="false" :aria-label="w.handbook.search" :placeholder="w.handbook.search" data-search></label>
+      <p class="none say" role="status" data-none hidden>{{ w.handbook.none }}</p>
+      <article v-for="page in pages" :key="page.id" data-page>
+        <div><h2><NuxtLink :to="to(`/wiki/${page.id}`)">{{ page.words[0] }}</NuxtLink></h2><p>{{ page.words[1] }}</p></div>
+        <ul :lang="page.text.lang"><li v-for="s in page.text.sections" :key="s.id" :data-text="`${page.words[0]} ${s.title} ${s.text}`"><a :href="to(`/wiki/${page.id}`) + `#${s.id}`">{{ s.title }}<small /></a></li></ul>
+      </article>
     </section>
-  </HandbookShell>
+  </div>
 </template>
 
 <style scoped>
-@layer components {
-  .head { display: grid; gap: var(--s-4); margin-bottom: var(--s-12); max-width: var(--z-measure); }
-  .title { font-size: clamp(3rem, 8vw, 5rem); line-height: 0.95; letter-spacing: -0.045em; }
-  .lead { font-size: 1.2rem; line-height: 1.55; color: var(--on-surface-variant); }
-  .group { margin-bottom: var(--s-12); }
-  .group > h2 { margin-bottom: var(--s-4); }
-  .cards { display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
-  .cards.big { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
-  .card {
-    position: relative;
-    display: grid;
-    gap: var(--s-2);
-    align-content: start;
-    padding: var(--s-6) var(--s-6) var(--s-12);
-    border-radius: var(--r-xl);
-    background: var(--surface-container-low);
-    transition: background-color var(--dur-effects) var(--ease-effects);
-  }
-  .big .card { background: var(--primary-container); color: var(--on-primary-container); }
-  .big .card .muted { color: inherit; }
-  .card:hover { background: var(--surface-container); }
-  .big .card:hover { background: color-mix(in srgb, var(--primary-container) 88%, var(--on-primary-container)); }
-  .em { --emoji: var(--s-12); margin-bottom: var(--s-2); }
-  .head-emoji { --emoji: var(--s-16); }
-  .go { position: absolute; right: var(--s-5); bottom: var(--s-5); color: var(--primary); transition: translate var(--dur-spatial-fast) var(--ease-spatial-fast); }
-  .big .go { color: inherit; }
-  .card:hover .go { translate: var(--s-1) 0; --fill: 1; }
-}
+.act { padding: clamp(36px, 5vw, 96px) 0 calc(var(--over) + 40px); }
+h1, .say { padding-inline: var(--gut); }
+.say { margin-top: .8em; }
+.field { display: flex; align-items: center; gap: 18px; margin: clamp(32px, 3.6vw, 72px) var(--gut) clamp(48px, 5vw, 96px); padding-inline: clamp(20px, 2.2vw, 40px); border-radius: 48px; background: var(--sheet-ink); color: var(--sheet-on-ink); }
+.field:focus-within { outline: 4px solid var(--sheet-ink); outline-offset: 4px; }
+.field :deep(svg) { flex: none; width: 32px; height: 32px; }
+input { width: 100%; min-width: 0; height: clamp(68px, 6vw, 96px); padding: 0; border: 0; outline: 0; background: none; color: inherit; font: 560 clamp(1.25rem, 2vw, 2rem) var(--font); }
+input::placeholder { color: inherit; opacity: .68; }
+input::-webkit-search-cancel-button { display: none; }
+:root:not(.js) .field { display: none; }
+:root:not(.js) .say { margin-bottom: 2em; }
+.none { margin: 0 0 2em; }
+article { display: grid; grid-template-columns: 7fr 5fr; gap: 24px 48px; align-items: start; padding: clamp(36px, 4vw, 80px) var(--gut); background: var(--_strong); }
+article:nth-of-type(even) { background: var(--_soft); }
+[hidden] { display: none !important; }
+h2 { font-size: clamp(2.5rem, 6vw, 7.6rem); font-weight: 720; line-height: .98; letter-spacing: -.04em; text-wrap: balance; }
+h2 a { text-decoration: none; }
+h2 a:hover { text-decoration: underline; text-decoration-thickness: 5px; text-underline-offset: .12em; }
+h2 + p { max-width: 24em; margin-top: 1em; font-size: clamp(1.2rem, 1.6vw, 1.9rem); font-weight: 520; line-height: 1.36; }
+ul { margin: 0 -16px; padding: 0; list-style: none; }
+li a { display: block; padding: 11px 16px; border-radius: 24px; font-size: 1.1875rem; font-weight: 620; line-height: 1.4; text-decoration: none; }
+li a:hover { background: color-mix(in srgb, var(--_ink) 10%, transparent); }
+li a:active { background: color-mix(in srgb, var(--_ink) 16%, transparent); }
+small { display: block; color: var(--_quiet); font-size: 1rem; font-weight: 500; }
+small:empty { display: none; }
+@media (width < 1000px) { article { grid-template-columns: 1fr; } }
 </style>

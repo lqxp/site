@@ -1,97 +1,49 @@
 <script setup lang="ts">
+definePageMeta({ sheet: 'blue' })
+const { w, to } = useWords()
 const route = useRoute()
-const page = handbookPage(route.params.id)
-if (!page)
-  throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
-
-const { data } = await useFetch(`/api/handbook/${page.id}`)
-const { prev, next } = handbookNeighbours(page.id)
-
-const url = `https://getqxchat.com/wiki/${page.id}`
-
-useSeoMeta({
-  title: page.title,
-  description: page.summary,
-  ogTitle: `${page.title} · QxChat handbook`,
-  ogDescription: page.summary,
-  ogType: 'article',
-  ogUrl: url,
-})
-useHead({ link: [{ rel: 'canonical', href: url }] })
-
-const body = ref<HTMLElement>()
-onMounted(() => {
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (e.isIntersecting) {
-        e.target.classList.add('in')
-        io.unobserve(e.target)
-      }
-    }
-  }, { threshold: 0.25 })
-  body.value?.querySelectorAll('.dg').forEach(d => io.observe(d))
-  onBeforeUnmount(() => io.disconnect())
-})
-useSchemaOrg([
-  { '@type': 'TechArticle', 'headline': page.title, 'description': page.summary, 'url': url, 'inLanguage': 'en', 'publisher': { '@id': 'https://getqxchat.com/#organization' } },
-  {
-    '@type': 'BreadcrumbList',
-    'itemListElement': [
-      { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://getqxchat.com/' },
-      { '@type': 'ListItem', 'position': 2, 'name': 'Handbook', 'item': 'https://getqxchat.com/wiki' },
-      { '@type': 'ListItem', 'position': 3, 'name': page.title, 'item': url },
-    ],
-  },
-])
+const at = handbook.findIndex(id => id === route.params.id)
+if (at < 0)
+  throw createError({ statusCode: 404, fatal: true })
+const id = handbook[at]!
+const [title, lead] = w.value.handbook.pages[id] as [string, string]
+usePage(() => title, () => lead)
+const ways = [[handbook[at - 1], w.value.handbook.previous], [handbook[at + 1], w.value.handbook.next]] as const
 </script>
 
 <template>
-  <HandbookShell :current="page!.id" :toc="data?.toc" :prev="prev" :next="next">
-    <article>
-      <header class="head">
-        <span class="glow" aria-hidden="true"><i /><i /></span>
-        <NuxtLink to="/wiki" class="crumb t-label-l"><span class="icon" aria-hidden="true">arrow_back</span>{{ page!.group }}</NuxtLink>
-        <div class="title-row enter-rise">
-          <Emoji :code="page!.emoji" class="pi" />
-          <h1 class="title">{{ page!.title }}</h1>
-        </div>
-        <p class="lead enter-rise" style="--i: 1">{{ page!.summary }}</p>
-        <ul class="facts enter-rise" style="--i: 2">
-          <li><span class="icon" aria-hidden="true">schedule</span>{{ data?.minutes ?? 1 }} min read</li>
-          <li v-if="data?.toc?.length"><span class="icon" aria-hidden="true">menu_book</span>{{ data.toc.filter(t => t.depth === 2).length }} sections</li>
-        </ul>
-      </header>
-      <div ref="body" class="prose enter-rise" style="--i: 2" v-html="data?.html" />
-    </article>
-  </HandbookShell>
+  <div>
+    <DocumentPage :id="id" sheet="blue" :title="title" :lead="lead">
+      <template #aside>
+        <nav :aria-label="w.handbook.page[0]">
+          <h2><NuxtLink :to="to('/wiki')">{{ w.handbook.page[0] }}</NuxtLink></h2>
+          <ul><li v-for="page in handbook" :key="page"><NuxtLink :to="to(`/wiki/${page}`)">{{ w.handbook.pages[page][0] }}</NuxtLink></li></ul>
+        </nav>
+      </template>
+      <template #after>
+        <nav class="ways" :aria-label="`${w.handbook.previous}, ${w.handbook.next}`">
+          <template v-for="[page, label] in ways" :key="label"><NuxtLink v-if="page" :to="to(`/wiki/${page}`)"><span>{{ label }}</span><strong>{{ w.handbook.pages[page][0] }}</strong></NuxtLink></template>
+        </nav>
+      </template>
+    </DocumentPage>
+  </div>
 </template>
 
 <style scoped>
-@layer components {
-  .head {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    gap: var(--s-4);
-    margin-bottom: var(--s-12);
-    padding: var(--s-8);
-    border-radius: var(--r-2xl);
-    overflow: hidden;
-    background: color-mix(in srgb, var(--surface-container-low) 75%, transparent);
-  }
-  .glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-  .glow i { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, var(--c), transparent); opacity: 0.7; }
-  .glow i:nth-child(1) { width: 60%; height: 120%; left: -15%; top: -40%; --c: var(--primary-container); }
-  .glow i:nth-child(2) { width: 45%; height: 90%; right: -10%; bottom: -50%; --c: var(--tertiary-container); }
-  .title-row { display: flex; align-items: center; gap: var(--s-4); }
-  .pi { --emoji: var(--s-16); flex: none; }
-  .facts { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
-  .facts li { display: inline-flex; align-items: center; gap: var(--s-1); padding: var(--s-1) var(--s-3); border-radius: var(--r-full); background: color-mix(in srgb, var(--surface) 70%, transparent); color: var(--on-surface-variant); font-size: 0.875rem; }
-  .facts .icon { font-size: var(--s-4); }
-  .crumb { display: inline-flex; align-items: center; gap: var(--s-1); width: fit-content; padding: var(--s-1) var(--s-3) var(--s-1) var(--s-2); border-radius: var(--r-full); background: var(--surface-container-high); color: var(--on-surface-variant); transition: background-color var(--dur-effects) var(--ease-effects); }
-  .crumb:hover { background: var(--secondary-container); color: var(--on-secondary-container); }
-  .crumb .icon { font-size: var(--z-icon-sm); }
-  .title { font-size: clamp(2.4rem, 5.5vw, 3.8rem); line-height: 1.02; letter-spacing: -0.04em; }
-  .lead { max-width: var(--z-measure); font-size: 1.2rem; line-height: 1.55; color: var(--on-surface-variant); }
-}
+nav h2 { margin: 0; font-size: 1rem; }
+nav h2 a, li a { display: flex; align-items: center; min-height: 44px; padding: 6px 14px; border-radius: 22px; text-decoration: none; }
+nav h2 a { font-weight: 700; }
+ul { margin: 0 0 24px; padding: 0; list-style: none; }
+li a { font-weight: 540; }
+nav:not(.ways) a:hover { background: var(--c-surface-container-high); }
+a[aria-current="page"] { background: var(--c-surface-container-high); font-weight: 680; }
+nav:not(.ways) a:focus-visible { outline-offset: -4px; }
+.ways { display: flex; flex-wrap: wrap; }
+.ways a { flex: 1 1 24rem; padding: clamp(36px, 4vw, 80px) var(--gut); text-decoration: none; }
+.ways a + a { text-align: end; }
+.ways a:hover { background: var(--_soft); }
+.ways a:active { background: var(--_strong); }
+.ways a:focus-visible { outline-offset: -16px; }
+.ways span { display: block; color: var(--_quiet); font-size: 1.25rem; font-weight: 620; }
+strong { font-size: clamp(2.2rem, 5vw, 6.4rem); font-weight: 720; line-height: 1.02; letter-spacing: -.038em; text-wrap: balance; }
 </style>

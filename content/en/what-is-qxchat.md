@@ -1,4 +1,4 @@
-# What QxChat is
+> This page describes the first version, which is no longer online. It is being rewritten for QxChat 2.0.
 
 QxChat is a messenger. You chat in rooms or one to one, call people, share your screen and send files. Messages are encrypted on your device before they are sent, and the server only passes them along.
 
@@ -14,21 +14,21 @@ The server keeps the **last 150 messages of each room in memory** so someone who
 
 ## Friends
 
-Adding a friend uses QXP-PHANTOM. Requests are sealed with ML-KEM-768 and dropped into a blind mailbox that only the two of you can compute. The server holds the sealed envelope for at most 24 hours and cannot open it. It does not write down who sent it or who picked it up, but someone who controls the running server could work that out from internet addresses. Details in [QXP-PHANTOM](/wiki/phantom-protocol).
+Adding a friend uses QXP-PHANTOM. Requests are sealed with ML-KEM-768 and dropped into a blind mailbox that only the two of you can compute. The server holds the sealed envelope for at most 24 hours and cannot open it. It does not write down who sent it or who picked it up, but someone who controls the running server could work that out from internet addresses.
 
 ## Your devices
 
-QxCloudSync keeps your rooms, keys and settings in step across your devices. The server relays the encrypted sync frames without storing or reading them. See [QxCloudSync](/wiki/qxcloudsync).
+QxCloudSync keeps your rooms, keys and settings in step across your devices. The server relays the encrypted sync frames without storing or reading them.
 
 ## Where it runs
 
-- **Web:** [qxch.at/app](https://qxch.at/app/), nothing to install.
-- **Desktop and mobile:** Windows, macOS, Linux, Android and iOS builds on the [download page](/download). The apps use Tauri, so they ship the system's web view instead of a whole browser.
+- **Web:** in the browser, nothing to install.
+- **Desktop and mobile:** the apps use Tauri, so they ship the system's web view instead of a whole browser.
 - **Your own server:** one Rust program with SQLite or PostgreSQL. See [Run your own server](/wiki/self-hosting).
 
 ## What the server still sees
 
-Encryption hides what you say, not everything about how you use the service. While you are connected the server knows which account is online, which rooms it joined and when messages pass through. So it can tell who talks with whom, one to one included. It keeps no IP address or user agent in its logs. The full list of what is stored, and for how long, is in [Architecture](/wiki/architecture) and the [privacy policy](/privacy).
+Encryption hides what you say, not everything about how you use the service. While you are connected the server knows which account is online, which rooms it joined and when messages pass through. So it can tell who talks with whom, one to one included. It keeps no IP address or user agent in its logs. The full list of what is stored, and for how long, is in the [privacy policy](/privacy).
 
 ## Open source
 

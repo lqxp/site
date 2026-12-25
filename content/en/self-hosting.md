@@ -1,4 +1,4 @@
-# Run your own server
+> This page describes the first version, which is no longer online. It is being rewritten for QxChat 2.0.
 
 The QxChat server, `qxprotocol`, is one Rust program configured by one TOML file. It stores accounts in SQLite out of the box or in PostgreSQL, and it serves the web client itself, so the people you invite only need your address.
 
