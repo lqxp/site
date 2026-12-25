@@ -51,7 +51,7 @@ run((stage, words) => {
         if (shut) { g.fillStyle = C.ink.css; g.fillRect(a, y - high * shut, wide, high * shut) }
       }
       if (pause) {
-        const a = x + QUIET[0] * c + L.gap / 2, b = (QUIET[1] - QUIET[0]) * c - L.gap, size = Math.min(b * .3, tall * .5)
+        const a = x + QUIET[0] * c + L.gap / 2, b = (QUIET[1] - QUIET[0]) * c - L.gap, size = Math.min(b * .3, b * 1.45 / words.silence.length, tall * .5)
         g.fillStyle = C.blue.css; g.fillRect(a, y - tall * pause, b, tall * pause)
         inside(() => g.rect(a, y - tall, b, tall), () => sign(words.silence, 'text', 700, size, a + b / 2, y - tall / 2 + size * .33 + (1 - pause) * tall, C.ink))
       }
