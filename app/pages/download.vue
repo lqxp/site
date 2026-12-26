@@ -47,7 +47,7 @@ ol .big + .big { margin-top: .55em; }
 .name h2 { font-size: var(--t-section); font-weight: 720; line-height: 1.06; letter-spacing: -.032em; }
 .name p { margin-top: .7em; font-weight: 620; }
 .name .sizes { max-width: 20em; margin-top: .5em; font-size: var(--t-note); font-weight: 520; }
-.name { position: sticky; top: 40px; align-self: start; }
+.name { position: sticky; top: 88px; align-self: start; }
 dl { margin: 0; }
 .place dl { display: grid; gap: 20px; }
 dt { font-size: var(--t-small); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }

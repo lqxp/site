@@ -46,3 +46,12 @@ if (entries.length) {
   }, { rootMargin: '99999px 0px -70% 0px' })
   for (const title of titles) seen.observe(title)
 }
+
+// The menu leaves when you read down and comes back when you go up.
+let before = scrollY
+addEventListener('scroll', () => {
+  const y = Math.max(0, scrollY)
+  if (Math.abs(y - before) < 6 && y > 64) return
+  document.documentElement.dataset.nav = y > before && y > 160 ? 'away' : 'here'
+  before = y
+}, { passive: true })

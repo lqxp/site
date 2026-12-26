@@ -2,7 +2,7 @@
 .prose { overflow-wrap: break-word; font-size: var(--t-text); font-weight: 440; line-height: 1.65; }
 .prose > * { margin: 0 0 1.15em; }
 .prose > :last-child { margin-bottom: 0; }
-.prose :is(h2, h3) { scroll-margin-top: 28px; font-weight: 700; line-height: 1.15; letter-spacing: -.022em; text-wrap: balance; }
+.prose :is(h2, h3) { scroll-margin-top: 92px; font-weight: 700; line-height: 1.15; letter-spacing: -.022em; text-wrap: balance; }
 .prose h2 { margin: 2em 0 .6em; font-size: min(1.625rem, 13vw); }
 .prose > h2:first-child { margin-top: 0; }
 .prose h3 { margin: 1.8em 0 .5em; font-size: 1.25rem; }

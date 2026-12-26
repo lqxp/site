@@ -24,7 +24,9 @@ const tint = computed(() => { const scene = sceneOf(String(route.params.id)); re
 </template>
 
 <style scoped>
-.nav { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 64px; padding: 8px calc(var(--gut) - 14px) 8px var(--gut); font-size: 1rem; font-weight: 620; }
+.nav { position: sticky; z-index: 5; top: 0; transition: translate .25s; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 64px; padding: 8px calc(var(--gut) - 14px) 8px var(--gut); font-size: 1rem; font-weight: 620; }
+/* Reading down hides it, going up brings it back (public/site.js). */
+:root[data-nav="away"] .nav:not(:focus-within) { translate: 0 -100%; }
 nav { display: flex; margin-left: auto; }
 a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 14px; border-radius: 24px; text-decoration: none; }
 a:not(.mark):hover, .theme:hover { background: var(--_strong); }
@@ -33,5 +35,6 @@ a[aria-current="page"]:not(.mark) { background: var(--_strong); }
 .mark { gap: 10px; padding: 0; font-size: 1.25rem; font-weight: 720; letter-spacing: -.02em; }
 .theme { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 24px; background: none; cursor: pointer; }
 :root:not(.js) .theme { display: none; }
+@media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
 @media (width < 760px) { nav { display: none; } .lang { margin-left: auto; } }
 </style>

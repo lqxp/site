@@ -41,7 +41,7 @@ h1 { max-width: 18em; }
 .say { margin-top: .7em; }
 .date { margin-top: 1.4em; color: var(--_quiet); font-size: var(--t-note); font-weight: 550; }
 .paper { display: grid; grid-template-columns: 16rem minmax(0, 36rem); gap: clamp(48px, 9vw, 128px); margin-inline: clamp(0px, 1vw, 16px); padding: 64px calc(var(--gut) - clamp(0px, 1vw, 16px)); border-radius: calc(var(--over) - 4px); background: var(--c-surface); color: var(--c-on-surface); }
-aside { position: sticky; top: 24px; align-self: start; max-height: calc(100dvh - 48px); overflow-y: auto; scrollbar-width: thin; margin-inline-start: -14px; font-size: var(--t-note); }
+aside { position: sticky; top: 88px; align-self: start; max-height: calc(100dvh - 112px); overflow-y: auto; scrollbar-width: thin; margin-inline-start: -14px; font-size: var(--t-note); }
 .contents h2 { margin: 0 0 8px; padding-inline: 14px; font-size: var(--t-note); font-weight: 700; }
 ol { margin: 0 0 24px; padding: 0; list-style: none; }
 li a { display: flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 20px; color: var(--c-on-surface-variant); font-weight: 540; line-height: 1.3; text-decoration: none; }

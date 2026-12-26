@@ -50,7 +50,7 @@ const site = (url: string) => new URL(url).hostname.replace('www.', '')
 .first .say { margin-top: 1em; }
 .ask { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 48px; align-items: start; padding-block: clamp(44px, 4.6vw, 64px) calc(var(--over) + clamp(44px, 4.6vw, 64px)); }
 .ask[data-sheet="ink"] { color: var(--sheet-on-ink); }
-.ask h2 { position: sticky; top: 40px; font-size: var(--t-section); font-weight: 720; line-height: 1.06; letter-spacing: -.032em; text-wrap: balance; }
+.ask h2 { position: sticky; top: 88px; font-size: var(--t-section); font-weight: 720; line-height: 1.06; letter-spacing: -.032em; text-wrap: balance; }
 dl { margin: 0; }
 .ask dl { margin-right: calc(-1 * var(--gut)); }
 .ask dl div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 2px 32px; align-items: baseline; padding: 14px var(--gut) 4px 24px; background: var(--_soft); }
