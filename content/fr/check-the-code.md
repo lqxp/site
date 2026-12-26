@@ -1,4 +1,4 @@
-QxChat est un logiciel libre, sous licence AGPL-3.0. Chaque version publiée est signée et inscrite dans un journal public, et les programmes refusent celle dont la signature est fausse.
+QxChat 2.0 sera un logiciel libre, sous licence AGPL-3.0. Chaque version publiée est signée et inscrite dans un journal public, et les programmes refusent celle dont la signature est fausse.
 
 ## Le code {#source}
 

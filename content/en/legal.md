@@ -17,7 +17,7 @@ Web traffic currently reaches these servers through an exit node hosted by:
 
 - **OVH SAS** (OVHcloud), 2 rue Kellermann, 59100 Roubaix, France. Data centre in Gravelines, France. [ovhcloud.com](https://www.ovhcloud.com)
 
-This exit node is planned to move to **Lanestel**, Technopôle Brest-Iroise, Brest, France ([lanestel.fr](http://lanestel.fr)). This page will be updated when it does.
+This exit node is planned to move to **Lanestel**, Technopôle Brest-Iroise, Brest, France ([lanestel.fr](https://www.lanestel.fr)). This page will be updated when it does.
 
 ## Cloudflare
 
@@ -34,7 +34,7 @@ Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, United States.
 
 ## Intellectual property
 
-The QxChat source code, including this website, is free software under the **AGPL-3.0 licence**. Our repositories are on [github.com/lqxp](https://github.com/lqxp). You may use, copy, change and share it under the terms of that licence. If others use a version you changed over a network, you must offer them its code.
+The source code of this website is free software under the **AGPL-3.0 licence**, and that of QxChat 2.0 will be when it is published. The first version is under the licence given in its repository. Our repositories are on [github.com/lqxp](https://github.com/lqxp). You may use, copy, change and share it under the terms of that licence. If others use a version you changed over a network, you must offer them its code.
 
 The name QxChat and its logo identify the project. You may use them to talk about QxChat; see the [press kit](/press) for the files and simple usage notes. Please do not use them in a way that suggests a fork or another service is the official QxChat.
 

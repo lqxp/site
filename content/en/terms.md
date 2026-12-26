@@ -74,7 +74,7 @@ To receive an answer, or if you have no account, write to [contact@qxch.at](mail
 
 We confirm receipt, examine the report without delay, tell you what we decided and how to contest it. No automated tool decides.
 
-If someone’s life or safety seems in danger, we inform the authorities (article 18 of the DSA). In France, you can also report content to [PHAROS](https://www.internet-signalements.gouv.fr).
+If someone’s life or safety seems in danger, we inform the authorities (article 18 of the DSA). In France, you can also report content to [PHAROS](https://www.internet-signalement.gouv.fr).
 
 Having content removed by calling it illegal while knowing this to be false is punished by French law.
 
@@ -106,7 +106,7 @@ Nothing in these terms limits liability for intentional misconduct or gross negl
 
 ## 13. Intellectual property
 
-What you send remains yours. You only give us permission to keep it and deliver it to the people you send it to, for as long as that takes. The QxChat software is under the AGPL-3.0 licence: see the [legal notice](/legal#intellectual-property).
+What you send remains yours. You only give us permission to keep it and deliver it to the people you send it to, for as long as that takes. For the licence of the QxChat software, see the [legal notice](/legal#intellectual-property).
 
 ## 14. Changes to these terms
 

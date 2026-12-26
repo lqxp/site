@@ -9,7 +9,7 @@ Version 2.0 is the result of their opinions. Thank you to those who were there f
 ## What we want {#want}
 
 - **That nobody else reads.** Messages, files and calls are [end-to-end encrypted](/wiki/what-is-protected), with no setting to look for.
-- **That you can check.** The code is public, and this handbook also says [what QxChat does not protect](/wiki/what-is-protected#not).
+- **That you can check.** The code of the first version is public, that of 2.0 will be, and this handbook also says [what QxChat does not protect](/wiki/what-is-protected#not).
 - **That you can leave us.** Anyone can [run their own server](/wiki/self-hosting) and invite their friends to it.
 - **That it is pleasant.** A messenger your friends do not want to open protects nobody.
 

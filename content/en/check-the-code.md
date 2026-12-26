@@ -1,4 +1,4 @@
-QxChat is free software under the AGPL-3.0 licence. Each published release is signed and written in a public log, and the programs refuse one whose signature is false.
+QxChat 2.0 will be free software under the AGPL-3.0 licence. Each published release is signed and written in a public log, and the programs refuse one whose signature is false.
 
 ## The code {#source}
 

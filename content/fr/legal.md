@@ -17,7 +17,7 @@ Le trafic web arrive aujourd’hui à ces serveurs par un nœud de sortie héber
 
 - **OVH SAS** (OVHcloud), 2 rue Kellermann, 59100 Roubaix, France. Centre de données à Gravelines, France. [ovhcloud.com](https://www.ovhcloud.com)
 
-Ce nœud de sortie doit passer chez **Lanestel**, Technopôle Brest-Iroise, Brest, France ([lanestel.fr](http://lanestel.fr)). Cette page sera mise à jour à ce moment-là.
+Ce nœud de sortie doit passer chez **Lanestel**, Technopôle Brest-Iroise, Brest, France ([lanestel.fr](https://www.lanestel.fr)). Cette page sera mise à jour à ce moment-là.
 
 ## Cloudflare {#cloudflare}
 
@@ -34,7 +34,7 @@ Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis.
 
 ## Propriété intellectuelle {#intellectual-property}
 
-Le code source de QxChat, ce site compris, est un logiciel libre, sous **licence AGPL-3.0**. Nos dépôts sont sur [github.com/lqxp](https://github.com/lqxp). Tu peux l’utiliser, le copier, le modifier et le partager selon les termes de cette licence. Si d’autres se servent par le réseau d’une version que tu as modifiée, tu dois leur en proposer le code.
+Le code source de ce site est un logiciel libre, sous **licence AGPL-3.0**, et celui de QxChat 2.0 le sera à sa publication. La première version est sous la licence indiquée dans son dépôt. Nos dépôts sont sur [github.com/lqxp](https://github.com/lqxp). Tu peux l’utiliser, le copier, le modifier et le partager selon les termes de cette licence. Si d’autres se servent par le réseau d’une version que tu as modifiée, tu dois leur en proposer le code.
 
 Le nom QxChat et son logo identifient le projet. Tu peux t’en servir pour parler de QxChat ; les fichiers et quelques règles simples sont sur la [page presse](/press). Merci de ne pas les utiliser d’une façon qui laisserait croire qu’une copie ou un autre service est le QxChat officiel.
 

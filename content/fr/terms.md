@@ -74,7 +74,7 @@ Pour recevoir une réponse, ou si tu n’as pas de compte, écris à [contact@qx
 
 Nous confirmons la réception, nous examinons le signalement sans tarder, nous te disons ce que nous avons décidé et comment le contester. Aucun outil automatique ne décide.
 
-Si la vie ou la sécurité de quelqu’un semble en danger, nous prévenons les autorités (article 18 du DSA). En France, tu peux aussi signaler un contenu à [PHAROS](https://www.internet-signalements.gouv.fr).
+Si la vie ou la sécurité de quelqu’un semble en danger, nous prévenons les autorités (article 18 du DSA). En France, tu peux aussi signaler un contenu à [PHAROS](https://www.internet-signalement.gouv.fr).
 
 Faire retirer un contenu en le disant illégal alors qu’on sait que c’est faux est puni par la loi française.
 
@@ -106,7 +106,7 @@ Rien dans ces conditions ne limite la responsabilité en cas de faute intentionn
 
 ## 13. Propriété intellectuelle {#intellectual-property}
 
-Ce que tu envoies reste à toi. Tu nous donnes seulement la permission de le garder et de le remettre aux personnes à qui tu l’envoies, le temps qu’il faut. Le logiciel QxChat est sous licence AGPL-3.0 : voir les [mentions légales](/legal#intellectual-property).
+Ce que tu envoies reste à toi. Tu nous donnes seulement la permission de le garder et de le remettre aux personnes à qui tu l’envoies, le temps qu’il faut. Pour la licence du logiciel QxChat, voir les [mentions légales](/legal#intellectual-property).
 
 ## 14. Changements de ces conditions {#changes-to-these-terms}
 
