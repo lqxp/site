@@ -22,9 +22,17 @@ bun run typecheck
 
 ## The web server
 
-`update.sh` builds and publishes on the server, then checks that an unknown address is answered with 404.
+`update.sh` builds and publishes on the server, writes the rules nginx needs, reloads it if they changed, then checks that an unknown address is answered with 404.
 
-`bun scripts/nginx.ts > qxchat-site.conf` writes the rules nginx needs: the page of each address, the “not found” page with the status 404, in French under `/fr`, and a permanent redirection for each address of the older sites (`app/utils/moved.ts`). Include that file in the `server` block of getqxchat.com, take out the `location /` that was there, then `nginx -t` and reload.
+The rules come from `scripts/nginx.ts`: the page of each address, the “not found” page with the status 404, in French under `/fr`, and a permanent redirection for each address of the older sites (`app/utils/moved.ts`). They are written because that list changes with the pages. On NixOS, once:
+
+```nix
+services.nginx.virtualHosts."getqxchat.com".extraConfig = ''
+  include /etc/nixos/data/getqxchat.com/site.conf;
+'';
+```
+
+Take the `root` and the `locations."/"` of that host out: the file holds both. The file must exist before nginx starts with this line, so run `update.sh` first.
 
 The site goes through Cloudflare. Two of its settings must be off for what the site says of itself to stay true: Network Error Logging (browsers would send reports to Cloudflare) and Email Address Obfuscation (it adds a script and hides the mail address from whoever has none).
 
