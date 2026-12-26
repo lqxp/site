@@ -13,11 +13,9 @@ QxChat n’est pas une entreprise et n’a aucune activité commerciale. Le site
 
 Les serveurs sont une infrastructure privée tenue par **Anaïs Saraiva**, à Brest, en Bretagne, France. Contact : [x@v.bzh](mailto:x@v.bzh).
 
-Le trafic web arrive aujourd’hui à ces serveurs par un nœud de sortie hébergé par :
+Le trafic web arrive à ces serveurs par un nœud de sortie hébergé par :
 
 - **OVH SAS** (OVHcloud), 2 rue Kellermann, 59100 Roubaix, France. Centre de données à Gravelines, France. [ovhcloud.com](https://www.ovhcloud.com)
-
-Ce nœud de sortie doit passer chez **Lanestel**, Technopôle Brest-Iroise, Brest, France ([lanestel.fr](https://www.lanestel.fr)). Cette page sera mise à jour à ce moment-là.
 
 ## Cloudflare {#cloudflare}
 

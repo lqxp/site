@@ -13,11 +13,9 @@ QxChat is not a company and has no commercial activity. The website sells nothin
 
 The servers are private infrastructure run by **Anaïs Saraiva**, located in Brest, Brittany, France. Contact: [x@v.bzh](mailto:x@v.bzh).
 
-Web traffic currently reaches these servers through an exit node hosted by:
+Web traffic reaches these servers through an exit node hosted by:
 
 - **OVH SAS** (OVHcloud), 2 rue Kellermann, 59100 Roubaix, France. Data centre in Gravelines, France. [ovhcloud.com](https://www.ovhcloud.com)
-
-This exit node is planned to move to **Lanestel**, Technopôle Brest-Iroise, Brest, France ([lanestel.fr](https://www.lanestel.fr)). This page will be updated when it does.
 
 ## Cloudflare
 
