@@ -25,6 +25,11 @@
   --chat-bubble-r: var(--r-large-increased);
 }
 
+/* On a large screen the column follows the window, up to 1480 px. */
+@media (width >= 1500px) {
+  :root { --wide: clamp(1160px, 75vw, 1480px); --gut: calc((100vw - var(--wide)) / 2); --computer: calc(var(--wide) - 300px); }
+}
+
 /* The app's two dark reds turn brown over a whole sheet. */
 :root:not([data-theme="light"]) { --sheet-red: #852b38; --sheet-brick: #852b38; }
 /* And its light gold, a sand: here a clear yellow. */

@@ -70,8 +70,8 @@ strong { margin-top: 10px; font-size: var(--t-lead); font-weight: 700; line-heig
 /* Where the last step becomes the page: hollow, as where a message meets its edge. */
 li:last-child::before { position: absolute; right: 100%; bottom: 0; width: var(--r); height: var(--r); background: radial-gradient(circle at 0 0, transparent calc(var(--r) - .5px), var(--_f) var(--r)); content: ""; }
 .group { position: relative; z-index: 7; display: grid; grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 7fr); gap: var(--col); margin-top: -1px; padding: clamp(24px, 4vw, 48px) var(--gut) calc(var(--over) + var(--pad)); }
-.faces { display: grid; grid-template-columns: repeat(3, 104px); gap: 12px; align-self: end; }
-.faces > .avatar { --_size: 100%; --_type: 2.25rem; aspect-ratio: 1; height: auto; border-radius: 50%; clip-path: none; letter-spacing: -.04em; }
+.faces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-self: end; }
+.faces > .avatar { --_size: 100%; --_type: clamp(2.25rem, 3vw, 3.25rem); aspect-ratio: 1; height: auto; border-radius: 50%; clip-path: none; letter-spacing: -.04em; }
 figure { grid-area: 1 / 2 / 3; margin: 0; }
 /* The app at 85 %, as in the first act. */
 .page { zoom: .85; }
